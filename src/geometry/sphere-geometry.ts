@@ -1,5 +1,5 @@
 import { AbstractMeshGeometry, AbstractMeshGeometryConfig } from "./abstract-mesh-geometry";
-import { Algebra } from "../math/algebra";
+import * as Algebra from "../math/algebra";
 
 export interface SphereGeometryConfig extends AbstractMeshGeometryConfig {
     radius: number;
@@ -28,8 +28,8 @@ export class SphereGeometry extends AbstractMeshGeometry {
 
     protected updateSize(): void {
         const r = (this.config as SphereGeometryConfig).radius;
-        Algebra.set6(this.aabb, -r, -r, -r, r, r, r);
-        Algebra.set4(this.boundingSphere, 0, 0, 0, r);
+        Algebra.Set6(this.aabb, -r, -r, -r, r, r, r);
+        Algebra.Set4(this.boundingSphere, 0, 0, 0, r);
     }
 
     protected generateMeshData(): void {

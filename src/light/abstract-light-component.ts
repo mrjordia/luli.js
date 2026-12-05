@@ -1,4 +1,4 @@
-import { Algebra } from '../math/algebra';
+import * as Algebra from '../math/algebra';
 import { COMPONENT_TYPE, LIGHT_TYPE } from '../constant';
 import { Component, ComponentConfig } from '../core/component';
 import { Color3 } from '../math/color3';
@@ -49,7 +49,7 @@ export abstract class AbstractLightComponent extends Component {
     }
 
     public set color(color: Color3) {
-        Algebra.copy<Color3>(color, this._config.color);
+        Algebra.Copy<Color3>(color, this._config.color);
     }
 
     public get intensity(): number {

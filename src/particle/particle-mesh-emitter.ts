@@ -1,5 +1,6 @@
 import { InstanceBuffer } from '../geometry/instance-buffer';
-import { Algebra, EPSILON } from '../math/algebra';
+import * as Algebra from '../math/algebra';
+import { EPSILON } from '../math/algebra';
 import { Aabb } from '../math/aabb';
 import { Matrix44 } from '../math/matrix44';
 import { Quaternion } from '../math/quaternion';
@@ -106,8 +107,8 @@ export class ParticleMeshEmitter {
         this._capacity = instanceBuffer.capacity;
         this._allocate(this._capacity);
 
-        Algebra.copy(this._config.direction, this._direction);
-        Algebra.copy(this._config.gravity, this._gravity);
+        Algebra.Copy(this._config.direction, this._direction);
+        Algebra.Copy(this._config.gravity, this._gravity);
         this._prepareDirectionBasis();
         this._resetBounds();
 
@@ -274,13 +275,13 @@ export class ParticleMeshEmitter {
     private _prepareDirectionBasis(): void {
         const dir = this._direction;
         const fallbackUp = Math.abs(dir.y) > 0.99 ? new Vector3(1, 0, 0) : new Vector3(0, 1, 0);
-        Algebra.cross(dir, fallbackUp, this._directionRight);
-        if (Algebra.lengthSq(this._directionRight) < EPSILON) {
-            Algebra.set3(this._directionRight, 1, 0, 0);
+        Algebra.Cross(dir, fallbackUp, this._directionRight);
+        if (Algebra.LengthSq(this._directionRight) < EPSILON) {
+            Algebra.Set3(this._directionRight, 1, 0, 0);
         }
-        Algebra.normalize(this._directionRight, this._directionRight);
-        Algebra.cross(this._directionRight, dir, this._directionUp);
-        Algebra.normalize(this._directionUp, this._directionUp);
+        Algebra.Normalize(this._directionRight, this._directionRight);
+        Algebra.Cross(this._directionRight, dir, this._directionUp);
+        Algebra.Normalize(this._directionUp, this._directionUp);
     }
 
     private _resetBounds(): void {
@@ -352,13 +353,13 @@ export class ParticleMeshEmitter {
         const spin = Math.hypot(ax, ay, az);
         if (spin < 1e-6) return;
 
-        Algebra.set3(this._tmpAxis, ax / spin, ay / spin, az / spin);
-        Algebra.axisAngleToQuat(this._tmpAxis, spin * dt, this._tmpDelta);
+        Algebra.Set3(this._tmpAxis, ax / spin, ay / spin, az / spin);
+        Algebra.AxisAngleToQuat(this._tmpAxis, spin * dt, this._tmpDelta);
 
         const q = index * 4;
-        Algebra.set4(this._tmpQuat, this._quats[q], this._quats[q + 1], this._quats[q + 2], this._quats[q + 3]);
-        Algebra.multiplyQuat(this._tmpDelta, this._tmpQuat, this._tmpQuat);
-        Algebra.normalize(this._tmpQuat, this._tmpQuat);
+        Algebra.Set4(this._tmpQuat, this._quats[q], this._quats[q + 1], this._quats[q + 2], this._quats[q + 3]);
+        Algebra.MultiplyQuat(this._tmpDelta, this._tmpQuat, this._tmpQuat);
+        Algebra.Normalize(this._tmpQuat, this._tmpQuat);
 
         this._quats[q] = this._tmpQuat.x;
         this._quats[q + 1] = this._tmpQuat.y;
@@ -406,19 +407,19 @@ export class ParticleMeshEmitter {
         const aligned = cfg.meshRotationMode === PARTICLE_MESH_ROTATION_MODE.ALIGN_TO_VELOCITY;
 
         if (aligned) {
-            Algebra.unitVecToQuat(this._upAxis, this._tmpDirection, this._tmpQuat);
+            Algebra.UnitVecToQuat(this._upAxis, this._tmpDirection, this._tmpQuat);
             const roll = this._randomRange(cfg.rotationMin, cfg.rotationMax);
             if (Math.abs(roll) > 1e-6) {
-                Algebra.axisAngleToQuat(this._tmpDirection, roll, this._tmpDelta);
-                Algebra.multiplyQuat(this._tmpDelta, this._tmpQuat, this._tmpQuat);
-                Algebra.normalize(this._tmpQuat, this._tmpQuat);
+                Algebra.AxisAngleToQuat(this._tmpDirection, roll, this._tmpDelta);
+                Algebra.MultiplyQuat(this._tmpDelta, this._tmpQuat, this._tmpQuat);
+                Algebra.Normalize(this._tmpQuat, this._tmpQuat);
             }
         } else {
             this._randomUnitVector(this._tmpAxis);
             const angle = cfg.rotationMax > cfg.rotationMin
                 ? this._randomRange(cfg.rotationMin, cfg.rotationMax)
                 : this._random() * Math.PI * 2;
-            Algebra.axisAngleToQuat(this._tmpAxis, angle, this._tmpQuat);
+            Algebra.AxisAngleToQuat(this._tmpAxis, angle, this._tmpQuat);
         }
 
         const q = index * 4;
@@ -476,7 +477,7 @@ export class ParticleMeshEmitter {
         const z = this._random() * 2 - 1;
         const phi = this._random() * Math.PI * 2;
         const r = Math.sqrt(Math.max(0, 1 - z * z));
-        Algebra.set3(out, r * Math.cos(phi), z, r * Math.sin(phi));
+        Algebra.Set3(out, r * Math.cos(phi), z, r * Math.sin(phi));
     }
 
     private _sampleShapePosition(out: Vector3): void {
@@ -487,7 +488,7 @@ export class ParticleMeshEmitter {
             const phi = this._random() * Math.PI * 2;
             const r = cfg.shapeRadius * Math.cbrt(this._random());
             const s = Math.sqrt(Math.max(0, 1 - u * u));
-            Algebra.set3(out, r * s * Math.cos(phi), r * u, r * s * Math.sin(phi));
+            Algebra.Set3(out, r * s * Math.cos(phi), r * u, r * s * Math.sin(phi));
             return;
         }
 
@@ -495,7 +496,7 @@ export class ParticleMeshEmitter {
             const hx = cfg.shapeSize.x * 0.5;
             const hy = cfg.shapeSize.y * 0.5;
             const hz = cfg.shapeSize.z * 0.5;
-            Algebra.set3(
+            Algebra.Set3(
                 out,
                 this._randomRange(-hx, hx),
                 this._randomRange(-hy, hy),
@@ -504,13 +505,13 @@ export class ParticleMeshEmitter {
             return;
         }
 
-        Algebra.set3(out, 0, 0, 0);
+        Algebra.Set3(out, 0, 0, 0);
     }
 
     private _randomConeDirection(out: Vector3): void {
         const spread = this._config.spread;
         if (spread <= 0) {
-            Algebra.copy(this._direction, out);
+            Algebra.Copy(this._direction, out);
             return;
         }
 
@@ -524,7 +525,7 @@ export class ParticleMeshEmitter {
         out.elements[0] = this._direction.x * cosTheta + this._directionRight.x * x + this._directionUp.x * y;
         out.elements[1] = this._direction.y * cosTheta + this._directionRight.y * x + this._directionUp.y * y;
         out.elements[2] = this._direction.z * cosTheta + this._directionRight.z * x + this._directionUp.z * y;
-        Algebra.normalize(out, out);
+        Algebra.Normalize(out, out);
     }
 
     private _removeAt(index: number): void {
@@ -576,10 +577,10 @@ export class ParticleMeshEmitter {
 
             const p = i * 3;
             const q = i * 4;
-            Algebra.set3(this._tmpScale, scale, scale, scale);
-            Algebra.set3(this._tmpPos, this._positions[p], this._positions[p + 1], this._positions[p + 2]);
-            Algebra.set4(this._tmpQuat, this._quats[q], this._quats[q + 1], this._quats[q + 2], this._quats[q + 3]);
-            Algebra.composeMat44(this._tmpScale, this._tmpQuat, this._tmpPos, this._matrix);
+            Algebra.Set3(this._tmpScale, scale, scale, scale);
+            Algebra.Set3(this._tmpPos, this._positions[p], this._positions[p + 1], this._positions[p + 2]);
+            Algebra.Set4(this._tmpQuat, this._quats[q], this._quats[q + 1], this._quats[q + 2], this._quats[q + 3]);
+            Algebra.ComposeMat44(this._tmpScale, this._tmpQuat, this._tmpPos, this._matrix);
             matrices.set(this._matrix.elements, i * 16);
 
             const c = i * 4;
@@ -603,7 +604,7 @@ export class ParticleMeshEmitter {
         this.instanceBuffer.setCount(0);
         this._allocate(0);
         this._capacity = 0;
-        Algebra.set4(this._boundsSphere, 0, 0, 0, 0);
-        Algebra.set6(this._boundsAabb, 0, 0, 0, 0, 0, 0);
+        Algebra.Set4(this._boundsSphere, 0, 0, 0, 0);
+        Algebra.Set6(this._boundsAabb, 0, 0, 0, 0, 0, 0);
     }
 }

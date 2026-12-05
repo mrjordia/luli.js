@@ -1,5 +1,5 @@
 import { AbstractFrustumCameraComponent, AbstractFrustumCameraComponentConfig } from "./abstract-frustum-camera-component";
-import { Algebra } from "../math/algebra";
+import * as Algebra from "../math/algebra";
 
 export interface OrthographicCameraComponentConfig extends AbstractFrustumCameraComponentConfig {
     left?: number;
@@ -51,7 +51,7 @@ export class OrthographicCameraComponent extends AbstractFrustumCameraComponent 
 
     protected updateProjectionMatrix(): void {
 
-        Algebra.makeOrtho(this._left, this._right, this._bottom, this._top, this._near, this._far, this.projectionMatrix);
+        Algebra.MakeOrtho(this._left, this._right, this._bottom, this._top, this._near, this._far, this.projectionMatrix);
 
     }
 }

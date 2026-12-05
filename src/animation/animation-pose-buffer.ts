@@ -1,7 +1,7 @@
 import { Bone } from './bone';
 import { Vector3 } from '../math/vector3';
 import { Quaternion } from '../math/quaternion';
-import { Algebra } from '../math/algebra';
+import * as Algebra from '../math/algebra';
 
 /** 缺失骨骼通道时的处理策略 */
 export enum ANIMATION_MISSING_CHANNEL_MODE {
@@ -61,9 +61,9 @@ export class AnimationPoseBuffer {
         this.ensureCapacity(boneCount);
         for (let i = 0; i < boneCount; i++) {
             const bone = bones[i];
-            Algebra.copy(bone.bindPosition, this.positions[i]);
-            Algebra.copy(bone.bindRotation, this.rotations[i]);
-            Algebra.copy(bone.bindScale, this.scales[i]);
+            Algebra.Copy(bone.bindPosition, this.positions[i]);
+            Algebra.Copy(bone.bindRotation, this.rotations[i]);
+            Algebra.Copy(bone.bindScale, this.scales[i]);
         }
     }
 
@@ -72,9 +72,9 @@ export class AnimationPoseBuffer {
         const count = other.boneCount;
         this.ensureCapacity(count);
         for (let i = 0; i < count; i++) {
-            Algebra.copy(other.positions[i], this.positions[i]);
-            Algebra.copy(other.rotations[i], this.rotations[i]);
-            Algebra.copy(other.scales[i], this.scales[i]);
+            Algebra.Copy(other.positions[i], this.positions[i]);
+            Algebra.Copy(other.rotations[i], this.rotations[i]);
+            Algebra.Copy(other.scales[i], this.scales[i]);
         }
     }
 

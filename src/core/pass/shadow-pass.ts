@@ -24,7 +24,7 @@ import { RenderPass } from "./render-pass";
 import { DirectionalLightComponent } from "../../light/directional-light-component";
 import { PointLightComponent } from "../../light/point-light-component";
 import { Matrix44 } from "../../math/matrix44";
-import { Algebra } from "../../math/algebra";
+import * as Algebra from "../../math/algebra";
 import { GraphicComponent } from "../../graphic/graphic-component";
 import { getGPUDevice } from '../gpu-device-provider';
 import { GPURenderPipelineResource } from "../resource/gpu-render-pipeline-resource";
@@ -383,8 +383,8 @@ export class ShadowPass extends RenderPass {
                             : [];
 
                         const lightView = this._lightView;
-                        const lightPos = Algebra.multiplyScalar(dirLight.direction, -1e6, this._lightPos);
-                        Algebra.lookAtMat44(lightPos, ORIGIN, UP, lightView);
+                        const lightPos = Algebra.MultiplyScalar(dirLight.direction, -1e6, this._lightPos);
+                        Algebra.LookAtMat44(lightPos, ORIGIN, UP, lightView);
 
                         const casters = this.filterRelevantCasters(allCasters, visibleReceivers, lightView);
                         if (casters.length === 0) continue;
@@ -399,10 +399,10 @@ export class ShadowPass extends RenderPass {
                             } else {
                                 orthoParam = this.computeLightSpaceOrtho(lightView, visibleReceivers, casters, dirLight, dirLight.minimizeByOnlyCaster);
                             }
-                            Algebra.makeOrtho(orthoParam.minX, orthoParam.maxX, orthoParam.minY, orthoParam.maxY, orthoParam.minZ, orthoParam.maxZ, lightProj);
+                            Algebra.MakeOrtho(orthoParam.minX, orthoParam.maxX, orthoParam.minY, orthoParam.maxY, orthoParam.minZ, orthoParam.maxZ, lightProj);
                             this._shadowViewProjects[shadowViewProjIndex] = this._shadowViewProjects[shadowViewProjIndex] ?? new Matrix44();
                             const shadowViewProj = this._shadowViewProjects[shadowViewProjIndex++];
-                            Algebra.multiplyMat44(lightProj, lightView, shadowViewProj);
+                            Algebra.MultiplyMat44(lightProj, lightView, shadowViewProj);
 
                             const layerIndex = nextLayer++;
                             const internalSplits = splitDistances.slice(1, effectiveCascadeCount);
@@ -427,16 +427,16 @@ export class ShadowPass extends RenderPass {
 
                         for (let faceIndex = 0; faceIndex < MAX_SHADOW_CUBE_FACES; faceIndex++) {
                             const lightView = this._lightView;
-                            const target = Algebra.add(lightPos, faceDirections[faceIndex], this._lightTarget);
-                            Algebra.lookAtMat44(lightPos, target, faceUps[faceIndex], lightView);
+                            const target = Algebra.Add(lightPos, faceDirections[faceIndex], this._lightTarget);
+                            Algebra.LookAtMat44(lightPos, target, faceUps[faceIndex], lightView);
 
                             const lightProj = this._lightProj;
                             const near = 0.05;
                             const far = pointLight.range;
-                            Algebra.makePerspective(Math.PI * 0.5, 1, near, far, lightProj);
+                            Algebra.MakePerspective(Math.PI * 0.5, 1, near, far, lightProj);
                             this._shadowViewProjects[shadowViewProjIndex] = this._shadowViewProjects[shadowViewProjIndex] ?? new Matrix44();
                             const shadowViewProj = this._shadowViewProjects[shadowViewProjIndex++];
-                            Algebra.multiplyMat44(lightProj, lightView, shadowViewProj);
+                            Algebra.MultiplyMat44(lightProj, lightView, shadowViewProj);
 
                             const layerIndex = nextLayer++;
                             lightSystem.addShadowEntity(shadowViewProj, pointLight.shadowBias, pointLight);
@@ -490,7 +490,7 @@ export class ShadowPass extends RenderPass {
                     for (const ySign of [-1, 1]) {
                         const idx = planeIndex * 4 + (xSign === -1 ? 0 : 1) * 2 + (ySign === -1 ? 0 : 1);
                         pCorners[idx] = pCorners[idx] ?? new Vector3();
-                        Algebra.set3(pCorners[idx],
+                        Algebra.Set3(pCorners[idx],
                             cameraPos.x + forward.x * distance + right.x * halfWidth * xSign + up.x * halfHeight * ySign,
                             cameraPos.y + forward.y * distance + right.y * halfWidth * xSign + up.y * halfHeight * ySign,
                             cameraPos.z + forward.z * distance + right.z * halfWidth * xSign + up.z * halfHeight * ySign);
@@ -510,7 +510,7 @@ export class ShadowPass extends RenderPass {
         let minZ = 1e10, maxZ = -1e10;
 
         const updateBounds = (worldPoint: Vector3) => {
-            const lightPoint = Algebra.transformVecByMat44(worldPoint, lightView, this._lightPoint);
+            const lightPoint = Algebra.TransformVecByMat44(worldPoint, lightView, this._lightPoint);
             minX = Math.min(minX, lightPoint.x); maxX = Math.max(maxX, lightPoint.x);
             minY = Math.min(minY, lightPoint.y); maxY = Math.max(maxY, lightPoint.y);
             minZ = Math.min(minZ, lightPoint.z); maxZ = Math.max(maxZ, lightPoint.z);
@@ -524,18 +524,18 @@ export class ShadowPass extends RenderPass {
             const transform = entity.getComponent<TransformComponent>(COMPONENT_TYPE.TRANSFORM)!;
             const aabb = mesh.localAabb;
 
-            Algebra.set3(this._corners[0], aabb.minX, aabb.minY, aabb.minZ);
-            Algebra.set3(this._corners[1], aabb.maxX, aabb.minY, aabb.minZ);
-            Algebra.set3(this._corners[2], aabb.minX, aabb.maxY, aabb.minZ);
-            Algebra.set3(this._corners[3], aabb.maxX, aabb.maxY, aabb.minZ);
-            Algebra.set3(this._corners[4], aabb.minX, aabb.minY, aabb.maxZ);
-            Algebra.set3(this._corners[5], aabb.maxX, aabb.minY, aabb.maxZ);
-            Algebra.set3(this._corners[6], aabb.minX, aabb.maxY, aabb.maxZ);
-            Algebra.set3(this._corners[7], aabb.maxX, aabb.maxY, aabb.maxZ);
+            Algebra.Set3(this._corners[0], aabb.minX, aabb.minY, aabb.minZ);
+            Algebra.Set3(this._corners[1], aabb.maxX, aabb.minY, aabb.minZ);
+            Algebra.Set3(this._corners[2], aabb.minX, aabb.maxY, aabb.minZ);
+            Algebra.Set3(this._corners[3], aabb.maxX, aabb.maxY, aabb.minZ);
+            Algebra.Set3(this._corners[4], aabb.minX, aabb.minY, aabb.maxZ);
+            Algebra.Set3(this._corners[5], aabb.maxX, aabb.minY, aabb.maxZ);
+            Algebra.Set3(this._corners[6], aabb.minX, aabb.maxY, aabb.maxZ);
+            Algebra.Set3(this._corners[7], aabb.maxX, aabb.maxY, aabb.maxZ);
 
             for (const corner of this._corners) {
-                Algebra.transformVecByMat44(corner, transform.worldMatrix, corner);
-                const lightPoint = Algebra.transformVecByMat44(corner, lightView, this._lightPoint);
+                Algebra.TransformVecByMat44(corner, transform.worldMatrix, corner);
+                const lightPoint = Algebra.TransformVecByMat44(corner, lightView, this._lightPoint);
                 minZ = Math.min(minZ, lightPoint.z); maxZ = Math.max(maxZ, lightPoint.z);
             }
         }
@@ -581,7 +581,7 @@ export class ShadowPass extends RenderPass {
             const entity = graphic.entity;
             if (!entity || !entity.enabled) continue;
             const transform = entity.getComponent<TransformComponent>(COMPONENT_TYPE.TRANSFORM)!;
-            Algebra.multiplyMat44(shadowViewProj, transform.worldMatrix, mvpMat);
+            Algebra.MultiplyMat44(shadowViewProj, transform.worldMatrix, mvpMat);
             const offset = i * this.UNIFORM_ALIGNMENT;
             mvpData.set(mvpMat.elements, offset / 4);
 
@@ -686,17 +686,17 @@ export class ShadowPass extends RenderPass {
             let minX = 1e10, minY = 1e10, minZ = 1e10;
             let maxX = -1e10, maxY = -1e10, maxZ = -1e10;
 
-            Algebra.set3(this._corners[0], aabb.minX, aabb.minY, aabb.minZ);
-            Algebra.set3(this._corners[1], aabb.maxX, aabb.minY, aabb.minZ);
-            Algebra.set3(this._corners[2], aabb.minX, aabb.maxY, aabb.minZ);
-            Algebra.set3(this._corners[3], aabb.maxX, aabb.maxY, aabb.minZ);
-            Algebra.set3(this._corners[4], aabb.minX, aabb.minY, aabb.maxZ);
-            Algebra.set3(this._corners[5], aabb.maxX, aabb.minY, aabb.maxZ);
-            Algebra.set3(this._corners[6], aabb.minX, aabb.maxY, aabb.maxZ);
-            Algebra.set3(this._corners[7], aabb.maxX, aabb.maxY, aabb.maxZ);
+            Algebra.Set3(this._corners[0], aabb.minX, aabb.minY, aabb.minZ);
+            Algebra.Set3(this._corners[1], aabb.maxX, aabb.minY, aabb.minZ);
+            Algebra.Set3(this._corners[2], aabb.minX, aabb.maxY, aabb.minZ);
+            Algebra.Set3(this._corners[3], aabb.maxX, aabb.maxY, aabb.minZ);
+            Algebra.Set3(this._corners[4], aabb.minX, aabb.minY, aabb.maxZ);
+            Algebra.Set3(this._corners[5], aabb.maxX, aabb.minY, aabb.maxZ);
+            Algebra.Set3(this._corners[6], aabb.minX, aabb.maxY, aabb.maxZ);
+            Algebra.Set3(this._corners[7], aabb.maxX, aabb.maxY, aabb.maxZ);
 
             for (const corner of this._corners) {
-                Algebra.transformVecByMat44(corner, transform.worldMatrix, corner);
+                Algebra.TransformVecByMat44(corner, transform.worldMatrix, corner);
                 minX = Math.min(minX, corner.x); maxX = Math.max(maxX, corner.x);
                 minY = Math.min(minY, corner.y); maxY = Math.max(maxY, corner.y);
                 minZ = Math.min(minZ, corner.z); maxZ = Math.max(maxZ, corner.z);
@@ -760,18 +760,18 @@ export class ShadowPass extends RenderPass {
             const tr = entity.getComponent<TransformComponent>(COMPONENT_TYPE.TRANSFORM)!;
             const aabb = mesh.localAabb;
 
-            Algebra.set3(this._corners[0], aabb.minX, aabb.minY, aabb.minZ);
-            Algebra.set3(this._corners[1], aabb.maxX, aabb.minY, aabb.minZ);
-            Algebra.set3(this._corners[2], aabb.minX, aabb.maxY, aabb.minZ);
-            Algebra.set3(this._corners[3], aabb.maxX, aabb.maxY, aabb.minZ);
-            Algebra.set3(this._corners[4], aabb.minX, aabb.minY, aabb.maxZ);
-            Algebra.set3(this._corners[5], aabb.maxX, aabb.minY, aabb.maxZ);
-            Algebra.set3(this._corners[6], aabb.minX, aabb.maxY, aabb.maxZ);
-            Algebra.set3(this._corners[7], aabb.maxX, aabb.maxY, aabb.maxZ);
+            Algebra.Set3(this._corners[0], aabb.minX, aabb.minY, aabb.minZ);
+            Algebra.Set3(this._corners[1], aabb.maxX, aabb.minY, aabb.minZ);
+            Algebra.Set3(this._corners[2], aabb.minX, aabb.maxY, aabb.minZ);
+            Algebra.Set3(this._corners[3], aabb.maxX, aabb.maxY, aabb.minZ);
+            Algebra.Set3(this._corners[4], aabb.minX, aabb.minY, aabb.maxZ);
+            Algebra.Set3(this._corners[5], aabb.maxX, aabb.minY, aabb.maxZ);
+            Algebra.Set3(this._corners[6], aabb.minX, aabb.maxY, aabb.maxZ);
+            Algebra.Set3(this._corners[7], aabb.maxX, aabb.maxY, aabb.maxZ);
 
             for (const corner of this._corners) {
-                Algebra.transformVecByMat44(corner, tr.worldMatrix, corner);
-                Algebra.transformVecByMat44(corner, lightView, corner);
+                Algebra.TransformVecByMat44(corner, tr.worldMatrix, corner);
+                Algebra.TransformVecByMat44(corner, lightView, corner);
                 ot.set(Math.min(ot.minX, corner.x), Math.min(ot.minY, corner.y), Math.min(ot.minZ, corner.z),
                     Math.max(ot.maxX, corner.x), Math.max(ot.maxY, corner.y), Math.max(ot.maxZ, corner.z));
             }
@@ -799,7 +799,7 @@ export class ShadowPass extends RenderPass {
             if (!entity || !entity.enabled) continue;
             const tr = entity.getComponent<TransformComponent>(COMPONENT_TYPE.TRANSFORM)!;
             const aabb = mesh.localAabb;
-            const halfExt = Algebra.set3(this._halfExt, (aabb.maxX - aabb.minX) * 0.5, (aabb.maxY - aabb.minY) * 0.5, (aabb.maxZ - aabb.minZ) * 0.5);
+            const halfExt = Algebra.Set3(this._halfExt, (aabb.maxX - aabb.minX) * 0.5, (aabb.maxY - aabb.minY) * 0.5, (aabb.maxZ - aabb.minZ) * 0.5);
 
             if (Geometry.aabbFrustumIntersect(tr.worldMatrix, halfExt, frustum)) {
                 out.push(mesh);
@@ -820,18 +820,18 @@ export class ShadowPass extends RenderPass {
             const tr = entity.getComponent<TransformComponent>(COMPONENT_TYPE.TRANSFORM)!;
             const aabb = mesh.localAabb;
 
-            Algebra.set3(this._corners[0], aabb.minX, aabb.minY, aabb.minZ);
-            Algebra.set3(this._corners[1], aabb.maxX, aabb.minY, aabb.minZ);
-            Algebra.set3(this._corners[2], aabb.minX, aabb.maxY, aabb.minZ);
-            Algebra.set3(this._corners[3], aabb.maxX, aabb.maxY, aabb.minZ);
-            Algebra.set3(this._corners[4], aabb.minX, aabb.minY, aabb.maxZ);
-            Algebra.set3(this._corners[5], aabb.maxX, aabb.minY, aabb.maxZ);
-            Algebra.set3(this._corners[6], aabb.minX, aabb.maxY, aabb.maxZ);
-            Algebra.set3(this._corners[7], aabb.maxX, aabb.maxY, aabb.maxZ);
+            Algebra.Set3(this._corners[0], aabb.minX, aabb.minY, aabb.minZ);
+            Algebra.Set3(this._corners[1], aabb.maxX, aabb.minY, aabb.minZ);
+            Algebra.Set3(this._corners[2], aabb.minX, aabb.maxY, aabb.minZ);
+            Algebra.Set3(this._corners[3], aabb.maxX, aabb.maxY, aabb.minZ);
+            Algebra.Set3(this._corners[4], aabb.minX, aabb.minY, aabb.maxZ);
+            Algebra.Set3(this._corners[5], aabb.maxX, aabb.minY, aabb.maxZ);
+            Algebra.Set3(this._corners[6], aabb.minX, aabb.maxY, aabb.maxZ);
+            Algebra.Set3(this._corners[7], aabb.maxX, aabb.maxY, aabb.maxZ);
 
             for (const corner of this._corners) {
-                Algebra.transformVecByMat44(corner, tr.worldMatrix, corner);
-                Algebra.transformVecByMat44(corner, lightView, corner);
+                Algebra.TransformVecByMat44(corner, tr.worldMatrix, corner);
+                Algebra.TransformVecByMat44(corner, lightView, corner);
                 ot.set(Math.min(ot.minX, corner.x), Math.min(ot.minY, corner.y), Math.min(ot.minZ, corner.z),
                     Math.max(ot.maxX, corner.x), Math.max(ot.maxY, corner.y), Math.max(ot.maxZ, corner.z));
                 found = true;

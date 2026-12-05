@@ -1,4 +1,4 @@
-import { Algebra } from '../../../math/algebra';
+import * as Algebra from '../../../math/algebra';
 import {
     AbstractMeshGeometry,
     AbstractMeshGeometryConfig,
@@ -25,8 +25,8 @@ function updateGeometryBounds(
     positions: Float32Array
 ): void {
     if (positions.length === 0) {
-        Algebra.set6(geometry.aabb, 0, 0, 0, 0, 0, 0);
-        Algebra.set4(geometry.boundingSphere, 0, 0, 0, 0);
+        Algebra.Set6(geometry.aabb, 0, 0, 0, 0, 0, 0);
+        Algebra.Set4(geometry.boundingSphere, 0, 0, 0, 0);
         return;
     }
 
@@ -59,8 +59,8 @@ function updateGeometryBounds(
         maxZ - centerZ
     );
 
-    Algebra.set6(geometry.aabb, minX, minY, minZ, maxX, maxY, maxZ);
-    Algebra.set4(geometry.boundingSphere, centerX, centerY, centerZ, radius);
+    Algebra.Set6(geometry.aabb, minX, minY, minZ, maxX, maxY, maxZ);
+    Algebra.Set4(geometry.boundingSphere, centerX, centerY, centerZ, radius);
 }
 
 function resolveGenerateTangents(config: GltfMeshGeometryConfig): boolean {

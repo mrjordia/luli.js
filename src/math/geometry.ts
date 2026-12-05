@@ -1,5 +1,5 @@
 import { Sphere } from './sphere';
-import { Algebra } from './algebra';
+import * as Algebra from './algebra';
 import { Vector3 } from './vector3';
 import { Matrix44 } from './matrix44';
 import { Frustum, FrustumPlane } from './frustum';
@@ -27,11 +27,11 @@ export class Geometry {
 
     public static aabbFrustumIntersect(worldMatrix: Matrix44, halfExt: Vector3, frustum: Frustum): boolean {
         const wm = worldMatrix.elements;
-        const rowX = Algebra.set3(this._rowX, wm[0], wm[1], wm[2]);
-        const rowY = Algebra.set3(this._rowY, wm[4], wm[5], wm[6]);
-        const rowZ = Algebra.set3(this._rowZ, wm[8], wm[9], wm[10]);
+        const rowX = Algebra.Set3(this._rowX, wm[0], wm[1], wm[2]);
+        const rowY = Algebra.Set3(this._rowY, wm[4], wm[5], wm[6]);
+        const rowZ = Algebra.Set3(this._rowZ, wm[8], wm[9], wm[10]);
 
-        const center = Algebra.set3(this._center, wm[12], wm[13], wm[14]);
+        const center = Algebra.Set3(this._center, wm[12], wm[13], wm[14]);
         const extendX = Math.abs(rowX.x * halfExt.x) + Math.abs(rowY.x * halfExt.y) + Math.abs(rowZ.x * halfExt.z);
         const extendY = Math.abs(rowX.y * halfExt.x) + Math.abs(rowY.y * halfExt.y) + Math.abs(rowZ.y * halfExt.z);
         const extendZ = Math.abs(rowX.z * halfExt.x) + Math.abs(rowY.z * halfExt.y) + Math.abs(rowZ.z * halfExt.z);
@@ -42,7 +42,7 @@ export class Geometry {
         for (const fp of fps) {
             frustum.getPlane(fp, p);
             p.getNormal(n);
-            const d = Algebra.dot(n, center) + p.d;
+            const d = Algebra.Dot(n, center) + p.d;
             const r = extendX * Math.abs(n.x) + extendY * Math.abs(n.y) + extendZ * Math.abs(n.z);
             if (d < -r) {
                 return false;
@@ -53,7 +53,7 @@ export class Geometry {
 
     public static computeBoundingSphereFromPositions(positions: Float32Array, out: Sphere): Sphere {
         if (positions.length < 3) {
-            return Algebra.set4(out, 0, 0, 0, 0);
+            return Algebra.Set4(out, 0, 0, 0, 0);
         }
 
         let minX = positions[0], minY = positions[1], minZ = positions[2];
@@ -90,12 +90,12 @@ export class Geometry {
             }
         }
         const radius = Math.sqrt(maxDistSq);
-        return Algebra.set4(out, cx, cy, cz, radius);
+        return Algebra.Set4(out, cx, cy, cz, radius);
     }
 
     public static computeBoundingSphereFromVectors(points: Vector3[], out: Sphere): Sphere {
         if (points.length === 0) {
-            return Algebra.set4(out, 0, 0, 0, 0);
+            return Algebra.Set4(out, 0, 0, 0, 0);
         }
         let minX = points[0].x, minY = points[0].y, minZ = points[0].z;
         let maxX = points[0].x, maxY = points[0].y, maxZ = points[0].z;
@@ -124,7 +124,7 @@ export class Geometry {
             }
         }
         const radius = Math.sqrt(maxDistSq);
-        return Algebra.set4(out, cx, cy, cz, radius);
+        return Algebra.Set4(out, cx, cy, cz, radius);
     }
 
     public static frustumContainsSphere(frustum: Frustum, sphere: Sphere): boolean {
@@ -140,7 +140,7 @@ export class Geometry {
     public static computeAabbFromPositions(positions: Float32Array | number[], out: Aabb): Aabb {
         const len = positions.length;
         if (len < 3) {
-            return Algebra.set6(out, 0, 0, 0, 0, 0, 0);
+            return Algebra.Set6(out, 0, 0, 0, 0, 0, 0);
         }
 
         let minX = positions[0];
@@ -164,7 +164,7 @@ export class Geometry {
             if (z > maxZ) maxZ = z;
         }
 
-        return Algebra.set6(out, minX, minY, minZ, maxX, maxY, maxZ);
+        return Algebra.Set6(out, minX, minY, minZ, maxX, maxY, maxZ);
     }
 
 }

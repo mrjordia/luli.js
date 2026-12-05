@@ -4,7 +4,7 @@ import { Skeleton } from '../../../animation/skeleton';
 import { Matrix44 } from '../../../math/matrix44';
 import { Quaternion } from '../../../math/quaternion';
 import { Vector3 } from '../../../math/vector3';
-import { Algebra } from '../../../math/algebra';
+import * as Algebra from '../../../math/algebra';
 import { GltfAccessorReader } from './gltf-accessor';
 import { GLTF_ACCESSOR_TYPE, GltfNode, GltfRoot, GltfSkin } from './gltf-types';
 
@@ -463,7 +463,7 @@ export class GltfSkeletonBuilder {
             if (node.matrix.length === 16) {
                 const matrix = new Matrix44();
                 matrix.elements.set(node.matrix);
-                Algebra.decomposeMat44(matrix, scale, rotation, position);
+                Algebra.DecomposeMat44(matrix, scale, rotation, position);
             } else {
                 this._warn(
                     `node[${node.name ?? bone.nodeIndex}] 的 matrix 长度不是 16，` +
@@ -492,9 +492,9 @@ export class GltfSkeletonBuilder {
             }
         }
 
-        Algebra.copy(position, bone.bindPosition);
-        Algebra.copy(rotation, bone.bindRotation);
-        Algebra.copy(scale, bone.bindScale);
+        Algebra.Copy(position, bone.bindPosition);
+        Algebra.Copy(rotation, bone.bindRotation);
+        Algebra.Copy(scale, bone.bindScale);
     }
 
 
@@ -509,7 +509,7 @@ export class GltfSkeletonBuilder {
         if (effectiveMeshNodeIndex >= 0) {
             try {
                 meshWorld = this._getNodeWorldMatrix(effectiveMeshNodeIndex);
-                inverseMeshWorld = Algebra.invertAffine(meshWorld, new Matrix44());
+                inverseMeshWorld = Algebra.InvertAffine(meshWorld, new Matrix44());
             } catch (error) {
                 this._warn(
                     `网格 node[${effectiveMeshNodeIndex}] 世界矩阵计算失败: ` +
@@ -539,9 +539,9 @@ export class GltfSkeletonBuilder {
             }
 
             if (inverseMeshWorld) {
-                Algebra.multiplyMat44(inverseMeshWorld, parentWorld, matrices[i]);
+                Algebra.MultiplyMat44(inverseMeshWorld, parentWorld, matrices[i]);
             } else {
-                Algebra.copy(parentWorld, matrices[i]);
+                Algebra.Copy(parentWorld, matrices[i]);
             }
         }
 
@@ -583,7 +583,7 @@ export class GltfSkeletonBuilder {
             scaleValues?.[2] ?? 1
         );
 
-        Algebra.composeMat44(scale, rotation, position, matrix);
+        Algebra.ComposeMat44(scale, rotation, position, matrix);
         return matrix;
     }
 
@@ -605,9 +605,9 @@ export class GltfSkeletonBuilder {
 
         if (parentIndex >= 0) {
             const parentWorld = this._getNodeWorldMatrix(parentIndex, visiting);
-            Algebra.multiplyMat44(parentWorld, local, world);
+            Algebra.MultiplyMat44(parentWorld, local, world);
         } else {
-            Algebra.copy(local, world);
+            Algebra.Copy(local, world);
         }
 
         visiting.delete(nodeIndex);

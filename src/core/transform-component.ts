@@ -1,7 +1,7 @@
 import { Vector3 } from '../math/vector3';
 import { Quaternion } from '../math/quaternion';
 import { Matrix44 } from '../math/matrix44';
-import { Algebra } from '../math/algebra';
+import * as Algebra from '../math/algebra';
 import { Component } from './component';
 import { COMPONENT_TYPE } from '../constant';
 
@@ -31,7 +31,7 @@ export class TransformComponent extends Component {
     }
 
     public set position(value: Vector3) {
-        Algebra.copy(value, this._position);
+        Algebra.Copy(value, this._position);
         this.needUpdate = true;
     }
 
@@ -40,7 +40,7 @@ export class TransformComponent extends Component {
     }
 
     public set rotation(value: Quaternion) {
-        Algebra.copy(value, this._rotation);
+        Algebra.Copy(value, this._rotation);
         this.needUpdate = true;
     }
 
@@ -49,7 +49,7 @@ export class TransformComponent extends Component {
     }
 
     public set scale(value: Vector3) {
-        Algebra.copy(value, this._scale);
+        Algebra.Copy(value, this._scale);
         this.needUpdate = true;
     }
 
@@ -71,45 +71,45 @@ export class TransformComponent extends Component {
     }
 
     public set localMatrix(value: Matrix44) {
-        Algebra.decomposeMat44(value, this._scale, this._rotation, this._position);
+        Algebra.DecomposeMat44(value, this._scale, this._rotation, this._position);
         this.needUpdate = true;
     }
 
     public getWorldScale(out?: Vector3): Vector3 {
         const _out = out || new Vector3(1, 1, 1);
-        Algebra.copy(this._wldScale, _out);
+        Algebra.Copy(this._wldScale, _out);
         return _out;
     }
 
     public getWorldPosition(out?: Vector3): Vector3 {
         const _out = out || new Vector3(0, 0, 0);
-        Algebra.copy(this._wldPosition, _out);
+        Algebra.Copy(this._wldPosition, _out);
         return _out;
     }
 
     public getWorldRotation(out?: Quaternion): Quaternion {
         const _out = out || new Quaternion(0, 0, 0, 1);
-        Algebra.copy(this._wldRotation, _out);
+        Algebra.Copy(this._wldRotation, _out);
         return _out;
     }
 
     public updateWorldMatrix(parentWorldMatrix?: Matrix44): void {
         const localMatrix = this._localMatrix;
         // 始终合成一次本地矩阵：position/rotation/scale 是可变的，
-        // 允许调用方用 Algebra.xxx(out) 原地写入而不置脏，这里用快照比对兜住。
-        Algebra.composeMat44(this._scale, this._rotation, this._position, localMatrix);
+        // 允许调用方用 Algebra.Set3(out) 原地写入而不置脏，这里用快照比对兜住。
+        Algebra.ComposeMat44(this._scale, this._rotation, this._position, localMatrix);
         const localChanged = this._isLocalChanged(localMatrix);
 
         // 仅在"没有父级 + 本地未变 + 未显式置脏"时跳过，避免根节点原地修改后不更新
         if (!this.needUpdate && !localChanged && !parentWorldMatrix) return;
 
         if (parentWorldMatrix) {
-            Algebra.multiplyMat44(parentWorldMatrix, localMatrix, this._worldMatrix);
+            Algebra.MultiplyMat44(parentWorldMatrix, localMatrix, this._worldMatrix);
         } else {
-            Algebra.copy(localMatrix, this._worldMatrix);
+            Algebra.Copy(localMatrix, this._worldMatrix);
         }
 
-        Algebra.decomposeMat44(this._worldMatrix, this._wldScale, this._wldRotation, this._wldPosition);
+        Algebra.DecomposeMat44(this._worldMatrix, this._wldScale, this._wldRotation, this._wldPosition);
 
         this.needUpdate = false;
         this._worldVersion++;

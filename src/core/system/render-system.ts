@@ -9,7 +9,7 @@ import { INSTANCING_STATS_TYPE } from "../../geometry/instance-stats";
 import { Viewport } from "../viewport";
 import { RenderItem } from "./render-item";
 import type { LODSelectable } from "../../graphic/lod-mesh-component";
-import { Algebra } from "../../math/algebra";
+import * as Algebra from "../../math/algebra";
 import { Sphere } from "../../math/sphere";
 import { Stats } from "../../util/stats";
 import { Renderer } from "../renderer";
@@ -126,7 +126,7 @@ export class RenderSystem extends AbstractSystem {
 
             // 实例批使用组件侧聚合包围体；LOD 使用全级别并集；普通网格等价于几何体包围球
             const sphere = graphicComponent.localBoundingSphere;
-            Algebra.transformSphereByMat44(sphere, worldMatrix, this._sphere);
+            Algebra.TransformSphereByMat44(sphere, worldMatrix, this._sphere);
             if (!Geometry.frustumContainsSphere(frustum, this._sphere)) {
                 Stats.frameAccumulate(RENDER_STATS_TYPE.CULLED_BY_FRUSTUM);
                 continue;

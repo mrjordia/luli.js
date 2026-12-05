@@ -2,7 +2,7 @@ import { Nullable } from '../util/nullable';
 import { UUIDGenerator } from '../util/uuid';
 import { Color3 } from '../math/color3';
 import { BLEND_MODE, BUFFER_TYPE, DEPTH_COMPARE_MODE, MATERIAL_BIND_RESOURCE_KIND, MESH_MATERIAL_SIDE, STENCIL_PASS_MODE, TOPOLOGY, VIEW_DIMENSION } from '../constant';
-import { Algebra } from '../math/algebra';
+import * as Algebra from '../math/algebra';
 import { getGPUDevice } from '../core/gpu-device-provider';
 import { GPUBufferResource } from '../core/resource/gpu-buffer-resource';
 import { ResourceManager } from '../core/resource/resource-manager';
@@ -310,7 +310,7 @@ export abstract class AbstractMaterial {
     }
 
     public set albedoColor(color: Color3) {
-        Algebra.copy(color, this._albedoColor);
+        Algebra.Copy(color, this._albedoColor);
         this.queueUpdateParams();
     }
 

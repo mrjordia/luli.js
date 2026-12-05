@@ -1,4 +1,4 @@
-import { Algebra } from '../math/algebra';
+import * as Algebra from '../math/algebra';
 import { LIGHT_TYPE, MAX_SHADOW_CASCADES } from '../constant';
 import { Vector3 } from '../math/vector3';
 import { AbstractLightComponent, AbstractLightComponentConfig } from './abstract-light-component';
@@ -18,7 +18,7 @@ export class DirectionalLightComponent extends AbstractLightComponent {
     constructor(config: Partial<DirectionalLightComponentConfig> = {}) {
         super({
             ...config,
-            direction: config.direction ? Algebra.normalized(config.direction) : Algebra.normalized(new Vector3(-1, -1, -1)),
+            direction: config.direction ? Algebra.Normalized(config.direction) : Algebra.Normalized(new Vector3(-1, -1, -1)),
             cascadeCount: Math.max(1, Math.min(MAX_SHADOW_CASCADES, config.cascadeCount ?? 3)),
             cascadeSplitLambda: Math.max(0, Math.min(1, config.cascadeSplitLambda ?? 0.75)),
         } as DirectionalLightComponentConfig);
@@ -30,7 +30,7 @@ export class DirectionalLightComponent extends AbstractLightComponent {
     }
 
     public set direction(direction: Vector3) {
-        Algebra.copy<Vector3>(Algebra.normalized(direction), (this._config as DirectionalLightComponentConfig).direction);
+        Algebra.Copy<Vector3>(Algebra.Normalized(direction), (this._config as DirectionalLightComponentConfig).direction);
     }
 
     public get cascadeCount(): number {

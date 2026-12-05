@@ -1,6 +1,6 @@
 import { ALGEBRA_PRIMITIVE_TYPE } from "../constant";
 import { AbstractAlgebraPrimitive } from "./abstract-algebra-primitive";
-import { Algebra } from "./algebra";
+import * as Algebra from "./algebra";
 import { Vector3 } from "./vector3";
 
 export class Plane extends AbstractAlgebraPrimitive {
@@ -22,7 +22,7 @@ export class Plane extends AbstractAlgebraPrimitive {
     }
 
     public getNormal(out: Vector3): Vector3 {
-        return Algebra.set3(out, this.elements[0], this.elements[1], this.elements[2]);
+        return Algebra.Set3(out, this.elements[0], this.elements[1], this.elements[2]);
     }
 
     public setNormal(normalX: number, normalY: number, normalZ: number): Plane {

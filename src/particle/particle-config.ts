@@ -1,4 +1,5 @@
-import { Algebra, EPSILON } from '../math/algebra';
+import * as Algebra from '../math/algebra';
+import { EPSILON } from '../math/algebra';
 import { Aabb } from '../math/aabb';
 import { Color4 } from '../math/color4';
 import { Sphere } from '../math/sphere';
@@ -138,10 +139,10 @@ export function resolveParticleEmitterConfig(
         config.direction?.y ?? 1,
         config.direction?.z ?? 0
     );
-    if (Algebra.lengthSq(direction) < EPSILON) {
-        Algebra.set3(direction, 0, 1, 0);
+    if (Algebra.LengthSq(direction) < EPSILON) {
+        Algebra.Set3(direction, 0, 1, 0);
     }
-    Algebra.normalize(direction, direction);
+    Algebra.Normalize(direction, direction);
 
     const shapeSize = new Vector3(
         config.shapeSize?.x ?? 1,
@@ -155,9 +156,9 @@ export function resolveParticleEmitterConfig(
     );
 
     const startColor = new Color4();
-    Algebra.copy(config.startColor ?? new Color4(1, 1, 1, 1), startColor);
+    Algebra.Copy(config.startColor ?? new Color4(1, 1, 1, 1), startColor);
     const endColor = new Color4();
-    Algebra.copy(config.endColor ?? new Color4(1, 1, 1, 0), endColor);
+    Algebra.Copy(config.endColor ?? new Color4(1, 1, 1, 0), endColor);
 
     const maxParticles = Math.max(0, Math.floor(config.maxParticles ?? DEFAULT_PARTICLE_MAX_PARTICLES));
     const capacity = Math.max(1, Math.floor(config.capacity ?? DEFAULT_PARTICLE_CAPACITY));
@@ -283,9 +284,9 @@ export function computeParticleFixedBounds(
         if (config.gravity.z < 0) minZ -= d; else maxZ += d;
     }
 
-    Algebra.set6(outAabb, minX, minY, minZ, maxX, maxY, maxZ);
+    Algebra.Set6(outAabb, minX, minY, minZ, maxX, maxY, maxZ);
     const cx = (minX + maxX) * 0.5;
     const cy = (minY + maxY) * 0.5;
     const cz = (minZ + maxZ) * 0.5;
-    Algebra.set4(outSphere, cx, cy, cz, Math.hypot(maxX - cx, maxY - cy, maxZ - cz));
+    Algebra.Set4(outSphere, cx, cy, cz, Math.hypot(maxX - cx, maxY - cy, maxZ - cz));
 }

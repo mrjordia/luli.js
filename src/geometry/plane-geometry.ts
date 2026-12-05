@@ -1,4 +1,5 @@
-import { Algebra, EPSILON } from "../math/algebra";
+import * as Algebra from "../math/algebra";
+import { EPSILON } from "../math/algebra";
 import { AbstractMeshGeometry, AbstractMeshGeometryConfig } from "./abstract-mesh-geometry";
 
 export interface PlaneGeometryConfig extends AbstractMeshGeometryConfig {
@@ -24,8 +25,8 @@ export class PlaneGeometry extends AbstractMeshGeometry {
         const cnf = this.config as PlaneGeometryConfig;
         const hw = cnf.width * 0.5;
         const hh = cnf.height * 0.5;
-        Algebra.set6(this.aabb, -hw, -hh, -EPSILON, hw, hh, EPSILON);
-        Algebra.set4(this.boundingSphere, 0, 0, 0, Math.sqrt(hw * hw + hh * hh));
+        Algebra.Set6(this.aabb, -hw, -hh, -EPSILON, hw, hh, EPSILON);
+        Algebra.Set4(this.boundingSphere, 0, 0, 0, Math.sqrt(hw * hw + hh * hh));
     }
 
     protected generateMeshData(): void {

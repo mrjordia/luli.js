@@ -1,4 +1,5 @@
-import { Algebra, EPSILON } from '../math/algebra';
+import * as Algebra from '../math/algebra';
+import { EPSILON } from '../math/algebra';
 import { Aabb } from '../math/aabb';
 import { Matrix44 } from '../math/matrix44';
 import { Sphere } from '../math/sphere';
@@ -99,8 +100,8 @@ export class ParticleEmitter {
         this._capacity = buffer.capacity;
         this._allocate(this._capacity);
 
-        Algebra.copy(this._config.direction, this._direction);
-        Algebra.copy(this._config.gravity, this._gravity);
+        Algebra.Copy(this._config.direction, this._direction);
+        Algebra.Copy(this._config.gravity, this._gravity);
         this._prepareDirectionBasis();
         this._prepareAtlas();
         this._resetBounds();
@@ -203,7 +204,7 @@ export class ParticleEmitter {
         if (!matrix) {
             this._hasSpawnMatrix = false;
         } else {
-            Algebra.copy(matrix, this._spawnMatrix);
+            Algebra.Copy(matrix, this._spawnMatrix);
             this._hasSpawnMatrix = true;
         }
         if (this._config.boundsMode === PARTICLE_BOUNDS_MODE.FIXED) {
@@ -313,13 +314,13 @@ export class ParticleEmitter {
     private _prepareDirectionBasis(): void {
         const dir = this._direction;
         const fallbackUp = Math.abs(dir.y) > 0.99 ? new Vector3(1, 0, 0) : new Vector3(0, 1, 0);
-        Algebra.cross(dir, fallbackUp, this._directionRight);
-        if (Algebra.lengthSq(this._directionRight) < EPSILON) {
-            Algebra.set3(this._directionRight, 1, 0, 0);
+        Algebra.Cross(dir, fallbackUp, this._directionRight);
+        if (Algebra.LengthSq(this._directionRight) < EPSILON) {
+            Algebra.Set3(this._directionRight, 1, 0, 0);
         }
-        Algebra.normalize(this._directionRight, this._directionRight);
-        Algebra.cross(this._directionRight, dir, this._directionUp);
-        Algebra.normalize(this._directionUp, this._directionUp);
+        Algebra.Normalize(this._directionRight, this._directionRight);
+        Algebra.Cross(this._directionRight, dir, this._directionUp);
+        Algebra.Normalize(this._directionUp, this._directionUp);
     }
 
     private _prepareAtlas(): void {
@@ -335,8 +336,8 @@ export class ParticleEmitter {
 
     private _resetBounds(): void {
         if (this._config.boundsMode === PARTICLE_BOUNDS_MODE.ADAPTIVE) {
-            Algebra.set6(this._boundsAabb, 0, 0, 0, 0, 0, 0);
-            Algebra.set4(this._boundsSphere, 0, 0, 0, 0);
+            Algebra.Set6(this._boundsAabb, 0, 0, 0, 0, 0, 0);
+            Algebra.Set4(this._boundsSphere, 0, 0, 0, 0);
             return;
         }
         this._resetFixedBounds();
@@ -354,11 +355,11 @@ export class ParticleEmitter {
     /** 把基准固定包围体应用到当前包围体（WORLD 时按发射矩阵变换球体） */
     private _applyFixedBounds(): void {
         if (this._config.simulationSpace === PARTICLE_SIMULATION_SPACE.WORLD && this._hasSpawnMatrix) {
-            Algebra.transformSphereByMat44(this._fixedSphere, this._spawnMatrix, this._boundsSphere);
+            Algebra.TransformSphereByMat44(this._fixedSphere, this._spawnMatrix, this._boundsSphere);
         } else {
-            Algebra.copy(this._fixedSphere, this._boundsSphere);
+            Algebra.Copy(this._fixedSphere, this._boundsSphere);
         }
-        Algebra.copy(this._fixedAabb, this._boundsAabb);
+        Algebra.Copy(this._fixedAabb, this._boundsAabb);
     }
 
     /** 单个固定子步：计时 / 发射 / 积分 / 紧凑化 */
@@ -432,7 +433,7 @@ export class ParticleEmitter {
 
             this._sampleShapePosition(this._tmpPosition);
             if (cfg.simulationSpace === PARTICLE_SIMULATION_SPACE.WORLD && this._hasSpawnMatrix) {
-                Algebra.transformVecByMat44(this._tmpPosition, this._spawnMatrix, this._tmpPosition);
+                Algebra.TransformVecByMat44(this._tmpPosition, this._spawnMatrix, this._tmpPosition);
             }
             const p = i * 3;
             this._positions[p] = this._tmpPosition.x;
@@ -487,7 +488,7 @@ export class ParticleEmitter {
             const phi = this._random() * Math.PI * 2;
             const r = cfg.shapeRadius * Math.cbrt(this._random());
             const s = Math.sqrt(Math.max(0, 1 - u * u));
-            Algebra.set3(out, r * s * Math.cos(phi), r * u, r * s * Math.sin(phi));
+            Algebra.Set3(out, r * s * Math.cos(phi), r * u, r * s * Math.sin(phi));
             return;
         }
 
@@ -495,7 +496,7 @@ export class ParticleEmitter {
             const hx = cfg.shapeSize.x * 0.5;
             const hy = cfg.shapeSize.y * 0.5;
             const hz = cfg.shapeSize.z * 0.5;
-            Algebra.set3(
+            Algebra.Set3(
                 out,
                 this._randomRange(-hx, hx),
                 this._randomRange(-hy, hy),
@@ -504,14 +505,14 @@ export class ParticleEmitter {
             return;
         }
 
-        Algebra.set3(out, 0, 0, 0);
+        Algebra.Set3(out, 0, 0, 0);
     }
 
     /** 在主方向周围的球冠内均匀采样（spread 为半角） */
     private _randomConeDirection(out: Vector3): void {
         const spread = this._config.spread;
         if (spread <= 0) {
-            Algebra.copy(this._direction, out);
+            Algebra.Copy(this._direction, out);
             return;
         }
 
@@ -525,20 +526,20 @@ export class ParticleEmitter {
         out.elements[0] = this._direction.x * cosTheta + this._directionRight.x * x + this._directionUp.x * y;
         out.elements[1] = this._direction.y * cosTheta + this._directionRight.y * x + this._directionUp.y * y;
         out.elements[2] = this._direction.z * cosTheta + this._directionRight.z * x + this._directionUp.z * y;
-        Algebra.normalize(out, out);
+        Algebra.Normalize(out, out);
     }
 
     /** 用发射世界矩阵的 3×3 部分旋转方向并归一化（WORLD 空间发射） */
     private _transformDirectionBySpawnMatrix(out: Vector3): void {
         const e = this._spawnMatrix.elements;
         const x = out.x, y = out.y, z = out.z;
-        Algebra.set3(
+        Algebra.Set3(
             out,
             x * e[0] + y * e[4] + z * e[8],
             x * e[1] + y * e[5] + z * e[9],
             x * e[2] + y * e[6] + z * e[10]
         );
-        Algebra.normalize(out, out);
+        Algebra.Normalize(out, out);
     }
 
     private _sampleUvOffset(index: number): void {
@@ -676,15 +677,15 @@ export class ParticleEmitter {
         maxX: number, maxY: number, maxZ: number
     ): void {
         if (this._count === 0) {
-            Algebra.set6(this._boundsAabb, 0, 0, 0, 0, 0, 0);
-            Algebra.set4(this._boundsSphere, 0, 0, 0, 0);
+            Algebra.Set6(this._boundsAabb, 0, 0, 0, 0, 0, 0);
+            Algebra.Set4(this._boundsSphere, 0, 0, 0, 0);
             return;
         }
-        Algebra.set6(this._boundsAabb, minX, minY, minZ, maxX, maxY, maxZ);
+        Algebra.Set6(this._boundsAabb, minX, minY, minZ, maxX, maxY, maxZ);
         const cx = (minX + maxX) * 0.5;
         const cy = (minY + maxY) * 0.5;
         const cz = (minZ + maxZ) * 0.5;
-        Algebra.set4(
+        Algebra.Set4(
             this._boundsSphere,
             cx, cy, cz,
             Math.hypot(maxX - cx, maxY - cy, maxZ - cz)
@@ -698,7 +699,7 @@ export class ParticleEmitter {
         this.buffer.destroy();
         this._allocate(0);
         this._capacity = 0;
-        Algebra.set4(this._boundsSphere, 0, 0, 0, 0);
-        Algebra.set6(this._boundsAabb, 0, 0, 0, 0, 0, 0);
+        Algebra.Set4(this._boundsSphere, 0, 0, 0, 0);
+        Algebra.Set6(this._boundsAabb, 0, 0, 0, 0, 0, 0);
     }
 }

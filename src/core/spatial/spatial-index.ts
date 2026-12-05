@@ -1,6 +1,6 @@
 import { COMPONENT_TYPE } from '../../constant';
 import type { GraphicComponent } from '../../graphic/graphic-component';
-import { Algebra } from '../../math/algebra';
+import * as Algebra from '../../math/algebra';
 import type { Frustum } from '../../math/frustum';
 import { Ray } from '../../math/ray';
 import { Sphere } from '../../math/sphere';
@@ -251,7 +251,7 @@ export class SpatialIndex {
     /** 计算世界空间包围体（球与剔除口径一致；AABB 由球推出，保守） */
     private _writeBounds(entry: SpatialEntry): void {
         const transform = entry.entity.transformComponent;
-        Algebra.transformSphereByMat44(entry.component.localBoundingSphere, transform.worldMatrix, _worldSphere);
+        Algebra.TransformSphereByMat44(entry.component.localBoundingSphere, transform.worldMatrix, _worldSphere);
         const elements = _worldSphere.elements;
 
         entry.cx = elements[0];

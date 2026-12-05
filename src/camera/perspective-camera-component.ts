@@ -1,5 +1,6 @@
 import { AbstractFrustumCameraComponent, AbstractFrustumCameraComponentConfig } from "./abstract-frustum-camera-component";
-import { Algebra, D2R } from "../math/algebra";
+import * as Algebra from "../math/algebra";
+import { D2R } from "../math/algebra";
 
 export interface PerspectiveCameraComponentConfig extends AbstractFrustumCameraComponentConfig {
     fovInRadian?: number;
@@ -33,7 +34,7 @@ export class PerspectiveCameraComponent extends AbstractFrustumCameraComponent {
 
     protected updateProjectionMatrix(): void {
 
-        Algebra.makePerspective(this._fov,this._aspect, this._near, this._far, this.projectionMatrix);
+        Algebra.MakePerspective(this._fov,this._aspect, this._near, this._far, this.projectionMatrix);
 
     }
 }

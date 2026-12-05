@@ -9,7 +9,7 @@ import { Matrix44 } from '../math/matrix44';
 import { Sphere } from '../math/sphere';
 import { Aabb } from '../math/aabb';
 import { Color4 } from '../math/color4';
-import { Algebra } from '../math/algebra';
+import * as Algebra from '../math/algebra';
 import { COLOR_SPACE } from '../color/color-space';
 
 export interface InstancedMeshComponentConfig extends GraphicComponentConfig {
@@ -143,7 +143,7 @@ export class InstancedMeshComponent extends GraphicComponent {
 
         for (let i = 0; i < count; i++) {
             this._instanceBuffer.getMatrixAt(i, this._tmpMatrix);
-            Algebra.transformSphereByMat44(baseSphere, this._tmpMatrix, this._tmpSphere);
+            Algebra.TransformSphereByMat44(baseSphere, this._tmpMatrix, this._tmpSphere);
             const se = this._tmpSphere.elements;
             const r = se[3];
             if (se[0] - r < minX) minX = se[0] - r;

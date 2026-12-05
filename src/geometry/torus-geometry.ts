@@ -1,5 +1,5 @@
 import { AbstractMeshGeometry, AbstractMeshGeometryConfig } from "./abstract-mesh-geometry";
-import { Algebra } from "../math/algebra";
+import * as Algebra from "../math/algebra";
 
 export interface TorusGeometryConfig extends AbstractMeshGeometryConfig {
     radius: number;
@@ -26,8 +26,8 @@ export class TorusGeometry extends AbstractMeshGeometry {
         const cnf = this.config as TorusGeometryConfig;
         const t = cnf.tube;
         const r = cnf.radius + t;
-        Algebra.set6(this.aabb, -r, -t, -r, r, t, r);
-        Algebra.set4(this.boundingSphere, 0, 0, 0, r);
+        Algebra.Set6(this.aabb, -r, -t, -r, r, t, r);
+        Algebra.Set4(this.boundingSphere, 0, 0, 0, r);
     }
 
     protected generateMeshData(): void {

@@ -1,6 +1,6 @@
 import { AbstractMeshGeometry, AbstractMeshGeometryConfig } from "./abstract-mesh-geometry";
 import { Vector3 } from '../math/vector3';
-import { Algebra } from "../math/algebra";
+import * as Algebra from "../math/algebra";
 
 enum AXIS_NAME {
     X = 'x',
@@ -51,8 +51,8 @@ export class BoxGeometry extends AbstractMeshGeometry {
         const hw = cnf.width * 0.5;
         const hh = cnf.height * 0.5;
         const hd = cnf.depth * 0.5;
-        Algebra.set6(this.aabb, -hw, -hh, -hd, hw, hh, hd);
-        Algebra.set4(this.boundingSphere, 0, 0, 0, Math.sqrt(hw * hw + hh * hh + hd * hd));
+        Algebra.Set6(this.aabb, -hw, -hh, -hd, hw, hh, hd);
+        Algebra.Set4(this.boundingSphere, 0, 0, 0, Math.sqrt(hw * hw + hh * hh + hd * hd));
     }
 
     protected generateMeshData(): void {

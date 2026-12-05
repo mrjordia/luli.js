@@ -1,5 +1,6 @@
 import { AbstractMeshGeometry, AbstractMeshGeometryConfig } from "./abstract-mesh-geometry";
-import { Algebra, EPSILON } from "../math/algebra";
+import * as Algebra from "../math/algebra";
+import { EPSILON } from "../math/algebra";
 
 export interface CircleGeometryConfig extends AbstractMeshGeometryConfig {
     radius: number;
@@ -22,8 +23,8 @@ export class CircleGeometry extends AbstractMeshGeometry {
 
     protected updateSize(): void {
         const r = (this.config as CircleGeometryConfig).radius;
-        Algebra.set6(this.aabb, -r, -r, -EPSILON, r, r, EPSILON);
-        Algebra.set4(this.boundingSphere, 0, 0, 0, r);
+        Algebra.Set6(this.aabb, -r, -r, -EPSILON, r, r, EPSILON);
+        Algebra.Set4(this.boundingSphere, 0, 0, 0, r);
     }
 
     protected generateMeshData(): void {

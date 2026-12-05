@@ -1,5 +1,5 @@
 import { Matrix44 } from '../../math/matrix44';
-import { Algebra } from '../../math/algebra';
+import * as Algebra from '../../math/algebra';
 import { ResourceManager } from '../resource/resource-manager';
 import { GPUBufferResource } from '../resource/gpu-buffer-resource';
 import { getGPUDevice } from '../gpu-device-provider';
@@ -58,9 +58,9 @@ export class ObjectData {
   }
 
   public update(worldMatrix: Matrix44) {
-    Algebra.copy(worldMatrix, this.worldMatrix);
-    Algebra.invertAffine(worldMatrix, this.normalMatrix);
-    Algebra.transposeMat44(this.normalMatrix, this.normalMatrix);
+    Algebra.Copy(worldMatrix, this.worldMatrix);
+    Algebra.InvertAffine(worldMatrix, this.normalMatrix);
+    Algebra.TransposeMat44(this.normalMatrix, this.normalMatrix);
 
     // 0..32 在下面被完整覆盖；33..35 是 `TransformMatrix` 的对齐 pad（shader 不读），
     // 只清尾部即可。原先整块 36 float 清零 = 每对象每帧多 33 次写。

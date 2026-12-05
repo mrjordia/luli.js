@@ -4,7 +4,7 @@ import { BoneAttachmentComponent } from '../../animation/bone-attachment-compone
 import { SkeletonComponent } from '../../animation/skeleton-component';
 import { COMPONENT_TYPE, SYSTEM_PRIORITY, SYSTEM_TYPE } from '../../constant';
 import { Matrix44 } from '../../math/matrix44';
-import { Algebra } from '../../math/algebra';
+import * as Algebra from '../../math/algebra';
 
 /**
  * 骨骼挂点系统。
@@ -51,18 +51,18 @@ export class AttachmentSystem extends AbstractSystem {
         const parentWorld = entity.parent?.worldMatrix ?? null;
 
         // mesh space -> world -> attachment local
-        Algebra.multiplyMat44(
+        Algebra.MultiplyMat44(
             skeletonEntity.worldMatrix,
             skeletonComponent.boneWorldMatrices[boneIndex],
             this._boneWorld
         );
-        Algebra.multiplyMat44(this._boneWorld, attachment.offset, this._boneWorld);
+        Algebra.MultiplyMat44(this._boneWorld, attachment.offset, this._boneWorld);
 
         if (parentWorld) {
-            Algebra.invertAffine(parentWorld, this._inverseParent);
-            Algebra.multiplyMat44(this._inverseParent, this._boneWorld, this._local);
+            Algebra.InvertAffine(parentWorld, this._inverseParent);
+            Algebra.MultiplyMat44(this._inverseParent, this._boneWorld, this._local);
         } else {
-            Algebra.copy(this._boneWorld, this._local);
+            Algebra.Copy(this._boneWorld, this._local);
         }
 
         transform.localMatrix = this._local;

@@ -1,5 +1,5 @@
 import { AbstractMeshGeometry, AbstractMeshGeometryConfig } from "./abstract-mesh-geometry";
-import { Algebra } from "../math/algebra";
+import * as Algebra from "../math/algebra";
 
 export interface CylinderGeometryConfig extends AbstractMeshGeometryConfig {
     radiusTop: number;
@@ -32,8 +32,8 @@ export class CylinderGeometry extends AbstractMeshGeometry {
         const cnf = this.config as CylinderGeometryConfig;
         const r = Math.max(cnf.radiusTop, cnf.radiusBottom);
         const halfH = cnf.height / 2;
-        Algebra.set6(this.aabb, -r, -halfH, -r, r, halfH, r);
-        Algebra.set4(this.boundingSphere, 0, 0, 0, Math.sqrt(r * r + halfH * halfH));
+        Algebra.Set6(this.aabb, -r, -halfH, -r, r, halfH, r);
+        Algebra.Set4(this.boundingSphere, 0, 0, 0, Math.sqrt(r * r + halfH * halfH));
     }
 
     protected generateMeshData(): void {

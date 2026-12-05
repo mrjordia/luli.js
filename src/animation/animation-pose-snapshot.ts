@@ -1,6 +1,6 @@
 import { Vector3 } from '../math/vector3';
 import { Quaternion } from '../math/quaternion';
-import { Algebra } from '../math/algebra';
+import * as Algebra from '../math/algebra';
 import { AnimationPoseBuffer, AnimationQuaternionBlend } from './animation-pose-buffer';
 
 /**
@@ -25,9 +25,9 @@ export class AnimationPoseSnapshot extends AnimationPoseBuffer {
         this.ensureCapacity(boneCount);
         const count = Math.min(boneCount, this.boneCount);
         for (let i = 0; i < count; i++) {
-            Algebra.copy(positions[i], this.positions[i]);
-            Algebra.copy(rotations[i], this.rotations[i]);
-            Algebra.copy(scales[i], this.scales[i]);
+            Algebra.Copy(positions[i], this.positions[i]);
+            Algebra.Copy(rotations[i], this.rotations[i]);
+            Algebra.Copy(scales[i], this.scales[i]);
         }
     }
 
@@ -48,7 +48,7 @@ export class AnimationPoseSnapshot extends AnimationPoseBuffer {
 
         const count = Math.min(boneCount, this.boneCount);
         for (let i = 0; i < count; i++) {
-            Algebra.lerp(this.positions[i], outPositions[i], t, outPositions[i] as Vector3);
+            Algebra.Lerp(this.positions[i], outPositions[i], t, outPositions[i] as Vector3);
             if (quaternionBlend === 'nlerp') {
                 const out = outRotations[i] as Quaternion;
                 const a = this.rotations[i].elements;
@@ -56,11 +56,11 @@ export class AnimationPoseSnapshot extends AnimationPoseBuffer {
                 const dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
                 const sign = dot < 0 ? -1 : 1;
                 for (let c = 0; c < 4; c++) b[c] = a[c] + (b[c] * sign - a[c]) * t;
-                Algebra.normalize(out, out);
+                Algebra.Normalize(out, out);
             } else {
-                Algebra.slerpQuat(this.rotations[i], outRotations[i], t, outRotations[i] as Quaternion);
+                Algebra.SlerpQuat(this.rotations[i], outRotations[i], t, outRotations[i] as Quaternion);
             }
-            Algebra.lerp(this.scales[i], outScales[i], t, outScales[i] as Vector3);
+            Algebra.Lerp(this.scales[i], outScales[i], t, outScales[i] as Vector3);
         }
     }
 }

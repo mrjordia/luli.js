@@ -1,6 +1,6 @@
 import { AbstractMeshMaterial, AbstractMeshMaterialConfig } from "./abstract-mesh-material";
 import { Color3 } from '../math/color3';
-import { Algebra } from '../math/algebra';
+import * as Algebra from '../math/algebra';
 import { Nullable } from '../util/nullable';
 import { ShaderManager } from "../shader/shader-manager";
 import { ResourceManager } from "../core/resource/resource-manager";
@@ -106,7 +106,7 @@ export class MeshLambertMaterial extends AbstractMeshMaterial {
     }
 
     public set albedoColor(color: Color3) {
-        Algebra.copy(color, this._albedoColor);
+        Algebra.Copy(color, this._albedoColor);
         this.updateMaterialParamsInternal();
     }
     public get albedoColor(): Color3 { return this._albedoColor; }

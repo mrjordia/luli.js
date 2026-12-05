@@ -1,5 +1,5 @@
 import { AbstractMeshGeometry, AbstractMeshGeometryConfig } from "./abstract-mesh-geometry";
-import { Algebra } from "../math/algebra";
+import * as Algebra from "../math/algebra";
 
 export interface CapsuleGeometryConfig extends AbstractMeshGeometryConfig {
     radius: number;
@@ -27,8 +27,8 @@ export class CapsuleGeometry extends AbstractMeshGeometry {
         const r = cnf.radius;
         const h = cnf.height;
         const halfBody = h / 2 - r;
-        Algebra.set6(this.aabb, -r, -halfBody, -r, r, halfBody, r);
-        Algebra.set4(this.boundingSphere, 0, 0, 0, Math.sqrt(r * r + halfBody * halfBody));
+        Algebra.Set6(this.aabb, -r, -halfBody, -r, r, halfBody, r);
+        Algebra.Set4(this.boundingSphere, 0, 0, 0, Math.sqrt(r * r + halfBody * halfBody));
     }
 
     protected generateMeshData(): void {

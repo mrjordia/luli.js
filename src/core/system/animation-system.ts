@@ -19,7 +19,7 @@ import { AnimationState } from '../../animation/animation-state';
 import { Vector3 } from '../../math/vector3';
 import { Quaternion } from '../../math/quaternion';
 import { Matrix44 } from '../../math/matrix44';
-import { Algebra } from '../../math/algebra';
+import * as Algebra from '../../math/algebra';
 import { Stats } from '../../util/stats';
 import { AnimationScheduler } from '../../animation/animation-scheduler';
 import {
@@ -399,7 +399,7 @@ export class AnimationSystem extends AbstractSystem {
                     posWeight += w;
                     hasPos = true;
                 } else if (missing === ANIMATION_MISSING_CHANNEL_MODE.BIND) {
-                    Algebra.copy(bone.bindPosition, this._tmpPos);
+                    Algebra.Copy(bone.bindPosition, this._tmpPos);
                     this._accumulateVector(
                         this._layerPose.positions[i], this._tmpPos, w, posWeight, hasPos
                     );
@@ -419,7 +419,7 @@ export class AnimationSystem extends AbstractSystem {
                     rotWeight += w;
                     hasRot = true;
                 } else if (missing === ANIMATION_MISSING_CHANNEL_MODE.BIND) {
-                    Algebra.copy(bone.bindRotation, this._tmpRot);
+                    Algebra.Copy(bone.bindRotation, this._tmpRot);
                     this._accumulateQuaternion(
                         this._layerPose.rotations[i],
                         this._tmpRot,
@@ -439,7 +439,7 @@ export class AnimationSystem extends AbstractSystem {
                     scaleWeight += w;
                     hasScale = true;
                 } else if (missing === ANIMATION_MISSING_CHANNEL_MODE.BIND) {
-                    Algebra.copy(bone.bindScale, this._tmpScale);
+                    Algebra.Copy(bone.bindScale, this._tmpScale);
                     this._accumulateVector(
                         this._layerPose.scales[i], this._tmpScale, w, scaleWeight, hasScale
                     );
@@ -464,7 +464,7 @@ export class AnimationSystem extends AbstractSystem {
             const scaleAlpha = hasScale ? applyAlpha(scaleWeight) : 0;
 
             if (posAlpha > 0) {
-                Algebra.lerp(
+                Algebra.Lerp(
                     this._pose.positions[i],
                     this._layerPose.positions[i],
                     posAlpha,
@@ -480,7 +480,7 @@ export class AnimationSystem extends AbstractSystem {
                 );
             }
             if (scaleAlpha > 0) {
-                Algebra.lerp(
+                Algebra.Lerp(
                     this._pose.scales[i],
                     this._layerPose.scales[i],
                     scaleAlpha,
@@ -502,11 +502,11 @@ export class AnimationSystem extends AbstractSystem {
         hasValue: boolean
     ): void {
         if (!hasValue) {
-            Algebra.copy(value, accumulator);
+            Algebra.Copy(value, accumulator);
             return;
         }
         const t = weight / (previousWeight + weight);
-        Algebra.lerp(accumulator, value, t, accumulator);
+        Algebra.Lerp(accumulator, value, t, accumulator);
     }
 
     private _accumulateQuaternion(
@@ -518,7 +518,7 @@ export class AnimationSystem extends AbstractSystem {
         mode: AnimationQuaternionBlend
     ): void {
         if (!hasValue) {
-            Algebra.copy(value, accumulator);
+            Algebra.Copy(value, accumulator);
             return;
         }
         const t = weight / (previousWeight + weight);
@@ -540,10 +540,10 @@ export class AnimationSystem extends AbstractSystem {
             for (let c = 0; c < 4; c++) {
                 a[c] += (b[c] * sign - a[c]) * t;
             }
-            Algebra.normalize(accumulator, accumulator);
+            Algebra.Normalize(accumulator, accumulator);
             return;
         }
-        Algebra.slerpQuat(accumulator, value, t, accumulator);
+        Algebra.SlerpQuat(accumulator, value, t, accumulator);
     }
 
     /** 加法状态：把相对参考姿态的差值叠加到当前姿态（用于表情、微动作） */
@@ -587,9 +587,9 @@ export class AnimationSystem extends AbstractSystem {
             }
 
             if (this._sampleBoneRotationIfPresent(state, skeleton, i, this._tmpRot)) {
-                Algebra.inverseQuat(refRot, this._tmpRotInv);
-                Algebra.multiplyQuat(this._tmpRot, this._tmpRotInv, this._tmpRotDelta);
-                Algebra.multiplyQuat(
+                Algebra.InverseQuat(refRot, this._tmpRotInv);
+                Algebra.MultiplyQuat(this._tmpRot, this._tmpRotInv, this._tmpRotDelta);
+                Algebra.MultiplyQuat(
                     this._tmpRotDelta,
                     this._pose.rotations[i],
                     this._pose.rotations[i]
@@ -680,7 +680,7 @@ export class AnimationSystem extends AbstractSystem {
         for (let i = 0; i < boneCount; i++) {
             const bone = skeleton.getBoneByIndex(i)!;
             // 组合本地 TRS 矩阵
-            Algebra.composeMat44(
+            Algebra.ComposeMat44(
                 this._pose.scales[i],
                 this._pose.rotations[i],
                 this._pose.positions[i],
@@ -692,12 +692,12 @@ export class AnimationSystem extends AbstractSystem {
                 // 通过 rootParentMatrices 把根骨骼变换到蒙皮网格节点空间。
                 const rootParentMatrix = skeleton.rootParentMatrices[i];
                 if (rootParentMatrix) {
-                    Algebra.multiplyMat44(rootParentMatrix, this._tmpMat, outMatrices[i]);
+                    Algebra.MultiplyMat44(rootParentMatrix, this._tmpMat, outMatrices[i]);
                 } else {
-                    Algebra.copy(this._tmpMat, outMatrices[i]);
+                    Algebra.Copy(this._tmpMat, outMatrices[i]);
                 }
             } else {
-                Algebra.multiplyMat44(outMatrices[bone.parentIndex], this._tmpMat, outMatrices[i]);
+                Algebra.MultiplyMat44(outMatrices[bone.parentIndex], this._tmpMat, outMatrices[i]);
             }
         }
     }
@@ -716,7 +716,7 @@ export class AnimationSystem extends AbstractSystem {
         for (let i = 0; i < count; i++) {
             const bone = skeleton.getBoneByIndex(i)!;
             // skinMatrix = boneWorldMatrix * inverseBindMatrix
-            Algebra.multiplyMat44(boneWorldMatrices[i], bone.inverseBindMatrix, skinMat);
+            Algebra.MultiplyMat44(boneWorldMatrices[i], bone.inverseBindMatrix, skinMat);
             outPalette.set(skinMat.elements, i * 16);
         }
     }

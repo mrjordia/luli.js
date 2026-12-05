@@ -1,7 +1,7 @@
 import type { GraphicComponent } from '../../graphic/graphic-component';
 import { Frustum } from '../../math/frustum';
 import { Geometry } from '../../math/geometry';
-import { Algebra } from '../../math/algebra';
+import * as Algebra from '../../math/algebra';
 import { Ray, rayAabbRange } from '../../math/ray';
 import { Sphere } from '../../math/sphere';
 import type { Entity } from '../entity';
@@ -141,7 +141,7 @@ export class OctreeNode {
         const entries = this.entries;
         for (let i = 0; i < entries.length; i++) {
             const entry = entries[i];
-            Algebra.set4(_nodeSphere, entry.cx, entry.cy, entry.cz, entry.radius);
+            Algebra.Set4(_nodeSphere, entry.cx, entry.cy, entry.cz, entry.radius);
             if (Geometry.frustumContainsSphere(frustum, _nodeSphere)) out.push(entry);
         }
 
@@ -222,7 +222,7 @@ export class OctreeNode {
     }
 
     private _intersectsFrustum(frustum: Frustum, radius: number): boolean {
-        Algebra.set4(_nodeSphere, this.centerX, this.centerY, this.centerZ, radius);
+        Algebra.Set4(_nodeSphere, this.centerX, this.centerY, this.centerZ, radius);
         return Geometry.frustumContainsSphere(frustum, _nodeSphere);
     }
 

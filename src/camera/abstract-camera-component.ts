@@ -1,6 +1,6 @@
 import { Component, ComponentConfig } from "../core/component";
 import { Matrix44 } from "../math/matrix44";
-import { Algebra } from "../math/algebra";
+import * as Algebra from "../math/algebra";
 import { COMPONENT_TYPE } from "../constant";
 import { Frustum } from "../math/frustum";
 
@@ -31,8 +31,8 @@ export abstract class AbstractCameraComponent extends Component {
     protected updateViewMatrix(): void {
         if (!this.entity) return;
         const trsComp = this.entity.transformComponent;
-        Algebra.copy(trsComp.worldMatrix, this.inverseViewMatrix);
-        Algebra.invertAffine(this.inverseViewMatrix, this.viewMatrix);
+        Algebra.Copy(trsComp.worldMatrix, this.inverseViewMatrix);
+        Algebra.InvertAffine(this.inverseViewMatrix, this.viewMatrix);
     }
 
     public updateMatrices(): void {
@@ -48,9 +48,9 @@ export abstract class AbstractCameraComponent extends Component {
 
         this.updateViewMatrix();
         this.updateProjectionMatrix();
-        Algebra.invertMat44(this.projectionMatrix, this.inverseProjectionMatrix);
-        Algebra.multiplyMat44(this.projectionMatrix, this.viewMatrix, this.viewProjectionMatrix);
-        Algebra.frustumFromViewProjection(this.frustum, this.viewProjectionMatrix);
+        Algebra.InvertMat44(this.projectionMatrix, this.inverseProjectionMatrix);
+        Algebra.MultiplyMat44(this.projectionMatrix, this.viewMatrix, this.viewProjectionMatrix);
+        Algebra.FrustumFromViewProjection(this.frustum, this.viewProjectionMatrix);
         this.needUpdate = false;
     }
 }

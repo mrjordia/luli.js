@@ -3,7 +3,7 @@ import { Skeleton } from './skeleton';
 import { Matrix44 } from '../math/matrix44';
 import { Vector3 } from '../math/vector3';
 import { Quaternion } from '../math/quaternion';
-import { Algebra } from '../math/algebra';
+import * as Algebra from '../math/algebra';
 
 export interface AnimationIKContext {
     /** 当前局部姿态；IK/约束直接修改 */
@@ -53,7 +53,7 @@ function getWorldPosition(matrix: Matrix44, out: Vector3): Vector3 {
 
 function getWorldRotation(matrix: Matrix44, out: Quaternion): Quaternion {
     getWorldPosition(matrix, _translation);
-    Algebra.decomposeMat44(matrix, _scale, out, _translation);
+    Algebra.DecomposeMat44(matrix, _scale, out, _translation);
     return out;
 }
 
@@ -85,9 +85,9 @@ export function setBoneWorldRotation(
     const parentWorld = getParentWorldMatrix(context, boneIndex);
     if (parentWorld) {
         getWorldRotation(parentWorld, _parentRotation);
-        Algebra.inverseQuat(_parentRotation, _inverseRotation);
+        Algebra.InverseQuat(_parentRotation, _inverseRotation);
     } else {
-        Algebra.copy(_identity, _inverseRotation);
+        Algebra.Copy(_identity, _inverseRotation);
     }
 
     const currentWorld = context.boneWorldMatrices[boneIndex];
@@ -95,10 +95,10 @@ export function setBoneWorldRotation(
     getWorldRotation(currentWorld, _currentRotation);
 
     const t = clamp(influence, 0, 1);
-    Algebra.slerpQuat(_currentRotation, desiredWorldRotation, t, _desiredRotation);
-    Algebra.multiplyQuat(_inverseRotation, _desiredRotation, _desiredRotation);
-    Algebra.normalize(_desiredRotation, _desiredRotation);
-    Algebra.copy(_desiredRotation, context.pose.rotations[boneIndex]);
+    Algebra.SlerpQuat(_currentRotation, desiredWorldRotation, t, _desiredRotation);
+    Algebra.MultiplyQuat(_inverseRotation, _desiredRotation, _desiredRotation);
+    Algebra.Normalize(_desiredRotation, _desiredRotation);
+    Algebra.Copy(_desiredRotation, context.pose.rotations[boneIndex]);
 }
 
 /** 将世界空间目标点转换为骨骼本地位置并写回 pose */
@@ -112,7 +112,7 @@ export function setBoneWorldPosition(
     if (!bone) return;
 
     const parentWorld = getParentWorldMatrix(context, boneIndex) ?? IDENTITY;
-    Algebra.invertAffine(parentWorld, _inverseParent);
+    Algebra.InvertAffine(parentWorld, _inverseParent);
     const e = _inverseParent.elements;
     const tx = target.x;
     const ty = target.y;
@@ -123,7 +123,7 @@ export function setBoneWorldPosition(
         e[2] * tx + e[6] * ty + e[10] * tz + e[14]
     );
 
-    Algebra.lerp(
+    Algebra.Lerp(
         context.pose.positions[boneIndex],
         _v0,
         clamp(influence, 0, 1),
@@ -132,24 +132,24 @@ export function setBoneWorldPosition(
 }
 
 function alignVectors(from: Vector3, to: Vector3, out: Quaternion): boolean {
-    const fromLength = Algebra.normalize(from, _v0);
-    const toLength = Algebra.normalize(to, _v1);
+    const fromLength = Algebra.Normalize(from, _v0);
+    const toLength = Algebra.Normalize(to, _v1);
     if (fromLength <= 1e-9 || toLength <= 1e-9) return false;
 
-    const dot = clamp(Algebra.dot(_v0, _v1), -1, 1);
+    const dot = clamp(Algebra.Dot(_v0, _v1), -1, 1);
     if (dot > 0.999999) {
-        Algebra.copy(_identity, out);
+        Algebra.Copy(_identity, out);
         return true;
     }
     if (dot < -0.999999) {
-        Algebra.set3(_axis, 0, 1, 0);
-        Algebra.axisAngleToQuat(_axis, Math.PI, out);
+        Algebra.Set3(_axis, 0, 1, 0);
+        Algebra.AxisAngleToQuat(_axis, Math.PI, out);
         return true;
     }
-    Algebra.cross(_v0, _v1, _axis);
-    const axisLength = Algebra.normalize(_axis, _axis);
+    Algebra.Cross(_v0, _v1, _axis);
+    const axisLength = Algebra.Normalize(_axis, _axis);
     if (axisLength <= 1e-9) return false;
-    Algebra.axisAngleToQuat(_axis, Math.acos(dot), out);
+    Algebra.AxisAngleToQuat(_axis, Math.acos(dot), out);
     return true;
 }
 
@@ -213,16 +213,16 @@ export class CCDIKSolver implements AnimationIKSolver {
 
                 getWorldPosition(endMatrix, _v2);
                 getWorldPosition(jointMatrix, _v0);
-                Algebra.sub(target, _v0, _v1);
-                Algebra.sub(_v2, _v0, _v2);
+                Algebra.Sub(target, _v0, _v1);
+                Algebra.Sub(_v2, _v0, _v2);
 
                 if (!alignVectors(_v2, _v1, _delta)) continue;
                 if (this.influence < 1) {
-                    Algebra.slerpQuat(_identity, _delta, this.influence, _delta);
+                    Algebra.SlerpQuat(_identity, _delta, this.influence, _delta);
                 }
 
                 getWorldRotation(jointMatrix, _currentRotation);
-                Algebra.multiplyQuat(_delta, _currentRotation, _desiredRotation);
+                Algebra.MultiplyQuat(_delta, _currentRotation, _desiredRotation);
                 setBoneWorldRotation(context, jointIndex, _desiredRotation, 1);
                 context.updateWorldMatrices();
             }
@@ -230,7 +230,7 @@ export class CCDIKSolver implements AnimationIKSolver {
             const endMatrix = context.boneWorldMatrices[endIndex];
             if (!endMatrix) break;
             getWorldPosition(endMatrix, _v2);
-            if (Algebra.distance(_v2, target) <= this.tolerance) break;
+            if (Algebra.Distance(_v2, target) <= this.tolerance) break;
         }
     }
 }
@@ -298,21 +298,21 @@ export class FABRIKSolver implements AnimationIKSolver {
         const lengths: number[] = [];
         let totalLength = 0;
         for (let i = 0; i < count - 1; i++) {
-            const length = Algebra.distance(positions[i], positions[i + 1]);
+            const length = Algebra.Distance(positions[i], positions[i + 1]);
             lengths.push(length);
             totalLength += length;
         }
 
         const root = new Vector3().set(positions[0].x, positions[0].y, positions[0].z);
         const target = this.target;
-        const targetDistance = Algebra.distance(root, target);
+        const targetDistance = Algebra.Distance(root, target);
 
         if (targetDistance > totalLength) {
             // 不可达：沿目标方向伸直
-            Algebra.sub(target, root, _v0);
-            Algebra.normalize(_v0, _v0);
+            Algebra.Sub(target, root, _v0);
+            Algebra.Normalize(_v0, _v0);
             for (let i = 1; i < count; i++) {
-                Algebra.copy(positions[i - 1], positions[i]);
+                Algebra.Copy(positions[i - 1], positions[i]);
                 positions[i].x += _v0.x * lengths[i - 1];
                 positions[i].y += _v0.y * lengths[i - 1];
                 positions[i].z += _v0.z * lengths[i - 1];
@@ -323,8 +323,8 @@ export class FABRIKSolver implements AnimationIKSolver {
 
                 // backward
                 for (let i = count - 2; i >= 0; i--) {
-                    Algebra.sub(positions[i], positions[i + 1], _v0);
-                    Algebra.normalize(_v0, _v0);
+                    Algebra.Sub(positions[i], positions[i + 1], _v0);
+                    Algebra.Normalize(_v0, _v0);
                     positions[i].set(
                         positions[i + 1].x + _v0.x * lengths[i],
                         positions[i + 1].y + _v0.y * lengths[i],
@@ -335,8 +335,8 @@ export class FABRIKSolver implements AnimationIKSolver {
                 // forward
                 positions[0].set(root.x, root.y, root.z);
                 for (let i = 0; i < count - 1; i++) {
-                    Algebra.sub(positions[i + 1], positions[i], _v0);
-                    Algebra.normalize(_v0, _v0);
+                    Algebra.Sub(positions[i + 1], positions[i], _v0);
+                    Algebra.Normalize(_v0, _v0);
                     positions[i + 1].set(
                         positions[i].x + _v0.x * lengths[i],
                         positions[i].y + _v0.y * lengths[i],
@@ -344,7 +344,7 @@ export class FABRIKSolver implements AnimationIKSolver {
                     );
                 }
 
-                if (Algebra.distance(positions[count - 1], target) <= this.tolerance) {
+                if (Algebra.Distance(positions[count - 1], target) <= this.tolerance) {
                     break;
                 }
             }
@@ -360,14 +360,14 @@ export class FABRIKSolver implements AnimationIKSolver {
 
             getWorldPosition(jointMatrix, _v0);
             getWorldPosition(nextMatrix, _v1);
-            Algebra.sub(_v1, _v0, _v2);
-            Algebra.sub(positions[i + 1], positions[i], _v1);
+            Algebra.Sub(_v1, _v0, _v2);
+            Algebra.Sub(positions[i + 1], positions[i], _v1);
             if (!alignVectors(_v2, _v1, _delta)) continue;
             if (this.influence < 1) {
-                Algebra.slerpQuat(_identity, _delta, this.influence, _delta);
+                Algebra.SlerpQuat(_identity, _delta, this.influence, _delta);
             }
             getWorldRotation(jointMatrix, _currentRotation);
-            Algebra.multiplyQuat(_delta, _currentRotation, _desiredRotation);
+            Algebra.MultiplyQuat(_delta, _currentRotation, _desiredRotation);
             setBoneWorldRotation(context, jointIndex, _desiredRotation, 1);
             context.updateWorldMatrices();
         }
@@ -417,17 +417,17 @@ export class LookAtConstraint implements AnimationConstraint {
         if (!matrix) return;
 
         getWorldPosition(matrix, _v0);
-        Algebra.sub(this.target, _v0, _v1);
-        if (Algebra.normalize(_v1, _v1) <= 1e-9) return;
+        Algebra.Sub(this.target, _v0, _v1);
+        if (Algebra.Normalize(_v1, _v1) <= 1e-9) return;
 
         getWorldRotation(matrix, _currentRotation);
-        Algebra.rotateVecByQuat(this.forwardAxis, _currentRotation, _v2);
+        Algebra.RotateVecByQuat(this.forwardAxis, _currentRotation, _v2);
         if (!alignVectors(_v2, _v1, _delta)) return;
         if (this.influence < 1) {
-            Algebra.slerpQuat(_identity, _delta, this.influence, _delta);
+            Algebra.SlerpQuat(_identity, _delta, this.influence, _delta);
         }
 
-        Algebra.multiplyQuat(_delta, _currentRotation, _desiredRotation);
+        Algebra.MultiplyQuat(_delta, _currentRotation, _desiredRotation);
         setBoneWorldRotation(context, bone.index, _desiredRotation, 1);
         context.updateWorldMatrices();
     }

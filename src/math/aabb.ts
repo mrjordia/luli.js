@@ -1,6 +1,7 @@
 import { AbstractAlgebraPrimitive } from "./abstract-algebra-primitive";
 import { Vector3 } from './vector3';
-import { Algebra, EPSILON } from './algebra';
+import * as Algebra from './algebra';
+import { EPSILON } from './algebra';
 import { ALGEBRA_PRIMITIVE_TYPE } from "../constant";
 
 export class Aabb extends AbstractAlgebraPrimitive {
@@ -48,7 +49,7 @@ export class Aabb extends AbstractAlgebraPrimitive {
     public set maxZ(val: number) { this.elements[5] = val; }
 
     public getMin(out: Vector3): Vector3 {
-        Algebra.set3(out, this.elements[0], this.elements[1], this.elements[2]);
+        Algebra.Set3(out, this.elements[0], this.elements[1], this.elements[2]);
         return out;
     }
 
@@ -60,7 +61,7 @@ export class Aabb extends AbstractAlgebraPrimitive {
     }
 
     public getMax(out: Vector3): Vector3 {
-        Algebra.set3(out, this.elements[3], this.elements[4], this.elements[5]);
+        Algebra.Set3(out, this.elements[3], this.elements[4], this.elements[5]);
         return out;
     }
 

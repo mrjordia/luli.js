@@ -1,7 +1,7 @@
 import { Component, ComponentConfig } from '../core/component';
 import { COMPONENT_TYPE } from '../constant';
 import { Matrix44 } from '../math/matrix44';
-import { Algebra } from '../math/algebra';
+import * as Algebra from '../math/algebra';
 import type { Entity } from '../core/entity';
 import type { Skeleton } from './skeleton';
 
@@ -35,7 +35,7 @@ export class BoneAttachmentComponent extends Component {
         }
         this.skeletonEntity = config.skeletonEntity ?? null;
         this.offset = new Matrix44();
-        if (config.offset) Algebra.copy(config.offset, this.offset);
+        if (config.offset) Algebra.Copy(config.offset, this.offset);
     }
 
     public setBone(bone: string | number): void {
@@ -49,7 +49,7 @@ export class BoneAttachmentComponent extends Component {
     }
 
     public setOffset(offset: Matrix44): void {
-        Algebra.copy(offset, this.offset);
+        Algebra.Copy(offset, this.offset);
     }
 
     /** 解析骨骼索引；名称不存在时返回 -1 */

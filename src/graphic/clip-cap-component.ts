@@ -11,7 +11,7 @@ import {
 import { PlaneGeometry } from '../geometry/plane-geometry';
 import { AbstractMeshMaterial, MaterialPassVariantOverrides } from '../material/abstract-mesh-material';
 import { MeshBasicMaterial } from '../material/mesh-basic-material';
-import { Algebra } from '../math/algebra';
+import * as Algebra from '../math/algebra';
 import { Color3 } from '../math/color3';
 import { Matrix44 } from '../math/matrix44';
 import { Plane } from '../math/plane';
@@ -383,7 +383,7 @@ export class ClipCapComponent extends Component {
         const ny = elements[1] * inv;
         const nz = elements[2] * inv;
         const d = elements[3] * inv;
-        Algebra.set3(this._normal, nx, ny, nz);
+        Algebra.Set3(this._normal, nx, ny, nz);
 
         // mask 趟沿用目标的裁剪平面（引用复制；数量不变时不会重建管线）
         this._maskMaterial.clipPlanes = source.clipPlanes;
@@ -407,19 +407,19 @@ export class ClipCapComponent extends Component {
         const world = targetEntity.transformComponent.worldMatrix;
         const aabb = target.localAabb;
         const corners = this._corners;
-        Algebra.set3(corners[0], aabb.minX, aabb.minY, aabb.minZ);
-        Algebra.set3(corners[1], aabb.maxX, aabb.minY, aabb.minZ);
-        Algebra.set3(corners[2], aabb.minX, aabb.maxY, aabb.minZ);
-        Algebra.set3(corners[3], aabb.maxX, aabb.maxY, aabb.minZ);
-        Algebra.set3(corners[4], aabb.minX, aabb.minY, aabb.maxZ);
-        Algebra.set3(corners[5], aabb.maxX, aabb.minY, aabb.maxZ);
-        Algebra.set3(corners[6], aabb.minX, aabb.maxY, aabb.maxZ);
-        Algebra.set3(corners[7], aabb.maxX, aabb.maxY, aabb.maxZ);
+        Algebra.Set3(corners[0], aabb.minX, aabb.minY, aabb.minZ);
+        Algebra.Set3(corners[1], aabb.maxX, aabb.minY, aabb.minZ);
+        Algebra.Set3(corners[2], aabb.minX, aabb.maxY, aabb.minZ);
+        Algebra.Set3(corners[3], aabb.maxX, aabb.maxY, aabb.minZ);
+        Algebra.Set3(corners[4], aabb.minX, aabb.minY, aabb.maxZ);
+        Algebra.Set3(corners[5], aabb.maxX, aabb.minY, aabb.maxZ);
+        Algebra.Set3(corners[6], aabb.minX, aabb.maxY, aabb.maxZ);
+        Algebra.Set3(corners[7], aabb.maxX, aabb.maxY, aabb.maxZ);
 
         let minX = Infinity, minY = Infinity, minZ = Infinity;
         let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
         for (let i = 0; i < corners.length; i++) {
-            Algebra.transformVecByMat44(corners[i], world, corners[i]);
+            Algebra.TransformVecByMat44(corners[i], world, corners[i]);
             const corner = corners[i];
             minX = Math.min(minX, corner.x); maxX = Math.max(maxX, corner.x);
             minY = Math.min(minY, corner.y); maxY = Math.max(maxY, corner.y);
@@ -433,7 +433,7 @@ export class ClipCapComponent extends Component {
             this._capEntity.enabled = false;
             return;
         }
-        Algebra.set3(this._center, (minX + maxX) * 0.5, (minY + maxY) * 0.5, (minZ + maxZ) * 0.5);
+        Algebra.Set3(this._center, (minX + maxX) * 0.5, (minY + maxY) * 0.5, (minZ + maxZ) * 0.5);
 
         // 中心投影到平面：p' = p - (dot(n, p) + d) * n
         const distance = nx * this._center.x + ny * this._center.y + nz * this._center.z + d;
@@ -449,14 +449,14 @@ export class ClipCapComponent extends Component {
 
         // 平面基（t, b, nOut）：PlaneGeometry 位于 XY 平面、法线为 +Z → 映射到外法线
         if (Math.abs(oy) < 0.99) {
-            Algebra.set3(this._up, 0, 1, 0);
+            Algebra.Set3(this._up, 0, 1, 0);
         } else {
-            Algebra.set3(this._up, 1, 0, 0);
+            Algebra.Set3(this._up, 1, 0, 0);
         }
-        Algebra.set3(this._normal, ox, oy, oz);
-        Algebra.cross(this._up, this._normal, this._tangent);
-        Algebra.normalize(this._tangent, this._tangent);
-        Algebra.cross(this._normal, this._tangent, this._bitangent);
+        Algebra.Set3(this._normal, ox, oy, oz);
+        Algebra.Cross(this._up, this._normal, this._tangent);
+        Algebra.Normalize(this._tangent, this._tangent);
+        Algebra.Cross(this._normal, this._tangent, this._bitangent);
 
         const size = radius * this._sizeScale * 2;
         const q = this._quadWorld.elements;
@@ -466,9 +466,9 @@ export class ClipCapComponent extends Component {
         q[12] = this._center.x; q[13] = this._center.y; q[14] = this._center.z; q[15] = 1;
 
         // 世界 → 父级本地（cap 实体是目标实体的子节点）
-        Algebra.invertAffine(entity.transformComponent.worldMatrix, this._parentInverse);
-        Algebra.multiplyMat44(this._parentInverse, this._quadWorld, this._localMatrix);
-        Algebra.decomposeMat44(this._localMatrix, this._scale, this._rotation, this._position);
+        Algebra.InvertAffine(entity.transformComponent.worldMatrix, this._parentInverse);
+        Algebra.MultiplyMat44(this._parentInverse, this._quadWorld, this._localMatrix);
+        Algebra.DecomposeMat44(this._localMatrix, this._scale, this._rotation, this._position);
 
         const transform = this._capEntity.transformComponent;
         transform.scale = this._scale;

@@ -1,7 +1,7 @@
 import { BLEND_MODE, COMPONENT_TYPE, POINT_SIZE_MODE } from '../constant';
 import { GraphicComponent, GraphicComponentConfig } from '../graphic/graphic-component';
 import { Aabb } from '../math/aabb';
-import { Algebra } from '../math/algebra';
+import * as Algebra from '../math/algebra';
 import { Matrix44 } from '../math/matrix44';
 import { Sphere } from '../math/sphere';
 import { AbstractTexture } from '../texture/abstract-texture';
@@ -157,8 +157,8 @@ export class ParticleEmitterComponent extends GraphicComponent {
         }
         // WORLD：emitter 返回的是世界空间包围球；RenderSystem 会再乘一次实体世界矩阵，
         // 因此先乘逆矩阵还原到组件本地空间，避免包围体被平移/缩放两次。
-        Algebra.invertAffine(this.entity.worldMatrix, this._inverseWorld);
-        Algebra.transformSphereByMat44(bounds, this._inverseWorld, this._localSphere);
+        Algebra.InvertAffine(this.entity.worldMatrix, this._inverseWorld);
+        Algebra.TransformSphereByMat44(bounds, this._inverseWorld, this._localSphere);
         return this._localSphere;
     }
 

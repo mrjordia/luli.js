@@ -4,7 +4,7 @@ import { Geometry } from '../../math/geometry';
 import { Frustum } from '../../math/frustum';
 import { Sphere } from '../../math/sphere';
 import { Vector3 } from '../../math/vector3';
-import { Algebra } from '../../math/algebra';
+import * as Algebra from '../../math/algebra';
 
 /**
  * 灯预算选择（ADR-0004 §5.2）。
@@ -92,7 +92,7 @@ export function selectLights(options: LightSelectionOptions, out: AbstractLightC
         const range = resolveLightRange(light);
 
         if (frustum) {
-            Algebra.set4(_probeSphere, position.x, position.y, position.z, range);
+            Algebra.Set4(_probeSphere, position.x, position.y, position.z, range);
             if (!Geometry.frustumContainsSphere(frustum, _probeSphere)) {
                 dropped++;
                 continue;

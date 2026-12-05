@@ -7,7 +7,7 @@ import { AbstractCameraComponent } from '../camera/abstract-camera-component';
 import { GraphicComponent } from '../graphic/graphic-component';
 import type { InstancedMeshComponent } from '../graphic/instanced-mesh-component';
 import type { RenderableGeometry } from '../geometry/renderable-geometry';
-import { Algebra } from '../math/algebra';
+import * as Algebra from '../math/algebra';
 import { Matrix44 } from '../math/matrix44';
 import { Ray, raySphereAt, rayTriangleAt } from '../math/ray';
 import { Sphere } from '../math/sphere';
@@ -690,7 +690,7 @@ export class Viewport {
      *
      * NDC 约定：`x/y ∈ [-1, 1]`，原点在视口中心，**+y 向上**（与 three.js 一致）；
      * 深度域 `[0, 1]`（WebGPU）。近/远平面分别经 `inverseProjection` 与 `inverseView`
-     * 变换 —— `Algebra.transformVecByMat44` 内含透视除法，正好用于 NDC→view。
+     * 变换 —— `Algebra.TransformVecByMat44` 内含透视除法，正好用于 NDC→view。
      */
     public createRay(ndcX: number, ndcY: number, outOrigin: Vector3, outDirection: Vector3): void {
         const camera = this.camera.getComponent<AbstractCameraComponent>(COMPONENT_TYPE.CAMERA);
@@ -706,10 +706,10 @@ export class Viewport {
         _pickNearView.x = ndcX; _pickNearView.y = ndcY; _pickNearView.z = 0;
         _pickFarView.x = ndcX; _pickFarView.y = ndcY; _pickFarView.z = 1;
 
-        Algebra.transformVecByMat44(_pickNearView, camera.inverseProjectionMatrix, _pickNearView);
-        Algebra.transformVecByMat44(_pickFarView, camera.inverseProjectionMatrix, _pickFarView);
-        Algebra.transformVecByMat44(_pickNearView, camera.inverseViewMatrix, _pickNearWorld);
-        Algebra.transformVecByMat44(_pickFarView, camera.inverseViewMatrix, _pickFarWorld);
+        Algebra.TransformVecByMat44(_pickNearView, camera.inverseProjectionMatrix, _pickNearView);
+        Algebra.TransformVecByMat44(_pickFarView, camera.inverseProjectionMatrix, _pickFarView);
+        Algebra.TransformVecByMat44(_pickNearView, camera.inverseViewMatrix, _pickNearWorld);
+        Algebra.TransformVecByMat44(_pickFarView, camera.inverseViewMatrix, _pickFarWorld);
 
         outOrigin.x = _pickNearWorld.x;
         outOrigin.y = _pickNearWorld.y;
@@ -718,7 +718,7 @@ export class Viewport {
         outDirection.x = _pickFarWorld.x - _pickNearWorld.x;
         outDirection.y = _pickFarWorld.y - _pickNearWorld.y;
         outDirection.z = _pickFarWorld.z - _pickNearWorld.z;
-        Algebra.normalized(outDirection, outDirection);
+        Algebra.Normalized(outDirection, outDirection);
     }
 
     /**
@@ -768,7 +768,7 @@ export class Viewport {
             const renderable = component.renderable;
 
             // 批整体粗筛（聚合包围球，与剔除口径一致）
-            Algebra.transformSphereByMat44(component.localBoundingSphere, transform.worldMatrix, _pickSphere);
+            Algebra.TransformSphereByMat44(component.localBoundingSphere, transform.worldMatrix, _pickSphere);
             let elements = _pickSphere.elements;
             const batchT = raySphereAt(_pickRay, elements[0], elements[1], elements[2], elements[3]);
             if (batchT < 0) continue;
@@ -782,8 +782,8 @@ export class Viewport {
                 const localSphere = renderable.boundingSphere;
                 for (let i = 0; i < instanceCount; i++) {
                     buffer.getMatrixAt(i, _pickInstanceMatrix);
-                    Algebra.multiplyMat44(transform.worldMatrix, _pickInstanceMatrix, _pickInstanceWorld);
-                    Algebra.transformSphereByMat44(localSphere, _pickInstanceWorld, _pickSphere);
+                    Algebra.MultiplyMat44(transform.worldMatrix, _pickInstanceMatrix, _pickInstanceWorld);
+                    Algebra.TransformSphereByMat44(localSphere, _pickInstanceWorld, _pickSphere);
                     elements = _pickSphere.elements;
                     const t = raySphereAt(_pickRay, elements[0], elements[1], elements[2], elements[3]);
                     if (t >= 0 && (candidateDistance < 0 || t < candidateDistance)) {
@@ -859,9 +859,9 @@ export class Viewport {
             this._readVertex(positions, ia, _pickVertexA);
             this._readVertex(positions, ib, _pickVertexB);
             this._readVertex(positions, ic, _pickVertexC);
-            Algebra.transformVecByMat44(_pickVertexA, worldMatrix, _pickVertexA);
-            Algebra.transformVecByMat44(_pickVertexB, worldMatrix, _pickVertexB);
-            Algebra.transformVecByMat44(_pickVertexC, worldMatrix, _pickVertexC);
+            Algebra.TransformVecByMat44(_pickVertexA, worldMatrix, _pickVertexA);
+            Algebra.TransformVecByMat44(_pickVertexB, worldMatrix, _pickVertexB);
+            Algebra.TransformVecByMat44(_pickVertexC, worldMatrix, _pickVertexC);
 
             Stats.frameAccumulate(RENDER_STATS_TYPE.PICK_TRIANGLE_TESTS);
             const t = rayTriangleAt(

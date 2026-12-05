@@ -1,5 +1,5 @@
 import { AbstractMeshGeometry, AbstractMeshGeometryConfig } from "./abstract-mesh-geometry";
-import { Algebra } from "../math/algebra";
+import * as Algebra from "../math/algebra";
 
 export interface ConeGeometryConfig extends AbstractMeshGeometryConfig {
     radius: number;
@@ -30,8 +30,8 @@ export class ConeGeometry extends AbstractMeshGeometry {
         const cnf = this.config as ConeGeometryConfig;
         const halfH = cnf.height / 2;
         const r = cnf.radius;
-        Algebra.set6(this.aabb, -r, -halfH, -r, r, halfH, r);
-        Algebra.set4(this.boundingSphere, 0, 0, 0, Math.sqrt(r * r + halfH * halfH));
+        Algebra.Set6(this.aabb, -r, -halfH, -r, r, halfH, r);
+        Algebra.Set4(this.boundingSphere, 0, 0, 0, Math.sqrt(r * r + halfH * halfH));
     }
 
     protected generateMeshData(): void {

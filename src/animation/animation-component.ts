@@ -17,7 +17,7 @@ import {
 } from './animation-transition';
 import { Vector3 } from '../math/vector3';
 import { Quaternion } from '../math/quaternion';
-import { Algebra } from '../math/algebra';
+import * as Algebra from '../math/algebra';
 import type { Skeleton } from './skeleton';
 import {
     DEFAULT_ROOT_MOTION_OPTIONS,
@@ -1145,7 +1145,7 @@ export class AnimationComponent extends Component {
 
         const current = pose.positions[index];
         if (!this._hasLastRootPosition) {
-            Algebra.copy(current, this._lastRootPosition);
+            Algebra.Copy(current, this._lastRootPosition);
             this._hasLastRootPosition = true;
         } else {
             const last = this._lastRootPosition;
@@ -1171,11 +1171,11 @@ export class AnimationComponent extends Component {
                 this.entity.transformComponent.position = this._rootMotionApply;
             }
 
-            Algebra.copy(current, last);
+            Algebra.Copy(current, last);
         }
 
         if (this.rootMotionOptions.stripTranslation) {
-            Algebra.copy(skeleton.getBoneByIndex(index)!.bindPosition, current);
+            Algebra.Copy(skeleton.getBoneByIndex(index)!.bindPosition, current);
         }
     }
 

@@ -14,7 +14,7 @@ import { Viewport } from '../viewport';
 import { RenderPass } from './render-pass';
 import type { AbstractTexture } from '../../texture/abstract-texture';
 import { AbstractCameraComponent } from '../../camera/abstract-camera-component';
-import { Algebra } from '../../math/algebra';
+import * as Algebra from '../../math/algebra';
 import { Matrix44 } from '../../math/matrix44';
 import { COLOR_PIPELINE_MODE } from '../../color/color-management';
 import { TONE_MAPPING } from '../../color/tone-mapping';
@@ -256,7 +256,7 @@ export class SkyboxPass extends RenderPass {
         const camera = viewport.camera.getComponent<AbstractCameraComponent>(COMPONENT_TYPE.CAMERA);
         if (!camera) return;
 
-        Algebra.invertMat44(camera.viewProjectionMatrix, this._inverseViewProjection);
+        Algebra.InvertMat44(camera.viewProjectionMatrix, this._inverseViewProjection);
 
         const data = this._uniformData;
         data.set(this._inverseViewProjection.elements, 0);
