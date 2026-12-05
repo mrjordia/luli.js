@@ -1,0 +1,1 @@
+@group(#{bindGroupMaterial}) @binding(#{bindingMaterialTextureAO}) var textureAO: texture_2d<f32>;

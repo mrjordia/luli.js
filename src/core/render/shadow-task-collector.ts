@@ -1,0 +1,117 @@
+import { AbstractLightComponent } from "../../light/abstract-light-component";
+import { Matrix44 } from "../../math/matrix44";
+import { RenderCommandQueue } from "./render-command-queue";
+import { RenderPassDesc } from "./render-command";
+import {
+    ATTACHMENT_LOAD_OP, ATTACHMENT_STORE_OP, DEPTH_COMPARE_MODE, 
+} from "../../constant";
+
+export interface ShadowCasterItem {
+    vertexBuffer: GPUBuffer;
+    indexBuffer: GPUBuffer;
+    indexFormat: GPUIndexFormat;
+    indexCount: number;
+    dynamicOffset: number;
+    /** 蒙皮网格专用管线；为空时使用 ShadowTask.pipeline */
+    pipeline?: GPURenderPipeline;
+    /** 蒙皮网格骨骼 BindGroup（group 1） */
+    skeletonBindGroup?: GPUBindGroup;
+    /** 蒙皮网格完整顶点缓冲（position/uv/normal/tangent/joints/weights） */
+    vertexBuffers?: GPUBuffer[];
+    /** 实例数量；普通网格与蒙皮网格为 1 */
+    instanceCount?: number;
+}
+
+export interface ShadowTask {
+    light: AbstractLightComponent;
+    arraySliceIndex: number;
+    shadowViewProj: Matrix44;
+    shadowMapSize: number;
+    shadowBias: number;
+    depthView: GPUTextureView;
+    pipeline: GPURenderPipeline;
+    bindGroup: GPUBindGroup;
+    casters: ShadowCasterItem[];
+    /**
+     * 归属的 Viewport id。
+     * 多视口场景下阴影任务必须按视口隔离：每个视口有独立的 LightSystem
+     * （独立阴影图与 bindGroup），互相复用会写错纹理并重复提交。
+     */
+    viewportId?: string;
+}
+
+export class ShadowTaskCollector {
+    private static _tasks: ShadowTask[] = [];
+
+    public static beginFrame(): void {
+        this._tasks.length = 0;
+    }
+
+    public static add(task: ShadowTask): void {
+        const viewportId = task.viewportId ?? '';
+        if (this._tasks.some(t =>
+            t.light === task.light &&
+            t.arraySliceIndex === task.arraySliceIndex &&
+            (t.viewportId ?? '') === viewportId
+        )) return;
+        this._tasks.push(task);
+    }
+
+    /** 是否收集到任务；传入 viewportId 时只统计该视口的任务 */
+    public static hasTasks(viewportId?: string): boolean {
+        if (viewportId === undefined) return this._tasks.length > 0;
+        return this._tasks.some(t => t.viewportId === viewportId);
+    }
+
+    /**
+     * 把阴影任务编译进命令队列。
+     * @param viewportId 传入时只编译该视口的任务（多视口正确性依赖此过滤）
+     */
+    public static compileAll(queue: RenderCommandQueue, viewportId?: string): void {
+        for (const task of this._tasks) {
+            if (viewportId !== undefined && task.viewportId !== viewportId) continue;
+            const desc: RenderPassDesc = {
+                renderTarget: null,
+                colorLoadOp: ATTACHMENT_LOAD_OP.CLEAR,
+                colorStoreOp: ATTACHMENT_STORE_OP.DISCARD,
+                depthLoadOp: ATTACHMENT_LOAD_OP.CLEAR,
+                depthStoreOp: ATTACHMENT_STORE_OP.STORE,
+                stencilLoadOp: ATTACHMENT_LOAD_OP.CLEAR,
+                stencilStoreOp: ATTACHMENT_STORE_OP.DISCARD,
+                clearColor: [0, 0, 0, 0],
+                depthClearValue: 1.0,
+                stencilClearValue: 0,
+                depthWrite: true,
+                depthCompare: DEPTH_COMPARE_MODE.LESS,
+                viewportX: 0,
+                viewportY: 0,
+                viewportW: task.shadowMapSize,
+                viewportH: task.shadowMapSize,
+                attachmentWidth: task.shadowMapSize,
+                attachmentHeight: task.shadowMapSize,
+                depthOnly: true,
+                depthStencilView: task.depthView,
+            };
+            queue.enqueueBeginPass(desc, { isOfflinePass: true });
+            for (const c of task.casters) {
+                queue.enqueueDrawShadow({
+                    pipeline: c.pipeline ?? task.pipeline,
+                    bindGroup: task.bindGroup,
+                    dynamicOffset: c.dynamicOffset,
+                    vertexBuffer: c.vertexBuffer,
+                    indexBuffer: c.indexBuffer,
+                    indexFormat: c.indexFormat,
+                    indexCount: c.indexCount,
+                    skeletonBindGroup: c.skeletonBindGroup,
+                    vertexBuffers: c.vertexBuffers,
+                    instanceCount: c.instanceCount,
+                });
+            }
+            queue.enqueueEndPass();
+        }
+    }
+
+    public static endFrame(): void {
+        this._tasks.length = 0;
+    }
+}

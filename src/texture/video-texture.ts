@@ -1,0 +1,155 @@
+import { GPUTextureResource } from "../core/resource/gpu-texture-resource";
+import { GPUTexturePool } from "../core/render/gpu-texture-pool";
+import { AbstractTexture } from "./abstract-texture";
+import { TextureCreateOptions, calcMaxMipLevel, isPowerOfTwo } from "./texture-options";
+import { TEXTURE_FILTER_MODE, TEXTURE_FORMAT, TEXTURE_WRAP_MODE } from "../constant";
+import { COLOR_SPACE } from '../color/color-space';
+import { getGPUDevice } from '../core/gpu-device-provider';
+
+export interface VideoTextureOptions extends TextureCreateOptions {
+    video: HTMLVideoElement;
+    autoUpdate?: boolean;
+}
+
+export class VideoTexture extends AbstractTexture<VideoTextureOptions> {
+    private autoUpdate: boolean;
+    private resizeHandler: () => void;
+
+    constructor(name: string, video: HTMLVideoElement, autoUpdate: boolean, opt: TextureCreateOptions) {
+        super(name, "video", { ...opt, video, autoUpdate });
+        this.autoUpdate = autoUpdate;
+
+        this.resizeHandler = this.handleVideoResize.bind(this);
+        this.options.video.addEventListener("resize", this.resizeHandler);
+    }
+
+    public get video(): HTMLVideoElement {
+        return this.options.video;
+    }
+
+    protected setDescriptor(options: VideoTextureOptions): GPUTextureDescriptor {
+        const w = options.video.videoWidth || options.video.width;
+        const h = options.video.videoHeight || options.video.height;
+        let mipCount = 1;
+        let usage = GPUTextureUsage.TEXTURE_BINDING
+            | GPUTextureUsage.COPY_DST
+            | GPUTextureUsage.RENDER_ATTACHMENT;
+
+        const enableMip = options.generateMipmap && isPowerOfTwo(w) && isPowerOfTwo(h);
+        if (enableMip) {
+            mipCount = calcMaxMipLevel(w, h);
+            usage |= GPUTextureUsage.STORAGE_BINDING;
+        } else {
+            options.generateMipmap = false;
+        }
+
+        return {
+            size: [w, h],
+            format: options.format,
+            usage,
+            sampleCount: options.sampleCount ?? 1,
+            mipLevelCount: mipCount
+        } as GPUTextureDescriptor;
+    }
+
+    protected generateTextureResource(options: VideoTextureOptions): GPUTextureResource {
+        const texRes = GPUTexturePool.instance.get(this.descriptor);
+        this._uploadVideoFrame(texRes, options.video);
+        return texRes;
+    }
+
+    public resize(width: number, height: number): void {
+    }
+
+    public static create(
+        name: string,
+        video: HTMLVideoElement,
+        autoUpdate: boolean,
+        partialOpt?: Partial<TextureCreateOptions>
+    ): VideoTexture {
+        const defaultOpt: TextureCreateOptions = {
+            width: video.videoWidth || video.width,
+            height: video.videoHeight || video.height,
+            format: TEXTURE_FORMAT.RGBA_8_UNORM,
+            colorSpace: COLOR_SPACE.SRGB,
+            minFilter: TEXTURE_FILTER_MODE.LINEAR,
+            magFilter: TEXTURE_FILTER_MODE.LINEAR,
+            mipFilter: TEXTURE_FILTER_MODE.NEAREST,
+            wrapU: TEXTURE_WRAP_MODE.CLAMP_TO_EDGE,
+            wrapV: TEXTURE_WRAP_MODE.CLAMP_TO_EDGE,
+            generateMipmap: false,
+            anisotropy: 0,
+            sampleCount: 1,
+            uvOffset: [0, 0],
+            uvScale: [1, 1],
+            uvRotation: 0,
+        };
+        const opt = { ...defaultOpt, ...partialOpt };
+        const tex = new VideoTexture(name, video, autoUpdate, opt);
+        tex.incRef();
+        if (opt.generateMipmap) {
+            tex.generateMipmap();
+        }
+        return tex;
+    }
+
+    public updateVideo(): void {
+        if (this.destroyed) return;
+        this._uploadVideoFrame(this.texRes, this.options.video);
+    }
+
+    /** 设备丢失/尺寸变化后重建 GPU 纹理并上传当前帧。 */
+    public recreate(): void {
+        if (this.destroyed) return;
+        this.texRes = this.generateTextureResource({ ...this.options });
+        if (this.options.generateMipmap) {
+            this.generateMipmap();
+        }
+        this.markRecreated();
+    }
+
+    public get autoFrameUpdate(): boolean {
+        return this.autoUpdate;
+    }
+
+    public setAutoUpdate(enable: boolean): void {
+        this.autoUpdate = enable;
+    }
+
+    private handleVideoResize(): void {
+        if (this.destroyed) return;
+        GPUTexturePool.instance.release(this.texRes);
+        this.texRes = this.generateTextureResource({
+            ...this.options
+        });
+        if (this.options.generateMipmap) {
+            this.generateMipmap();
+        }
+    }
+
+    private _uploadVideoFrame(texRes: GPUTextureResource, video: HTMLVideoElement): void {
+        if (this.destroyed) return;
+        // 核心校验：必须有宽高 + 至少存在一帧解码画面
+        if (!video) return;
+        const w = video.videoWidth;
+        const h = video.videoHeight;
+        if (w === 0 || h === 0) return;
+        // readyState >=2 = HAVE_CURRENT_DATA，浏览器存在可读取帧
+        if (video.readyState < 2) return;
+
+        const [texW, texH] = texRes.descriptor.size as [number, number];
+        getGPUDevice().queue.copyExternalImageToTexture(
+            { source: video },
+            { texture: texRes.texture, mipLevel: 0 },
+            [texW, texH]
+        );
+    }
+
+    public destroy(): void {
+        if (this.destroyed) return;
+        // 解绑视频事件防止内存泄漏
+        this.options.video.removeEventListener("resize", this.resizeHandler);
+        GPUTexturePool.instance.release(this.texRes);
+        this.finalizeDestroy();
+    }
+}

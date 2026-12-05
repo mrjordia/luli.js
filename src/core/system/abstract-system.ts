@@ -1,0 +1,29 @@
+import { Entity } from '../entity';
+import { SYSTEM_TYPE } from '../../constant';
+import { Viewport } from '../viewport';
+import { UUIDGenerator } from '../../util/uuid';
+import { DestroyableResource } from '../../util/destroyable';
+
+export abstract class AbstractSystem implements DestroyableResource {
+    public readonly id = UUIDGenerator.generate();
+    public abstract readonly type: SYSTEM_TYPE;
+    public abstract readonly priority: number;
+
+    protected initialize(): void {
+        this.initResource?.();
+    }
+
+    protected initResource?(): void;
+
+    /**
+     * @param delta 帧间隔（秒）
+     * @param entities 场景根实体
+     * @param frameId 引擎帧号；用于跨 Viewport 去重，可省略
+     */
+    public update?(delta: number, entities: Entity[], frameId?: number): void;
+
+    public render?(entities: Entity[], viewport?: Viewport): void;
+
+    public destroy(): void { }
+
+}

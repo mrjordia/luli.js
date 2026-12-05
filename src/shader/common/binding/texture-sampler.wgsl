@@ -1,0 +1,1 @@
+@group(#{bindGroupMaterial}) @binding(#{bindingMaterialSampler}) var textureSampler: sampler;

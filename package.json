@@ -1,0 +1,70 @@
+{
+  "name": "luli.js",
+  "version": "0.0.1",
+  "description": "a lightweight WebGPU rendering engine.",
+  "type": "commonjs",
+  "main": "dist/modules/index.cjs",
+  "module": "dist/modules/index.mjs",
+  "types": "dist/modules/index.d.ts",
+  "unpkg": "dist/bundle/luli.cjs",
+  "jsdelivr": "dist/bundle/luli.mjs",
+  "exports": {
+    ".": {
+      "types": "./dist/modules/index.d.ts",
+      "browser": "./dist/modules/index.mjs",
+      "import": "./dist/modules/index.mjs",
+      "require": "./dist/modules/index.cjs"
+    },
+    "./modules/*": {
+      "types": "./dist/modules/*.d.ts",
+      "browser": "./dist/modules/*.mjs",
+      "import": "./dist/modules/*.mjs",
+      "require": "./dist/modules/*.cjs"
+    },
+    "./bundle": {
+      "types": "./dist/bundle/luli.d.ts",
+      "browser": "./dist/bundle/luli.mjs",
+      "import": "./dist/bundle/luli.mjs",
+      "require": "./dist/bundle/luli.cjs"
+    }
+  },
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jset --watch",
+    "test:coverage": "jest --coverage",
+    "build": "rimraf dist && tsup",
+    "prepublishOnly": "npm run build",
+    "doc": "typedoc"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "keywords": [
+    "WebGPU",
+    "engine",
+    "typescript"
+  ],
+  "author": "mrjordia <yangning009@hotmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mrjordia/luli.js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mrjordia/luli.js/issues"
+  },
+  "homepage": "https://github.com/mrjordia/luli.js#readme",
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.2.3",
+    "@webgpu/types": "^0.1.74",
+    "jest": "^30.2.0",
+    "rimraf": "^6.1.2",
+    "ts-jest": "^29.4.6",
+    "tsup": "^8.5.1",
+    "typedoc": "^0.28.17",
+    "typedoc-plugin-markdown": "^4.10.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,1 @@
+@group(#{bindGroupMaterial}) @binding(#{bindingMaterialTextureReflection}) var textureReflection: texture_cube<f32>;
