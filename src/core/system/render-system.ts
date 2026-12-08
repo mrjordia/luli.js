@@ -26,6 +26,10 @@ interface Renderable {
     skeletonComponent: SkeletonComponent | null;
 }
 
+/**
+ * 渲染系统：遍历场景、按材质 / 排序键收集绘制命令（供 `GeometryPass` 提交）。
+ * @group 系统
+ */
 export class RenderSystem extends AbstractSystem {
     public readonly type = SYSTEM_TYPE.RENDER;
     public readonly priority: number = SYSTEM_PRIORITY.RENDER;

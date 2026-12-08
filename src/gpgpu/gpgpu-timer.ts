@@ -8,11 +8,13 @@ const ERROR_PREFIX = '[GpgpuTimer]';
 /** 2 个 u64 时间戳 */
 const TIMESTAMP_BYTES = 16;
 
+/** GPGPU 时间戳读取函数。 */
 export type GpgpuTimestampReader = (
     buffer: GPUBuffer,
     byteLength: number
 ) => BigUint64Array | Promise<BigUint64Array>;
 
+/** GPGPU 计时器配置。 */
 export interface GpgpuTimerConfig {
     name?: string;
     /** 时间戳读取实现（单测注入同步实现；默认 mapAsync） */

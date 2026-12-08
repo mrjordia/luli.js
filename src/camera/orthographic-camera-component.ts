@@ -1,13 +1,28 @@
 import { AbstractFrustumCameraComponent, AbstractFrustumCameraComponentConfig } from "./abstract-frustum-camera-component";
 import * as Algebra from "../math/algebra";
 
+/**
+ * 正交相机配置。
+ * @group 相机
+ */
 export interface OrthographicCameraComponentConfig extends AbstractFrustumCameraComponentConfig {
+    /** 左边界，默认 -1 */
     left?: number;
+    /** 右边界，默认 1 */
     right?: number;
+    /** 上边界，默认 1 */
     top?: number;
+    /** 下边界，默认 -1 */
     bottom?: number;
 }
 
+/**
+ * 正交相机组件（无透视缩放，远近物体等大）。
+ *
+ * @remarks
+ * 投影由 `left/right/bottom/top/near/far` 决定（内部使用 `Algebra.MakeOrtho`）。
+ * @group 相机
+ */
 export class OrthographicCameraComponent extends AbstractFrustumCameraComponent {
 
     private _left: number;
@@ -23,6 +38,7 @@ export class OrthographicCameraComponent extends AbstractFrustumCameraComponent 
         this._top = config.top ?? 1;
     }
 
+    /** 宽高比（重写父类：设置时按高度重算 left/right 边界） */
     public get aspect(): number {
         return this._aspect;
     }
@@ -39,6 +55,15 @@ export class OrthographicCameraComponent extends AbstractFrustumCameraComponent 
         this.needUpdate = true;
     }
 
+    /**
+     * 一次性设置正交投影的边界参数。
+     * @param left 左边界
+     * @param right 右边界
+     * @param bottom 下边界
+     * @param top 上边界
+     * @param near 近裁剪面距离，默认 0.1
+     * @param far 远裁剪面距离，默认 1000
+     */
     public setOrthoParams(left: number, right: number, bottom: number, top: number, near: number = 0.1, far: number = 1000): void {
         this._left = left;
         this._right = right;

@@ -24,9 +24,12 @@ import { resolveClearColor } from "./clear-pass";
  * - 目标：Canvas / 用户 RenderTarget
  *
  * 兼容别名：PresentPass / CopyToScreenPass。
+ * @group 渲染管
  */
 export class OutputPass extends RenderPass {
+    /** Pass 名称。 */
     public readonly name: string = PASS_NAME.OUTPUT;
+    /** 执行优先级（屏幕拷贝阶段）。 */
     public readonly priority = PASS_PRIORITY.COPY_SCREEN;
 
     private _bindLayoutRes: GPUBindGroupLayoutResource | null = null;
@@ -38,10 +41,15 @@ export class OutputPass extends RenderPass {
     /** OutputUniform(4) + viewportRect(4) */
     private _outputData = new Float32Array(OUTPUT_UNIFORM_FLOATS + 4);
 
+    /** 默认 BindGroup 索引。 */
     public static readonly BIND_GROUP_DEFAULT = 0;
+    /** 源纹理 binding。 */
     public static readonly SRC_TEXTURE_BINDING = 0;
+    /** 采样器 binding。 */
     public static readonly SAMPLER_BINDING = 1;
+    /** 源分辨率 UBO binding。 */
     public static readonly RESOLUTION_BINDING = 2;
+    /** 输出变换 UBO binding。 */
     public static readonly OUTPUT_BINDING = 3;
 
     private _shaderPublic = new ShaderPublic(
@@ -51,6 +59,11 @@ export class OutputPass extends RenderPass {
         ['resolutionBinding', OutputPass.RESOLUTION_BINDING]
     );
 
+    /**
+     * 准备资源与管线（按目标格式惰性创建）。
+     * @param renderer 渲染器
+     * @param viewport 目标视口（省略时不预建管线）
+     */
     public prepare(renderer: Renderer, viewport?: Viewport): void {
         this.ensureResources();
         if (viewport) {
@@ -59,8 +72,15 @@ export class OutputPass extends RenderPass {
         }
     }
 
+    /**
+     * 录制最终输出命令（视口级入口）。
+     *
+     * @remarks
+     * 若该视口已由组级 Presenter 输出、或共享场景目标非 owner，则本 Pass 让出，避免重复输出。
+     * @param renderer 渲染器
+     * @param viewport 目标视口
+     */
     public render(renderer: Renderer, viewport: Viewport): void {
-        // Multiview Phase 2：共享组的最终输出由 GroupPresenter 在组外统一执行，
         // 视口自身的 OutputPass 必须让出，否则会与组级输出重复。
         if (viewport.presentedByGroup) return;
 
@@ -77,11 +97,15 @@ export class OutputPass extends RenderPass {
      *
      * 与 `render()` 使用同一套编码逻辑，区别只在于命令写入传入的队列，
      * 从而脱离具体视口的 Pass 管线与执行顺序。
+     * @param renderer 渲染器
+     * @param viewport 参与者视口（提供源 / 目标与颜色设置）
+     * @param queue 目标命令队列
      */
     public renderTo(renderer: Renderer, viewport: Viewport, queue: RenderCommandQueue): void {
         this.encodeTo(renderer, viewport, queue);
     }
 
+    /** 解析源 / 目标视图、矩形与颜色设置，并把最终输出 Blit 命令写入队列。 */
     private encodeTo(renderer: Renderer, viewport: Viewport, queue: RenderCommandQueue): void {
         const shared = viewport.usesSharedSceneTarget;
         const postPass = viewport.passes.find(p => p.name === PASS_NAME.POST_PROCESS) as any;
@@ -158,6 +182,7 @@ export class OutputPass extends RenderPass {
         });
     }
 
+    /** 解析本帧输出目标的纹理格式；无源可输出时返回 null。 */
     private resolveDestinationFormat(renderer: Renderer, viewport: Viewport): GPUTextureFormat | null {
         const postPass = viewport.passes.find(p => p.name === PASS_NAME.POST_PROCESS) as any;
         const hasSource = !!postPass?.getResultView?.() || !!viewport.sceneTarget;
@@ -168,6 +193,7 @@ export class OutputPass extends RenderPass {
     }
 
 
+    /** 惰性创建采样器、BindGroup 布局与 UBO（仅首次）。 */
     private ensureResources(): void {
         if (this._bindLayoutRes) return;
         this._samplerRes = new GPUSamplerResource({
@@ -194,6 +220,7 @@ export class OutputPass extends RenderPass {
         });
     }
 
+    /** 为指定目标格式惰性创建输出管线（按格式缓存）。 */
     private ensurePipeline(format: GPUTextureFormat): void {
         if (this._pipelines.has(format)) return;
         const device = getGPUDevice();
@@ -211,6 +238,7 @@ export class OutputPass extends RenderPass {
         }));
     }
 
+    /** 释放采样器、UBO、BindGroup 布局与全部管线。 */
     public destroy(): void {
         if (this._samplerRes) ResourceManager.instance.release(this._samplerRes);
         if (this._resolutionBufferRes) ResourceManager.instance.release(this._resolutionBufferRes);

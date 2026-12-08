@@ -12,13 +12,25 @@ import { Nullable } from '../util/nullable';
 import { ParticleInstanceSource } from './particle-buffer';
 import { PARTICLE_EMITTER_SHAPE, ParticleEmitterConfig } from './particle-config';
 
-/** 每粒子状态字节数：pos(3) + vel(3) + age + life + rotation + angularSpeed + rand = 12 floats */
+/**
+ * 每粒子状态字节数（pos(3) + vel(3) + age + life + rotation + angularSpeed + rand = 12 floats）。
+ * @group 粒子
+ */
 export const PARTICLE_GPU_STATE_BYTES = 48;
-/** 每粒子渲染实例字节数（与 ParticleGeometry 布局一致） */
+/**
+ * 每粒子渲染实例字节数（与 ParticleGeometry 布局一致）。
+ * @group 粒子
+ */
 export const PARTICLE_GPU_INSTANCE_BYTES = 64;
-/** 计算着色器 workgroup 大小（与 compute.wgsl 的 @workgroup_size 一致） */
+/**
+ * 计算着色器 workgroup 大小（与 `compute.wgsl` 的 `@workgroup_size` 一致）。
+ * @group 粒子
+ */
 export const PARTICLE_GPU_WORKGROUP_SIZE = 64;
-/** 计算 uniform 的 float 数量（11 × vec4） */
+/**
+ * 计算 uniform 的 float 数量（11 × vec4）。
+ * @group 粒子
+ */
 export const PARTICLE_GPU_UNIFORM_FLOATS = 44;
 
 /** 形状枚举 → 计算着色器使用的数值编码 */
@@ -45,8 +57,10 @@ function toShapeCode(shape: PARTICLE_EMITTER_SHAPE): number {
  *  - 每帧一次 compute dispatch，`ParticleComputePass` 在几何 Pass 之前入队。
  *
  * 限制：仅 LOCAL 空间；仅 FIXED 包围体；设备丢失后状态归零（首帧自动重生）。
+ * @group 粒子
  */
 export class ParticleGpuSimulator implements ParticleInstanceSource {
+    /** 名称（`<config.name>-gpu`）。 */
     public readonly name: string;
     /** 是否等待 ComputePass 提交（由 ParticleSystem 每帧置位） */
     public pendingDispatch = false;
@@ -67,6 +81,10 @@ export class ParticleGpuSimulator implements ParticleInstanceSource {
     private _bindGroup: Nullable<GPUBindGroup> = null;
     private _bindRevisions: [number, number, number] = [-1, -1, -1];
 
+    /**
+     * @param config 发射器配置（须已解析）
+     * @param activeCount 初始活跃槽位数（会被钳制到 `[0, capacity]`）
+     */
     constructor(config: ParticleEmitterConfig, activeCount: number) {
         this.name = `${config.name}-gpu`;
         this._config = config;
@@ -79,22 +97,30 @@ export class ParticleGpuSimulator implements ParticleInstanceSource {
         return this._activeCount;
     }
 
+    /** 活跃槽位数。 */
     public get activeCount(): number {
         return this._activeCount;
     }
 
+    /** 固定池容量。 */
     public get capacity(): number {
         return this._capacity;
     }
 
+    /** 模拟累计时间（秒）。 */
     public get time(): number {
         return this._time;
     }
 
+    /** 是否已销毁。 */
     public get destroyed(): boolean {
         return this._destroyed;
     }
 
+    /**
+     * 设置活跃槽位数（钳制到 `[0, capacity]`）。
+     * @param count 目标活跃数
+     */
     public setActiveCount(count: number): void {
         this._activeCount = Math.min(Math.max(0, Math.floor(count)), this._capacity);
     }
@@ -255,6 +281,7 @@ export class ParticleGpuSimulator implements ParticleInstanceSource {
         ];
     }
 
+    /** 销毁：释放全部 GPU 资源并把活跃数清零。 */
     public destroy(): void {
         if (this._destroyed) return;
         this._destroyed = true;

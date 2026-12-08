@@ -5,10 +5,18 @@ import { AbstractMeshGeometry } from "../geometry/abstract-mesh-geometry";
 import { BaseLineGeometry } from "../geometry/base-line-geometry";
 import type { MaterialShaderContext } from './material-shader-context';
 
+/**
+ * 线材质配置。
+ * @group 材质
+ */
 export interface BaseLineMaterialConfig extends AbstractMaterialConfig {
     drawMode: TOPOLOGY.LINE_LIST | TOPOLOGY.LINE_STRIP;
 }
 
+/**
+ * 线材质（供 `BaseLineGeometry` 等线框 / 线条几何使用）。
+ * @group 材质
+ */
 export class BaseLineMaterial extends AbstractMaterial {
 
     private _drawMode: TOPOLOGY.LINE_LIST | TOPOLOGY.LINE_STRIP;

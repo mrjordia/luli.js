@@ -26,12 +26,17 @@ interface IndexedSource {
  *    与 three.js `InstancedMesh`、Babylon `InstancedMesh` 一致。
  *
  * 管线缓存键包含实例布局（stride），因此"带颜色 / 不带颜色"会得到不同管线。
+ * @group 几何
  */
 export class InstanceBinding implements RenderableGeometry {
 
     private readonly _base: AbstractGeometry;
     private readonly _instances: InstanceSource;
 
+    /**
+     * @param base 要复用的基础几何体
+     * @param instances 批独占的实例数据源
+     */
     constructor(base: AbstractGeometry, instances: InstanceSource) {
         this._base = base;
         this._instances = instances;
@@ -52,71 +57,98 @@ export class InstanceBinding implements RenderableGeometry {
         return this._base.getVertexBufferLayouts().length;
     }
 
+    /** 基础几何体的世界前包围球（本地模型空间，不随实例扩张）。 */
     public get boundingSphere(): Sphere {
         return this._base.boundingSphere;
     }
 
+    /** 基础几何体的 AABB（本地模型空间，不随实例扩张）。 */
     public get aabb(): Aabb {
         return this._base.aabb;
     }
 
+    /** 顶点数（仅基础几何体）。 */
     public get vertexCount(): number {
         return this._base.vertexCount;
     }
 
+    /** 实例数量。 */
     public get instanceCount(): number {
         return this._instances.count;
     }
 
+    /** 基础几何体是否为蒙皮。 */
     public get isSkinned(): boolean {
         return this._base.isSkinned;
     }
 
+    /** 恒为 `true`（本类表示实例化几何）。 */
     public get isInstanced(): boolean {
         return true;
     }
 
+    /** 基础几何体是否含切线。 */
     public get hasTangents(): boolean {
         return this._base.hasTangents;
     }
 
+    /** 基础几何体是否含每顶点颜色。 */
     public get hasVertexColors(): boolean {
         return this._base.hasVertexColors;
     }
 
+    /** 实例数据是否含每实例颜色。 */
     public get hasInstanceColor(): boolean {
         return this._instances.withColor;
     }
 
+    /** 每实例颜色的颜色空间（默认 sRGB）。 */
     public get instanceColorSpace(): COLOR_SPACE {
         return this._instances.colorSpace ?? COLOR_SPACE.SRGB;
     }
 
+    /** 顶点缓冲：基础几何体各槽位 + 末尾实例缓冲。 */
     public get vertexBuffers(): VertexBuffer[] {
         const source = this._instances.getSource();
         return [...this._base.vertexBuffers, { gpuBuffer: source.gpuBuffer, byteLength: source.byteLength }];
     }
 
+    /** 索引信息（兼容非索引几何体，可能为 null）。 */
     public get indexBuffer(): Nullable<IndexInfo> {
         return (this._base as unknown as IndexedSource).indexBuffer ?? null;
     }
 
+    /** 索引数量。 */
     public get indexCount(): number {
         return this.indexBuffer?.count ?? 0;
     }
 
+    /** 索引格式。 */
     public get indexFormat(): GPUIndexFormat | undefined {
         return this.indexBuffer?.format;
     }
 
+    /**
+     * 获取管线签名（基础几何体签名 + 实例 stride；带不带颜色会得到不同签名）。
+     * @returns 管线签名
+     */
     public getPipelineSignature(): string {
         return `${this._base.getPipelineSignature()}|instance:${this._instances.strideBytes}`;
     }
 
+    /**
+     * 顶点缓冲布局：基础几何体各槽位 + 末尾实例槽。
+     * @returns 顶点缓冲布局数组
+     */
     public getVertexBufferLayouts(): GPUVertexBufferLayout[] {
         return [...this._base.getVertexBufferLayouts(), this._instances.getLayout()];
     }
 
+    /**
+     * 收集本次绘制要绑定的 GPU 缓冲：基础几何体各槽位 + 末尾实例缓冲。
+     * @param out 写入缓冲的数组
+     * @returns 使用的槽位数量
+     */
     public gatherGPUBuffers(out: Array<GPUBuffer | undefined>): number {
         const slotCount = this._base.gatherGPUBuffers(out);
         out[slotCount] = this._instances.getSource().gpuBuffer ?? undefined;

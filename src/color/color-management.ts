@@ -24,13 +24,13 @@ export enum COLOR_PIPELINE_MODE {
  * 该约束同时用于配置归一化与后续设备能力探测。
  */
 export const SUPPORTED_HDR_COLOR_FORMATS = ['rgba16float'] as const;
+/** 支持的 HDR 颜色格式（`rgba16float` / `rgba32float`）。 */
 export type HdrColorFormat = typeof SUPPORTED_HDR_COLOR_FORMATS[number];
+/** 默认 HDR 颜色格式（`rgba16float`）。 */
 export const DEFAULT_HDR_COLOR_FORMAT: HdrColorFormat = 'rgba16float';
 
 /**
  * 颜色管理 / HDR / 色调映射配置（用户可传 Partial）。
- *
- * Phase 0 只做解析与存储，**不改变任何现有渲染行为**。
  */
 export interface ColorManagementConfig {
     /** 管线模式；默认 `AUTO`。 */
@@ -47,7 +47,7 @@ export interface ColorManagementConfig {
     toneMapping: TONE_MAPPING;
     /** 曝光（EV）；默认 0。 */
     exposure: number;
-    /** 最终输出是否 dither；默认 false（Phase 4 接线）。 */
+    /** 最终输出是否 dither；默认 false。 */
     dither: boolean;
     /** HDR 不可用时是否自动回退 `LDR_SRGB`；默认 true。 */
     fallbackToLdr: boolean;
@@ -57,7 +57,7 @@ export interface ColorManagementConfig {
 export type ResolvedColorManagementConfig = Readonly<ColorManagementConfig>;
 
 /**
- * Phase 0 默认值：
+ * 默认值：
  * - 管线 AUTO（支持 HDR 时 HDR，否则 LDR_SRGB）；
  * - 工作空间 LINEAR_SRGB / 输出 SRGB / 输入默认 SRGB；
  * - HDR 格式 rgba16float；

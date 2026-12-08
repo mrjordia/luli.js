@@ -5,6 +5,10 @@ import { VertexInputBundle, VertexBuffer } from "./vertex-input-bundle";
 import { RenderableGeometry } from "./renderable-geometry";
 import { VERTEX_ATTRIBUTE_LOCATION, VERTEX_FORMAT, VERTEX_STEP_MODE } from "../constant";
 
+/**
+ * 几何体基础配置。
+ * @group 几何
+ */
 export interface AbstractGeometryConfig {
     name: string;
     /**

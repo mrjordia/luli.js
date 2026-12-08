@@ -16,6 +16,10 @@ export enum ANIMATION_MISSING_CHANNEL_MODE {
 /** 多路四元数混合方式 */
 export type AnimationQuaternionBlend = 'slerp' | 'nlerp';
 
+/**
+ * 姿态混合选项。
+ * @group 动画
+ */
 export interface AnimationPoseBlendOptions {
     /** 缺失通道策略，默认 skip */
     missingChannel?: ANIMATION_MISSING_CHANNEL_MODE;
@@ -25,6 +29,7 @@ export interface AnimationPoseBlendOptions {
     maxLayerWeight?: number;
 }
 
+/** 姿态混合默认选项。 */
 export const DEFAULT_ANIMATION_POSE_BLEND_OPTIONS: Required<AnimationPoseBlendOptions> = {
     missingChannel: ANIMATION_MISSING_CHANNEL_MODE.SKIP,
     quaternionBlend: 'slerp',

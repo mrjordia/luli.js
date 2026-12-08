@@ -30,6 +30,7 @@ function createRandom(seed: number): () => number {
     };
 }
 
+/** 分配更大的 Float32Array 并拷贝旧数据。 */
 function growFloatArray(source: Float32Array, length: number): Float32Array {
     const next = new Float32Array(length);
     next.set(source);
@@ -41,6 +42,7 @@ function growFloatArray(source: Float32Array, length: number): Float32Array {
  *
  * 该对象不直接访问 GPU：`update()` 只写 CPU 后备数组，上传由组件调用
  * `buffer.flush()` 完成，因此可以完全脱离 WebGPU 做单元测试。
+ * @group 粒子
  */
 export class ParticleEmitter {
     public readonly buffer: ParticleBuffer;
@@ -93,6 +95,10 @@ export class ParticleEmitter {
     private _emitting = true;
     private _destroyed = false;
 
+    /**
+     * @param buffer 目标粒子缓冲（CPU 后备数组）
+     * @param config 发射器配置（缺省项由 `resolveParticleEmitterConfig` 补全）
+     */
     constructor(buffer: ParticleBuffer, config: Partial<ParticleEmitterConfig> = {}) {
         this.buffer = buffer;
         this._config = resolveParticleEmitterConfig(config);
@@ -113,6 +119,7 @@ export class ParticleEmitter {
         this.lastOverflow = 0;
     }
 
+    /** 已解析的配置（只读）。 */
     public get config(): Readonly<ParticleEmitterConfig> {
         return this._config;
     }
@@ -127,10 +134,12 @@ export class ParticleEmitter {
         return this._time;
     }
 
+    /** 是否正在播放（未暂停且处于发射状态）。 */
     public get isPlaying(): boolean {
         return !this._paused && this._emitting;
     }
 
+    /** 是否已暂停。 */
     public get isPaused(): boolean {
         return this._paused;
     }
@@ -156,6 +165,7 @@ export class ParticleEmitter {
         return this._boundsAabb;
     }
 
+    /** 开始 / 恢复发射（清除暂停状态）。 */
     public play(): void {
         if (this._destroyed) return;
         this._paused = false;
@@ -185,6 +195,7 @@ export class ParticleEmitter {
         this._emitting = true;
     }
 
+    /** 清空所有存活粒子并重置包围体（不改变播放状态）。 */
     public clear(): void {
         if (this._destroyed) return;
         this._count = 0;
@@ -277,6 +288,7 @@ export class ParticleEmitter {
         this._pack();
     }
 
+    /** 按容量分配全部 CPU 后备数组。 */
     private _allocate(capacity: number): void {
         this._age = new Float32Array(capacity);
         this._life = new Float32Array(capacity);
@@ -291,6 +303,7 @@ export class ParticleEmitter {
         this._angularSpeeds = new Float32Array(capacity);
     }
 
+    /** 扩容到至少 `minCapacity`（按 2 倍增长），并同步底层粒子缓冲。 */
     private _reserve(minCapacity: number): void {
         if (minCapacity <= this._capacity) return;
         let next = this._capacity;
@@ -311,6 +324,7 @@ export class ParticleEmitter {
         this.buffer.reserve(next);
     }
 
+    /** 由发射主方向构建正交基（right / up），用于锥形采样。 */
     private _prepareDirectionBasis(): void {
         const dir = this._direction;
         const fallbackUp = Math.abs(dir.y) > 0.99 ? new Vector3(1, 0, 0) : new Vector3(0, 1, 0);
@@ -323,6 +337,7 @@ export class ParticleEmitter {
         Algebra.Normalize(this._directionUp, this._directionUp);
     }
 
+    /** 计算图集 uv 缩放（无图集时归一化为 1）。 */
     private _prepareAtlas(): void {
         const atlas = this._config.atlas;
         if (!atlas) {
@@ -334,6 +349,7 @@ export class ParticleEmitter {
         this._uvScaleY = 1 / atlas.rows;
     }
 
+    /** 重置包围体（ADAPTIVE 归零；否则重算 FIXED 基准）。 */
     private _resetBounds(): void {
         if (this._config.boundsMode === PARTICLE_BOUNDS_MODE.ADAPTIVE) {
             Algebra.Set6(this._boundsAabb, 0, 0, 0, 0, 0, 0);
@@ -414,6 +430,7 @@ export class ParticleEmitter {
         }
     }
 
+    /** 生成 count 个粒子（受 maxParticles / capacity 限制，必要时扩容）。 */
     private _spawn(count: number): void {
         const cfg = this._config;
         let spawned = 0;
@@ -475,11 +492,13 @@ export class ParticleEmitter {
         }
     }
 
+    /** 在 `[min, max)` 内取随机数（`max <= min` 时返回 `min`）。 */
     private _randomRange(min: number, max: number): number {
         if (!(max > min)) return min;
         return min + (max - min) * this._random();
     }
 
+    /** 按发射形状（球 / 盒 / 点）采样一个本地位移。 */
     private _sampleShapePosition(out: Vector3): void {
         const cfg = this._config;
 
@@ -542,6 +561,7 @@ export class ParticleEmitter {
         Algebra.Normalize(out, out);
     }
 
+    /** 采样粒子的图集起始帧 uv 偏移（无图集则为 0）。 */
     private _sampleUvOffset(index: number): void {
         const atlas = this._config.atlas;
         const o = index * 2;
@@ -672,6 +692,7 @@ export class ParticleEmitter {
         this.buffer.setCount(this._count);
     }
 
+    /** 由存活粒子的位置 / 尺寸更新自适应包围体（空则归零）。 */
     private _updateAdaptiveBounds(
         minX: number, minY: number, minZ: number,
         maxX: number, maxY: number, maxZ: number
@@ -692,6 +713,7 @@ export class ParticleEmitter {
         );
     }
 
+    /** 销毁：清空并释放底层缓冲与 CPU 数组。 */
     public destroy(): void {
         if (this._destroyed) return;
         this._destroyed = true;

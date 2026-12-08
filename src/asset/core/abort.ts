@@ -11,6 +11,12 @@ export function createAbortError(message = 'Aborted'): Error {
     return error;
 }
 
+/**
+ * 判断错误是否为中止（Abort）导致的错误。
+ * @param error 待判定错误
+ * @returns 若是 AbortError 返回 `true`
+ * @group 资产
+ */
 export function isAbortError(error: unknown): boolean {
     return !!error
         && typeof error === 'object'

@@ -8,8 +8,11 @@ export const FOG_UNIFORM_FLOATS = 8;
 /** 雾 UBO 分配字节数（32B 有效 + 预留，便于后续扩展高度雾等） */
 export const FOG_UNIFORM_BYTES = 64;
 
+/** 默认线性雾近端距离。 */
 export const DEFAULT_FOG_NEAR = 10;
+/** 默认线性雾远端距离。 */
 export const DEFAULT_FOG_FAR = 100;
+/** 默认指数雾密度。 */
 export const DEFAULT_FOG_DENSITY = 0.02;
 
 /**

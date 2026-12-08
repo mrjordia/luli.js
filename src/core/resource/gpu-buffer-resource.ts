@@ -3,6 +3,10 @@ import { getGPUDevice } from '../gpu-device-provider';
 import { AbstractResource } from "./abstract-resource";
 import { ResourceManager } from "./resource-manager";
 
+/**
+ * `GPUBuffer` 资源封装（含尺寸与写入辅助）。
+ * @group 资源
+ */
 export class GPUBufferResource extends AbstractResource {
     public readonly type = RESOURCE_TYPE.BUFFER;
     public destroyed = false;

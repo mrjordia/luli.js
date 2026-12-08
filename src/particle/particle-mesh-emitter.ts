@@ -17,6 +17,7 @@ import {
     resolveParticleEmitterConfig,
 } from './particle-config';
 
+/** 可复现的伪随机数（LCG，与单测约定一致）。 */
 function createRandom(seed: number): () => number {
     let state = (seed >>> 0) || 1;
     return () => {
@@ -25,6 +26,7 @@ function createRandom(seed: number): () => number {
     };
 }
 
+/** 分配更大的 Float32Array 并拷贝旧数据。 */
 function growFloatArray(source: Float32Array, length: number): Float32Array {
     const next = new Float32Array(length);
     next.set(source);
@@ -41,12 +43,17 @@ function growFloatArray(source: Float32Array, length: number): Float32Array {
  *  - 渲染数据写入 `InstanceBuffer`（mat4 + rgba），由 `InstanceBinding` 走实例化/阴影管线。
  *
  * 限制：仅 LOCAL 空间；仅 FIXED 包围体。
+ * @group 粒子
  */
 export class ParticleMeshEmitter {
+    /** 输出实例数据缓冲（mat4 + rgba），由 `InstanceBinding` 使用。 */
     public readonly instanceBuffer: InstanceBuffer;
 
+    /** 最近一次 update/burst 新生成的粒子数（供统计）。 */
     public lastSpawned = 0;
+    /** 最近一次 update 因寿命结束移除的粒子数。 */
     public lastRemoved = 0;
+    /** 最近一次 update/burst 因上限被拒绝的粒子数。 */
     public lastOverflow = 0;
 
     private readonly _config: ParticleEmitterConfig;
@@ -91,6 +98,11 @@ export class ParticleMeshEmitter {
     private _emitting = true;
     private _destroyed = false;
 
+    /**
+     * @param instanceBuffer 输出实例数据缓冲
+     * @param config 发射器配置（缺省项由 `resolveParticleEmitterConfig` 补全；强制 LOCAL + FIXED）
+     * @param sizeRadiusFactor 尺寸→包围半径的换算系数，默认 1
+     */
     constructor(
         instanceBuffer: InstanceBuffer,
         config: Partial<ParticleEmitterConfig> = {},
@@ -119,50 +131,61 @@ export class ParticleMeshEmitter {
         this.lastOverflow = 0;
     }
 
+    /** 已解析的配置（只读）。 */
     public get config(): Readonly<ParticleEmitterConfig> {
         return this._config;
     }
 
+    /** 存活粒子数。 */
     public get aliveCount(): number {
         return this._count;
     }
 
+    /** 模拟累计时间（秒）。 */
     public get time(): number {
         return this._time;
     }
 
+    /** 是否正在播放（未暂停且处于发射状态）。 */
     public get isPlaying(): boolean {
         return !this._paused && this._emitting;
     }
 
+    /** 是否已暂停。 */
     public get isPaused(): boolean {
         return this._paused;
     }
 
+    /** 剔除用包围球（本地空间 / 固定基准）。 */
     public get localBoundingSphere(): Sphere {
         return this._boundsSphere;
     }
 
+    /** 剔除用 AABB（本地空间 / 固定基准）。 */
     public get localAabb(): Aabb {
         return this._boundsAabb;
     }
 
+    /** 开始 / 恢复发射（清除暂停状态）。 */
     public play(): void {
         if (this._destroyed) return;
         this._paused = false;
         this._emitting = true;
     }
 
+    /** 暂停推进：保留现有粒子，恢复后继续。 */
     public pause(): void {
         this._paused = true;
     }
 
+    /** 停止发射并清空现有粒子。 */
     public stop(): void {
         this._paused = false;
         this._emitting = false;
         this.clear();
     }
 
+    /** 清空粒子并从 0 时间重新开始。 */
     public restart(): void {
         this.clear();
         this._time = 0;
@@ -173,6 +196,7 @@ export class ParticleMeshEmitter {
         this._emitting = true;
     }
 
+    /** 清空所有存活粒子并重置包围体（不改变播放状态）。 */
     public clear(): void {
         if (this._destroyed) return;
         this._count = 0;
@@ -181,6 +205,10 @@ export class ParticleMeshEmitter {
         this._resetBounds();
     }
 
+    /**
+     * 立即爆发若干粒子（暂停时也可用）。
+     * @param count 爆发数量，默认 `config.burstCount`
+     */
     public burst(count: number = this._config.burstCount): void {
         if (this._destroyed) return;
         const n = Math.max(0, Math.floor(count));
@@ -191,6 +219,10 @@ export class ParticleMeshEmitter {
         this._pack();
     }
 
+    /**
+     * 预模拟若干秒，让发射器在首帧就进入稳定状态。
+     * @param seconds 预模拟时长（秒）
+     */
     public prewarm(seconds: number): void {
         if (this._destroyed || !(seconds > 0)) return;
         const step = this._config.fixedStep > 0 ? this._config.fixedStep : 1 / 60;
@@ -205,6 +237,13 @@ export class ParticleMeshEmitter {
         this._pack();
     }
 
+    /**
+     * 推进模拟。
+     *
+     * @remarks
+     * 固定步长 + 单帧子步上限，掉帧时不会追帧爆炸；发射停止后仍继续推进已有粒子直至消亡。
+     * @param delta 本帧时间步（秒）
+     */
     public update(delta: number): void {
         if (this._destroyed) return;
 
@@ -236,6 +275,7 @@ export class ParticleMeshEmitter {
         this._pack();
     }
 
+    /** 按容量分配全部 CPU 后备数组。 */
     private _allocate(capacity: number): void {
         this._age = new Float32Array(capacity);
         this._life = new Float32Array(capacity);
@@ -251,6 +291,7 @@ export class ParticleMeshEmitter {
         this._colorData = new Float32Array(capacity * 4);
     }
 
+    /** 扩容到至少 `minCapacity`（按 2 倍增长），并同步实例缓冲。 */
     private _reserve(minCapacity: number): void {
         if (minCapacity <= this._capacity) return;
         let next = this._capacity;
@@ -272,6 +313,7 @@ export class ParticleMeshEmitter {
         this.instanceBuffer.reserve(next);
     }
 
+    /** 由发射主方向构建正交基（right / up），用于锥形采样。 */
     private _prepareDirectionBasis(): void {
         const dir = this._direction;
         const fallbackUp = Math.abs(dir.y) > 0.99 ? new Vector3(1, 0, 0) : new Vector3(0, 1, 0);
@@ -284,6 +326,7 @@ export class ParticleMeshEmitter {
         Algebra.Normalize(this._directionUp, this._directionUp);
     }
 
+    /** 重算固定包围体（形状范围 + 速度×寿命 + 尺寸，按 sizeRadiusFactor 换算）。 */
     private _resetBounds(): void {
         computeParticleFixedBounds(
             this._config,
@@ -293,6 +336,7 @@ export class ParticleMeshEmitter {
         );
     }
 
+    /** 单个固定子步：计时 / 发射 / 积分（含姿态旋转）/ 紧凑化。 */
     private _step(dt: number): void {
         const cfg = this._config;
         this._time += dt;
@@ -367,6 +411,7 @@ export class ParticleMeshEmitter {
         this._quats[q + 3] = this._tmpQuat.w;
     }
 
+    /** 生成 count 个粒子（受 maxParticles / capacity 限制，必要时扩容）。 */
     private _spawn(count: number): void {
         const cfg = this._config;
         let spawned = 0;
@@ -450,6 +495,7 @@ export class ParticleMeshEmitter {
         this._angularVelocities[av + 2] = this._tmpAxis.z * spin;
     }
 
+    /** 按尺寸方差写入起止缩放与起止颜色。 */
     private _spawnScaleAndColor(index: number, cfg: ParticleEmitterConfig): void {
         const variance = cfg.sizeVariance > 0
             ? 1 + this._randomRange(-cfg.sizeVariance, cfg.sizeVariance)
@@ -468,11 +514,13 @@ export class ParticleMeshEmitter {
         this._endColors[c + 3] = cfg.endColor.a;
     }
 
+    /** 在 `[min, max)` 内取随机数（`max <= min` 时返回 `min`）。 */
     private _randomRange(min: number, max: number): number {
         if (!(max > min)) return min;
         return min + (max - min) * this._random();
     }
 
+    /** 均匀采样单位球面上的随机方向。 */
     private _randomUnitVector(out: Vector3): void {
         const z = this._random() * 2 - 1;
         const phi = this._random() * Math.PI * 2;
@@ -480,6 +528,7 @@ export class ParticleMeshEmitter {
         Algebra.Set3(out, r * Math.cos(phi), z, r * Math.sin(phi));
     }
 
+    /** 按发射形状（球 / 盒 / 点）采样一个本地位移。 */
     private _sampleShapePosition(out: Vector3): void {
         const cfg = this._config;
 
@@ -508,6 +557,7 @@ export class ParticleMeshEmitter {
         Algebra.Set3(out, 0, 0, 0);
     }
 
+    /** 在主方向周围的球冠内均匀采样（spread 为半角）。 */
     private _randomConeDirection(out: Vector3): void {
         const spread = this._config.spread;
         if (spread <= 0) {
@@ -528,6 +578,7 @@ export class ParticleMeshEmitter {
         Algebra.Normalize(out, out);
     }
 
+    /** 用末尾元素覆盖被移除元素（swap-remove，保持 `[0, count)` 连续）。 */
     private _removeAt(index: number): void {
         const last = --this._count;
         if (index === last) return;
@@ -597,6 +648,7 @@ export class ParticleMeshEmitter {
         this.instanceBuffer.setCount(count);
     }
 
+    /** 销毁：清空并释放实例缓冲与 CPU 数组。 */
     public destroy(): void {
         if (this._destroyed) return;
         this._destroyed = true;

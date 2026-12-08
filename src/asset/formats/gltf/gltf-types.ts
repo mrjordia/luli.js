@@ -4,6 +4,7 @@
  */
 
 export type GltfExtensions = Record<string, unknown>;
+/** glTF 扩展 / 自定义附加数据（任意）。 */
 export type GltfExtras = unknown;
 
 /** glTF accessor.componentType */
@@ -68,11 +69,13 @@ export enum GLTF_BUFFER_VIEW_TARGET {
     ELEMENT_ARRAY_BUFFER = 34963,
 }
 
+/** glTF 属性基类（可携带 extras / extensions）。 */
 export interface GltfProperty {
     extensions?: GltfExtensions;
     extras?: GltfExtras;
 }
 
+/** glTF asset 元信息（版本 / 生成器等）。 */
 export interface GltfAsset extends GltfProperty {
     version: string;
     generator?: string;
@@ -80,6 +83,7 @@ export interface GltfAsset extends GltfProperty {
     minVersion?: string;
 }
 
+/** glTF 根对象（asset / scenes / nodes / meshes 等全部资源数组）。 */
 export interface GltfRoot extends GltfProperty {
     asset: GltfAsset;
     scene?: number;
@@ -100,11 +104,13 @@ export interface GltfRoot extends GltfProperty {
     extensionsRequired?: string[];
 }
 
+/** glTF 场景（根节点索引集合）。 */
 export interface GltfScene extends GltfProperty {
     name?: string;
     nodes?: number[];
 }
 
+/** glTF 节点（局部变换 + 子节点 + 关联 mesh / skin / camera）。 */
 export interface GltfNode extends GltfProperty {
     name?: string;
     camera?: number;
@@ -118,12 +124,14 @@ export interface GltfNode extends GltfProperty {
     weights?: number[];
 }
 
+/** glTF 缓冲（外部 / 内嵌二进制数据）。 */
 export interface GltfBuffer extends GltfProperty {
     name?: string;
     uri?: string;
     byteLength: number;
 }
 
+/** glTF 缓冲视图（buffer 中的一段连续数据）。 */
 export interface GltfBufferView extends GltfProperty {
     name?: string;
     buffer: number;
@@ -133,23 +141,27 @@ export interface GltfBufferView extends GltfProperty {
     target?: GLTF_BUFFER_VIEW_TARGET;
 }
 
+/** 稀疏访问器的索引定义。 */
 export interface GltfAccessorSparseIndices extends GltfProperty {
     bufferView: number;
     byteOffset?: number;
     componentType: GLTF_COMPONENT_TYPE;
 }
 
+/** 稀疏访问器的替换值。 */
 export interface GltfAccessorSparseValues extends GltfProperty {
     bufferView: number;
     byteOffset?: number;
 }
 
+/** 稀疏访问器数据（索引 + 替换值）。 */
 export interface GltfAccessorSparse extends GltfProperty {
     count: number;
     indices: GltfAccessorSparseIndices;
     values: GltfAccessorSparseValues;
 }
 
+/** glTF 访问器（类型化视图，指向 bufferView）。 */
 export interface GltfAccessor extends GltfProperty {
     name?: string;
     bufferView?: number;
@@ -163,6 +175,7 @@ export interface GltfAccessor extends GltfProperty {
     sparse?: GltfAccessorSparse;
 }
 
+/** glTF 图元（属性 + 索引 + 材质 + 拓扑）。 */
 export interface GltfPrimitive extends GltfProperty {
     /** 属性名 -> accessor 索引，例如 POSITION / NORMAL / TEXCOORD_0 / JOINTS_0 / WEIGHTS_0 */
     attributes: Record<string, number>;
@@ -172,12 +185,14 @@ export interface GltfPrimitive extends GltfProperty {
     targets?: Array<Record<string, number>>;
 }
 
+/** glTF 网格（多个图元）。 */
 export interface GltfMesh extends GltfProperty {
     name?: string;
     primitives: GltfPrimitive[];
     weights?: number[];
 }
 
+/** glTF 蒙皮（关节 + 逆绑定矩阵）。 */
 export interface GltfSkin extends GltfProperty {
     name?: string;
     inverseBindMatrices?: number;
@@ -185,43 +200,52 @@ export interface GltfSkin extends GltfProperty {
     joints: number[];
 }
 
+/** glTF 动画目标路径（translation / rotation / scale / weights）。 */
 export type GltfAnimationPath = 'translation' | 'rotation' | 'scale' | 'weights';
 
+/** glTF 动画通道目标（节点 + 路径）。 */
 export interface GltfAnimationChannelTarget extends GltfProperty {
     node?: number;
     path: GltfAnimationPath;
 }
 
+/** glTF 动画通道（目标 + 采样器索引）。 */
 export interface GltfAnimationChannel extends GltfProperty {
     sampler: number;
     target: GltfAnimationChannelTarget;
 }
 
+/** glTF 动画采样器（输入时间 + 输出值 + 插值）。 */
 export interface GltfAnimationSampler extends GltfProperty {
     input: number;
     output: number;
     interpolation?: GLTF_INTERPOLATION;
 }
 
+/** glTF 动画（通道 + 采样器集合）。 */
 export interface GltfAnimation extends GltfProperty {
     name?: string;
     channels: GltfAnimationChannel[];
     samplers: GltfAnimationSampler[];
 }
 
+/** glTF 纹理引用（texture 索引 + texCoord）。 */
 export interface GltfTextureInfo extends GltfProperty {
     index: number;
     texCoord?: number;
 }
 
+/** glTF 法线纹理引用（带 scale）。 */
 export interface GltfNormalTextureInfo extends GltfTextureInfo {
     scale?: number;
 }
 
+/** glTF 遮蔽纹理引用（带 strength）。 */
 export interface GltfOcclusionTextureInfo extends GltfTextureInfo {
     strength?: number;
 }
 
+/** glTF PBR 金属度-粗糙度材质参数。 */
 export interface GltfPbrMetallicRoughness extends GltfProperty {
     baseColorFactor?: number[];
     baseColorTexture?: GltfTextureInfo;
@@ -230,6 +254,7 @@ export interface GltfPbrMetallicRoughness extends GltfProperty {
     metallicRoughnessTexture?: GltfTextureInfo;
 }
 
+/** glTF 材质（PBR + 各类纹理引用）。 */
 export interface GltfMaterial extends GltfProperty {
     name?: string;
     pbrMetallicRoughness?: GltfPbrMetallicRoughness;
@@ -242,12 +267,14 @@ export interface GltfMaterial extends GltfProperty {
     doubleSided?: boolean;
 }
 
+/** glTF 纹理（源图片 + 采样器）。 */
 export interface GltfTexture extends GltfProperty {
     name?: string;
     sampler?: number;
     source?: number;
 }
 
+/** glTF 图片（URI / bufferView 源）。 */
 export interface GltfImage extends GltfProperty {
     name?: string;
     uri?: string;
@@ -255,6 +282,7 @@ export interface GltfImage extends GltfProperty {
     bufferView?: number;
 }
 
+/** glTF 采样器（过滤 / 环绕模式）。 */
 export interface GltfSampler extends GltfProperty {
     name?: string;
     magFilter?: GLTF_TEXTURE_FILTER;
@@ -263,6 +291,7 @@ export interface GltfSampler extends GltfProperty {
     wrapT?: GLTF_TEXTURE_WRAP;
 }
 
+/** glTF 透视相机参数。 */
 export interface GltfCameraPerspective extends GltfProperty {
     aspectRatio?: number;
     yfov: number;
@@ -270,6 +299,7 @@ export interface GltfCameraPerspective extends GltfProperty {
     znear: number;
 }
 
+/** glTF 正交相机参数。 */
 export interface GltfCameraOrthographic extends GltfProperty {
     xmag: number;
     ymag: number;
@@ -277,6 +307,7 @@ export interface GltfCameraOrthographic extends GltfProperty {
     znear: number;
 }
 
+/** glTF 相机（透视 / 正交二选一）。 */
 export interface GltfCamera extends GltfProperty {
     name?: string;
     type: 'perspective' | 'orthographic';

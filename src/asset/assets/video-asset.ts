@@ -19,6 +19,7 @@ export interface VideoAsset extends Asset {
     setMuted(muted: boolean): void;
 }
 
+/** 视频资产初始化选项。 */
 export interface VideoAssetInitOptions {
     /** 是否自动上传视频帧，默认 true */
     autoUpdate?: boolean;

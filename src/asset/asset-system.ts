@@ -75,6 +75,7 @@ export interface AssetLoadRequestOptions {
     onProgress?: (progress: AssetProgress) => void;
 }
 
+/** 资产预加载选项。 */
 export interface AssetPreloadOptions extends Omit<AssetLoadRequestOptions, 'onProgress'> {
     /** 批次进度；与全局 onProgress 可同时存在 */
     onProgress?: (progress: AssetBatchProgress) => void;
@@ -87,8 +88,6 @@ export interface AssetPreloadOptions extends Omit<AssetLoadRequestOptions, 'onPr
 }
 
 /**
- * 统一入口契约（Phase 0 只定义接口，Phase 7 提供实现）。
- *
  * 实现原则：
  * - 不重复实现加载逻辑，全部委托给注册的 AssetLoader；
  * - 与分散入口共享同一个 AssetStore，保证同 key 同实例、引用计数一致；
@@ -123,7 +122,7 @@ export interface IAssetSystem {
         request?: AssetLoadRequestOptions
     ): Promise<AssetValueMap[ASSET_TYPE.IMAGE]>;
 
-    /** HDR 环境贴图（.hdr / RGBE，ADR-0003 Phase 1） */
+    /** HDR 环境贴图（.hdr / RGBE） */
     loadHdr(
         url: string,
         options?: AssetOptionsMap[ASSET_TYPE.HDR],

@@ -19,6 +19,7 @@ export type GpgpuReadbackMapper = (
     byteLength: number
 ) => ArrayBuffer | Promise<ArrayBuffer>;
 
+/** GPGPU 回读配置。 */
 export interface GpgpuReadbackConfig {
     name?: string;
     /** 在飞请求上限（背压）；默认 3 */
@@ -27,6 +28,7 @@ export interface GpgpuReadbackConfig {
     mapper?: GpgpuReadbackMapper;
 }
 
+/** GPGPU 回读选项。 */
 export interface GpgpuReadbackOptions {
     /** 源缓冲内的字节偏移（4 字节对齐），默认 0 */
     offset?: number;
@@ -36,6 +38,7 @@ export interface GpgpuReadbackOptions {
     key?: string;
 }
 
+/** GPGPU 回读结果。 */
 export interface GpgpuReadbackResult {
     key?: string;
     /** 数据副本（与暂存缓冲已解除映射） */

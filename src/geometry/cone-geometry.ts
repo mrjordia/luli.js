@@ -1,6 +1,10 @@
 import { AbstractMeshGeometry, AbstractMeshGeometryConfig } from "./abstract-mesh-geometry";
 import * as Algebra from "../math/algebra";
 
+/**
+ * 圆锥几何体配置。
+ * @group 几何
+ */
 export interface ConeGeometryConfig extends AbstractMeshGeometryConfig {
     radius: number;
     height: number;
@@ -11,6 +15,10 @@ export interface ConeGeometryConfig extends AbstractMeshGeometryConfig {
     thetaLength: number;
 }
 
+/**
+ * 圆锥（Cone）几何体。
+ * @group 几何
+ */
 export class ConeGeometry extends AbstractMeshGeometry {
 
     constructor(config: Partial<ConeGeometryConfig> = {}) {

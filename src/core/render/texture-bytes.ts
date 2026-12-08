@@ -25,15 +25,28 @@ const FORMAT_BYTES_PER_PIXEL: Record<string, number> = {
     'stencil8': 1,
 };
 
-/** 未知格式的兜底字节数。 */
+/**
+ * 未知格式的兜底每像素字节数。
+ * @group 渲染管
+ */
 export const DEFAULT_BYTES_PER_PIXEL = 4;
 
-/** 该格式是否已知（未命中时使用 `DEFAULT_BYTES_PER_PIXEL`）。 */
+/**
+ * 判断纹理格式是否在已知表中（未命中时使用 {@link DEFAULT_BYTES_PER_PIXEL}）。
+ * @param format 纹理格式
+ * @returns 已知返回 `true`
+ * @group 渲染管
+ */
 export function isKnownTextureFormat(format: string): boolean {
     return FORMAT_BYTES_PER_PIXEL[format] !== undefined;
 }
 
-/** 每像素字节数；未知格式返回兜底值。 */
+/**
+ * 取纹理格式的每像素字节数；未知格式返回兜底值。
+ * @param format 纹理格式
+ * @returns 每像素字节数
+ * @group 渲染管
+ */
 export function getFormatBytesPerPixel(format: string): number {
     return FORMAT_BYTES_PER_PIXEL[format] ?? DEFAULT_BYTES_PER_PIXEL;
 }
@@ -41,7 +54,14 @@ export function getFormatBytesPerPixel(format: string): number {
 /**
  * 估算单张纹理的显存占用（字节）。
  *
- * @param sampleCount MSAA 采样数（>=1）；尺寸与字节数均按采样数放大。
+ * @remarks
+ * 尺寸取整后按「宽 × 高 × 每像素字节 × 采样数」计算；未知格式按兜底字节数。
+ * @param format 纹理格式
+ * @param width 宽度（像素）
+ * @param height 高度（像素）
+ * @param sampleCount MSAA 采样数（≥1），默认 1；字节数按采样数放大
+ * @returns 估算字节数
+ * @group 渲染管
  */
 export function estimateTextureBytes(
     format: string,

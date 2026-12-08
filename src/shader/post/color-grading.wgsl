@@ -1,5 +1,3 @@
-// Color Grading锛堟洕鍏?/ 瀵规瘮搴?/ gamma / 楗卞拰搴?/ 鑹茶皟 / 鎻愪寒锛?
-// 璇存槑锛氬皻鏈帴 3D LUT 绾圭悊锛屽厛鎻愪緵鍙傛暟鍖栬皟鑹诧紱LUT 鍦ㄥ悗缁?Phase 鎺ュ叆銆?
 #include "post/source-texture"
 #include "post/frame-params"
 #include "post/vertex"

@@ -1,7 +1,10 @@
 import { DynamicVertexInputSource } from '../geometry/vertex-input-bundle';
 import { GpgpuBuffer, GpgpuBufferConfig } from './gpgpu-buffer';
 
-/** Ping-Pong 不接收初始数据（初始状态请写入 `write` 侧或 `read` 侧） */
+/**
+ * Ping-Pong 配置（不接收初始数据；初始状态请写入 `write` 或 `read` 侧）。
+ * @group GPGPU
+ */
 export type GpgpuPingPongConfig = Omit<GpgpuBufferConfig, 'data'>;
 
 /**
@@ -17,13 +20,18 @@ export type GpgpuPingPongConfig = Omit<GpgpuBufferConfig, 'data'>;
  *  // dispatch 提交后：solver.swap();
  *  ```
  * `swap()` 之后，`read` 指向刚写入的结果，下一次迭代自然形成交替。
+ * @group GPGPU
  */
 export class GpgpuPingPong {
+    /** 名称（用于两侧缓冲命名 `<name>-a` / `<name>-b`）。 */
     public readonly name: string;
 
     private readonly _buffers: [GpgpuBuffer, GpgpuBuffer];
     private _front = 0;
 
+    /**
+     * @param config 配置（stride / capacity / usage 等；不含初始 data）
+     */
     constructor(config: GpgpuPingPongConfig) {
         const name = config.name ?? 'GpgpuPingPong';
         this.name = name;
@@ -53,14 +61,17 @@ export class GpgpuPingPong {
         return this._front;
     }
 
+    /** 单侧容量（元素数）。 */
     public get capacity(): number {
         return this.read.capacity;
     }
 
+    /** 单元素字节长度。 */
     public get stride(): number {
         return this.read.stride;
     }
 
+    /** 是否已销毁。 */
     public get destroyed(): boolean {
         return this.read.destroyed;
     }
@@ -87,6 +98,7 @@ export class GpgpuPingPong {
         return this.read.getSource();
     }
 
+    /** 销毁两侧缓冲。 */
     public destroy(): void {
         this._buffers[0].destroy();
         this._buffers[1].destroy();

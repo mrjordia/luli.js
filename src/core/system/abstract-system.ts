@@ -4,6 +4,10 @@ import { Viewport } from '../viewport';
 import { UUIDGenerator } from '../../util/uuid';
 import { DestroyableResource } from '../../util/destroyable';
 
+/**
+ * 系统抽象基类（实现 {@link DestroyableResource}）：按 `priority` 每帧执行 update / render。
+ * @group 系统
+ */
 export abstract class AbstractSystem implements DestroyableResource {
     public readonly id = UUIDGenerator.generate();
     public abstract readonly type: SYSTEM_TYPE;

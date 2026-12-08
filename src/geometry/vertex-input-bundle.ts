@@ -3,12 +3,20 @@ import { ResourceManager } from "../core/resource/resource-manager";
 import { GPUBufferResource } from "../core/resource/gpu-buffer-resource";
 import { INDEX_FORMAT, VERTEX_FORMAT, VERTEX_STEP_MODE } from "../constant";
 
+/**
+ * 顶点属性描述（shader location / 偏移 / 格式）。
+ * @group 几何
+ */
 export interface VertexAttributeDesc {
     shaderLocation: number;
     offset: number;
     format: GPUVertexFormat;
 }
 
+/**
+ * 顶点缓冲入口描述（步进模式 + stride + 属性列表）。
+ * @group 几何
+ */
 export interface VertexInputEntryDesc {
     stepMode: GPUVertexStepMode;
     arrayStride: number;
@@ -40,6 +48,10 @@ interface DynamicVertexInputEntry extends VertexInputEntryBase {
 
 type VertexInputEntry = OwnedVertexInputEntry | DynamicVertexInputEntry;
 
+/**
+ * 顶点缓冲（`GPUBuffer` + 字节长度）。
+ * @group 几何
+ */
 export interface VertexBuffer {
     gpuBuffer: Nullable<GPUBuffer>;
     byteLength: number;
@@ -51,6 +63,10 @@ interface IndexEntry {
     count: number;
 }
 
+/**
+ * 索引信息（缓冲 / 格式 / 数量）。
+ * @group 几何
+ */
 export interface IndexInfo {
     gpuBuffer: Nullable<GPUBuffer>;
     byteLength: number;
@@ -58,6 +74,13 @@ export interface IndexInfo {
     count: number;
 }
 
+/**
+ * 顶点输入捆绑：管理顶点 / 索引缓冲与管线顶点布局。
+ *
+ * @remarks
+ * 支持 owned（bundle 自管生命周期）与 dynamic（外部持有、运行期可替换，如实例矩阵缓冲）两类入口。
+ * @group 几何
+ */
 export class VertexInputBundle {
     private _entries: VertexInputEntry[] = [];
     private _indexBufferInfo: Nullable<IndexEntry> = null;

@@ -85,6 +85,13 @@ function resolveShadowLights(lightSystem: LightSystem): AbstractLightComponent[]
     return casters;
 }
 
+/**
+ * 阴影 Pass：为投射阴影的灯光渲染阴影贴图（方向光级联 / 点光 cube）。
+ *
+ * @remarks
+ * 早于几何 Pass 执行；阴影任务按视口隔离，避免多视口重复编译 / 覆盖阴影图。
+ * @group 渲染管
+ */
 export class ShadowPass extends RenderPass {
     public readonly name = PASS_NAME.SHADOW;
     public readonly priority = PASS_PRIORITY.SHADOW;

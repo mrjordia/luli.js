@@ -16,11 +16,13 @@ import {
     GltfRoot,
 } from './gltf-types';
 
+/** glTF 动画构建选项。 */
 export interface GltfAnimationBuildOptions {
     /** 默认循环模式，默认 ANIMATION_WRAP.LOOP */
     defaultWrapMode?: ANIMATION_WRAP;
 }
 
+/** glTF 动画构建结果。 */
 export interface GltfAnimationBuildResult {
     clip: AnimationClip;
     animationIndex: number;

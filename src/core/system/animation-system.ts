@@ -39,6 +39,10 @@ interface AnimationFrameStats {
     uploadsWithoutState: number;
 }
 
+/**
+ * 动画系统：推进动画组件（采样、混合、写入 Transform / 骨骼）。
+ * @group 系统
+ */
 export class AnimationSystem extends AbstractSystem {
     public readonly type = SYSTEM_TYPE.ANIMATION;
     public readonly priority = SYSTEM_PRIORITY.ANIMATION;
@@ -65,7 +69,6 @@ export class AnimationSystem extends AbstractSystem {
     private _frameAnyPlaying = false;
     private _frameAnyBonePlaying = false;
     private _frameHasBlendWeight = false;
-    /** Phase 0 观测数据：每帧重置，Stats.enabled 时写入 Stats */
     private readonly _frameStats: AnimationFrameStats = {
         entities: 0,
         activeStates: 0,
@@ -107,7 +110,6 @@ export class AnimationSystem extends AbstractSystem {
             const animComp = entity.getComponent<AnimationComponent>(COMPONENT_TYPE.ANIMATION);
             if (animComp?.enabled) {
                 // 时间推进与 CrossFade 不依赖 Skeleton：纯 Transform / 自定义属性
-                //（Phase 3）以及非骨骼实体也会正常推进时间与事件
                 this._advanceAnimation(animComp, effectiveDelta, frameId);
 
                 const skeletonComp = entity.getComponent<SkeletonComponent>(COMPONENT_TYPE.SKELETON);

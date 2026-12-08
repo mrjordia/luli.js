@@ -1,10 +1,19 @@
 import { LIGHT_TYPE } from '../constant';
 import { AbstractLightComponent, AbstractLightComponentConfig } from './abstract-light-component';
 
+/**
+ * 点光源配置。
+ * @group 灯光
+ */
 export interface PointLightComponentConfig extends AbstractLightComponentConfig {
+    /** 光照范围（世界单位，超出后衰减为 0），默认 10。 */
     range: number;
 }
 
+/**
+ * 点光源组件（全向，按 `range` 做距离衰减）。
+ * @group 灯光
+ */
 export class PointLightComponent extends AbstractLightComponent {
     public lightType: LIGHT_TYPE = LIGHT_TYPE.POINT;
 
@@ -16,6 +25,7 @@ export class PointLightComponent extends AbstractLightComponent {
         this._intensityInternal = this._config.intensity * 3.14159;
     }
 
+    /** 光照范围（世界单位） */
     public get range(): number {
         return (this._config as PointLightComponentConfig).range;
     }

@@ -1,8 +1,5 @@
 /**
  * 具体 Loader 的公开导出位置。
- *
- * Phase 2：Text / Json / Binary。
- * Phase 3 ～ 6 继续补充 Image / Gltf / Video / Audio。
  */
 export * from './abstract-asset-loader';
 export * from './text-loader';

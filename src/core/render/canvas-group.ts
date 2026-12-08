@@ -21,7 +21,10 @@ export interface SharedTargetMemory {
     totalBytes: number;
 }
 
-/** 组级生命周期诊断快照（契约 C1 / Phase 6–7）。 */
+/**
+ * Canvas 组状态快照（共享目标所有权 / 参与者数量 / 显存估算等，用于诊断）。
+ * @group 渲染管
+ */
 export interface CanvasGroupStatus {
     /** 组 id（诊断/日志用；未共享时仍存在）。 */
     id: string;
@@ -43,7 +46,6 @@ export interface CanvasGroupStatus {
 }
 
 /**
- * Canvas 级资源组（契约 C1 / Phase 6）。
  *
  * 把「共享 HDR 场景目标的创建 / resize / 释放」从 `Engine` 内联逻辑收敛为
  * 一个显式的组对象，统一负责：

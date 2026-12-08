@@ -1,7 +1,9 @@
 import { AnimationStateNode, AnimationStateNodeConfig } from './animation-state-node';
 import type { AnimationComponent } from './animation-component';
 
+/** 动画图缓动函数 `(t) => number`。 */
 export type AnimationGraphEasing = (t: number) => number;
+/** 动画过渡条件的比较模式（>、<、== 等）。 */
 export type AnimationConditionMode =
     | 'greater'
     | 'greaterEqual'
@@ -12,12 +14,20 @@ export type AnimationConditionMode =
     | 'true'
     | 'false';
 
+/**
+ * 动画过渡条件（参数比较）。
+ * @group 动画
+ */
 export interface AnimationTransitionCondition {
     parameter: string;
     mode: AnimationConditionMode;
     threshold?: number;
 }
 
+/**
+ * 动画过渡规则配置。
+ * @group 动画
+ */
 export interface AnimationTransitionRuleConfig {
     /** 来源状态名称，'*' 表示任意状态 */
     from: string;
@@ -33,11 +43,19 @@ export interface AnimationTransitionRuleConfig {
     interrupt?: boolean;
 }
 
+/**
+ * 动画图参数配置。
+ * @group 动画
+ */
 export interface AnimationGraphParameterConfig {
     type: 'float' | 'bool' | 'trigger';
     value?: number | boolean;
 }
 
+/**
+ * 动画状态图配置。
+ * @group 动画
+ */
 export interface AnimationGraphConfig {
     initialState?: string;
     states?: AnimationStateNodeConfig[];

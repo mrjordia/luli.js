@@ -1,0 +1,255 @@
+[**luli.js API文档**](../../../README.md)
+
+***
+
+[luli.js API文档](../../../modules.md) / [camera/abstract-camera-component](../README.md) / AbstractCameraComponent
+
+# Abstract Class: AbstractCameraComponent
+
+Defined in: [src/camera/abstract-camera-component.ts:25](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/camera/abstract-camera-component.ts#L25)
+
+相机组件抽象基类。
+
+## Remarks
+
+负责维护视图矩阵、投影矩阵及其逆与乘积（View-Projection），
+以及由 View-Projection 推导出的视锥 [Frustum](../../../math/frustum/classes/Frustum.md)（用于视锥剔除）。
+具体相机（透视 / 正交）通过实现受保护的 `updateProjectionMatrix()` 决定投影方式；
+视图矩阵来自实体 `TransformComponent` 的世界矩阵求逆。
+矩阵重算入口为 [AbstractCameraComponent.updateMatrices](#updatematrices)，由 `CameraSystem` 每帧按需调用。
+
+## Extends
+
+- [`Component`](../../../core/component/classes/Component.md)
+
+## Extended by
+
+- [`AbstractFrustumCameraComponent`](../../abstract-frustum-camera-component/classes/AbstractFrustumCameraComponent.md)
+
+## Constructors
+
+### Constructor
+
+> **new AbstractCameraComponent**(`config?`): `AbstractCameraComponent`
+
+Defined in: [src/camera/abstract-camera-component.ts:46](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/camera/abstract-camera-component.ts#L46)
+
+#### Parameters
+
+##### config?
+
+[`AbstractCameraComponentConfig`](../interfaces/AbstractCameraComponentConfig.md) = `{}`
+
+#### Returns
+
+`AbstractCameraComponent`
+
+#### Overrides
+
+[`Component`](../../../core/component/classes/Component.md).[`constructor`](../../../core/component/classes/Component.md#constructor)
+
+## Properties
+
+### enabled
+
+> **enabled**: `boolean` = `true`
+
+Defined in: [src/core/component.ts:27](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/component.ts#L27)
+
+#### Inherited from
+
+[`Component`](../../../core/component/classes/Component.md).[`enabled`](../../../core/component/classes/Component.md#enabled)
+
+***
+
+### entity
+
+> **entity**: [`Entity`](../../../core/entity/classes/Entity.md) \| `null` = `null`
+
+Defined in: [src/core/component.ts:26](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/component.ts#L26)
+
+#### Inherited from
+
+[`Component`](../../../core/component/classes/Component.md).[`entity`](../../../core/component/classes/Component.md#entity)
+
+***
+
+### frustum
+
+> `readonly` **frustum**: [`Frustum`](../../../math/frustum/classes/Frustum.md)
+
+Defined in: [src/camera/abstract-camera-component.ts:38](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/camera/abstract-camera-component.ts#L38)
+
+当前视锥（由 View-Projection 推导，用于剔除）。
+
+***
+
+### id
+
+> `readonly` **id**: `string`
+
+Defined in: [src/core/component.ts:23](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/component.ts#L23)
+
+#### Inherited from
+
+[`Component`](../../../core/component/classes/Component.md).[`id`](../../../core/component/classes/Component.md#id)
+
+***
+
+### inverseProjectionMatrix
+
+> `readonly` **inverseProjectionMatrix**: [`Matrix44`](../../../math/matrix44/classes/Matrix44.md)
+
+Defined in: [src/camera/abstract-camera-component.ts:33](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/camera/abstract-camera-component.ts#L33)
+
+投影矩阵的逆（用于反投影重建射线）。
+
+***
+
+### inverseViewMatrix
+
+> `readonly` **inverseViewMatrix**: [`Matrix44`](../../../math/matrix44/classes/Matrix44.md)
+
+Defined in: [src/camera/abstract-camera-component.ts:29](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/camera/abstract-camera-component.ts#L29)
+
+视图矩阵的逆（相机 → 世界空间）。
+
+***
+
+### name
+
+> `readonly` **name**: `string`
+
+Defined in: [src/core/component.ts:24](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/component.ts#L24)
+
+#### Inherited from
+
+[`Component`](../../../core/component/classes/Component.md).[`name`](../../../core/component/classes/Component.md#name)
+
+***
+
+### needUpdate
+
+> **needUpdate**: `boolean` = `true`
+
+Defined in: [src/camera/abstract-camera-component.ts:41](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/camera/abstract-camera-component.ts#L41)
+
+是否需要重算相机矩阵（投影参数或变换变化时置 true）。
+
+***
+
+### projectionMatrix
+
+> `readonly` **projectionMatrix**: [`Matrix44`](../../../math/matrix44/classes/Matrix44.md)
+
+Defined in: [src/camera/abstract-camera-component.ts:31](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/camera/abstract-camera-component.ts#L31)
+
+投影矩阵（相机 → 裁剪空间）。
+
+***
+
+### type
+
+> `readonly` **type**: [`COMPONENT_TYPE`](../../../constant/enumerations/COMPONENT_TYPE.md)
+
+Defined in: [src/core/component.ts:25](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/component.ts#L25)
+
+#### Inherited from
+
+[`Component`](../../../core/component/classes/Component.md).[`type`](../../../core/component/classes/Component.md#type)
+
+***
+
+### viewMatrix
+
+> `readonly` **viewMatrix**: [`Matrix44`](../../../math/matrix44/classes/Matrix44.md)
+
+Defined in: [src/camera/abstract-camera-component.ts:27](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/camera/abstract-camera-component.ts#L27)
+
+视图矩阵（世界 → 相机空间）。
+
+***
+
+### viewProjectionMatrix
+
+> `readonly` **viewProjectionMatrix**: [`Matrix44`](../../../math/matrix44/classes/Matrix44.md)
+
+Defined in: [src/camera/abstract-camera-component.ts:35](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/camera/abstract-camera-component.ts#L35)
+
+视图-投影矩阵（`projection * view`，世界 → 裁剪空间）。
+
+## Methods
+
+### destroy()
+
+> **destroy**(): `void`
+
+Defined in: [src/core/component.ts:46](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/component.ts#L46)
+
+释放组件资源；由 Entity.destroy() 级联调用。
+共享资源（geometry/material）默认不由组件销毁，由资产所有者负责。
+
+#### Returns
+
+`void`
+
+#### Inherited from
+
+[`Component`](../../../core/component/classes/Component.md).[`destroy`](../../../core/component/classes/Component.md#destroy)
+
+***
+
+### onAttach()
+
+> **onAttach**(`entity`): `void`
+
+Defined in: [src/core/component.ts:34](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/component.ts#L34)
+
+#### Parameters
+
+##### entity
+
+[`Entity`](../../../core/entity/classes/Entity.md)
+
+#### Returns
+
+`void`
+
+#### Inherited from
+
+[`Component`](../../../core/component/classes/Component.md).[`onAttach`](../../../core/component/classes/Component.md#onattach)
+
+***
+
+### onDetach()
+
+> **onDetach**(): `void`
+
+Defined in: [src/core/component.ts:38](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/component.ts#L38)
+
+#### Returns
+
+`void`
+
+#### Inherited from
+
+[`Component`](../../../core/component/classes/Component.md).[`onDetach`](../../../core/component/classes/Component.md#ondetach)
+
+***
+
+### updateMatrices()
+
+> **updateMatrices**(): `void`
+
+Defined in: [src/camera/abstract-camera-component.ts:67](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/camera/abstract-camera-component.ts#L67)
+
+按需重算视图矩阵、投影矩阵及其派生矩阵与视锥。
+
+#### Returns
+
+`void`
+
+#### Remarks
+
+同时考虑 `needUpdate` 与实体世界矩阵版本号（`worldVersion`）变化，
+因此"仅移动相机"也能触发视图矩阵刷新。

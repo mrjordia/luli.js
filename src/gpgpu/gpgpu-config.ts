@@ -2,7 +2,6 @@
  * GPGPU（通用 GPU 计算）基础配置。
  *
  * 本模块只放"与具体资源无关"的枚举 / 类型 / 默认值：
- *  - `GPGPU_STAGE`：作业在帧内的提交阶段（首期只用 PRE_RENDER，见 `PHASE-0-BASELINE.md` §6.4）；
  *  - `GPGPU_BUFFER_ACCESS`：计算着色器对缓冲的访问方式，后续映射到 BindGroupLayout 的 `buffer.type`；
  *  - dispatch 规模描述与归一化工具；
  *  - 与设备无关的默认常量。
@@ -46,7 +45,7 @@ export interface GpgpuDispatchIndirect {
     offset?: number;
 }
 
-/** dispatch 描述（首期仅使用固定规模；间接形式在 Phase 4 接入） */
+/** GPGPU 分发方式（固定工作组规模 / 间接分发）。 */
 export type GpgpuDispatch = GpgpuDispatchSize | GpgpuDispatchIndirect;
 
 /** 默认 workgroup 规模；必须与着色器的 `@workgroup_size` 声明保持一致 */
@@ -58,7 +57,7 @@ export const GPGPU_BUFFER_ALIGNMENT = 4;
 /** 间接 dispatch 参数的字节数（`dispatchWorkgroupsIndirect` 要求 4 个 u32） */
 export const GPGPU_DISPATCH_INDIRECT_BYTES = 16;
 
-/** 回读在飞请求上限（背压；见 `PHASE-0-BASELINE.md` §6.5） */
+/** 默认同时在途的回读数量上限。 */
 export const GPGPU_DEFAULT_MAX_IN_FLIGHT_READBACKS = 3;
 
 /** 判断 dispatch 描述是否为间接形式 */

@@ -5,10 +5,18 @@ import { TextureCreateOptions } from "./texture-options";
 import { TextureManager } from "./texture-manager";
 import { getGPUDevice } from '../core/gpu-device-provider';
 
+/**
+ * 立方体贴图选项基类（6 面）。
+ * @group 纹理
+ */
 export interface AbstractCubeTextureOptions extends TextureCreateOptions {
     faceSize: number;
 }
 
+/**
+ * 立方体贴图抽象基类（6 面纹理）。
+ * @group 纹理
+ */
 export abstract class AbstractCubeTexture<T extends AbstractCubeTextureOptions> extends AbstractTexture<T> {
 
     protected constructor(name: string, url: string, opt: Partial<T>) {

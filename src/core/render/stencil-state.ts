@@ -12,6 +12,10 @@ import { STENCIL_COMPARE, STENCIL_OP, STENCIL_PASS_MODE } from '../../constant';
  */
 export const DEFAULT_STENCIL_REFERENCE = 1;
 
+/**
+ * 单个面（正面 / 背面）的模板状态。
+ * @group 渲染管
+ */
 export interface StencilFaceState {
     compare: STENCIL_COMPARE;
     failOp: STENCIL_OP;
@@ -19,6 +23,10 @@ export interface StencilFaceState {
     passOp: STENCIL_OP;
 }
 
+/**
+ * 已解析的完整模板状态（用于管线特征与编码阶段）。
+ * @group 渲染管
+ */
 export interface ResolvedStencilState {
     front: StencilFaceState;
     back: StencilFaceState;

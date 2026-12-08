@@ -3,6 +3,10 @@ import { Geometry } from "../math/geometry";
 import { VERTEX_FORMAT, VERTEX_STEP_MODE } from "../constant";
 import { COLOR_SPACE } from '../color/color-space';
 
+/**
+ * 线几何体配置。
+ * @group 几何
+ */
 export interface BaseLineGeometryConfig extends AbstractGeometryConfig {
     positions: Float32Array;
     colors: Float32Array;
@@ -10,6 +14,10 @@ export interface BaseLineGeometryConfig extends AbstractGeometryConfig {
     colorsColorSpace?: COLOR_SPACE;
 }
 
+/**
+ * 线几何体（线段 / 线带）。
+ * @group 几何
+ */
 export class BaseLineGeometry extends AbstractGeometry {
     public static readonly COLOR_LOCATION = 1;
     public static readonly COLOR_LOCATION_KEY = 'colorLocation';

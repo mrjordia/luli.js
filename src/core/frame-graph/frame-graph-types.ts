@@ -2,12 +2,14 @@ import { ATTACHMENT_LOAD_OP, ATTACHMENT_STORE_OP } from '../../constant';
 import { COLOR_SPACE } from '../../color/color-space';
 
 /**
- * Render Graph 类型（ADR-0002 / Phase 1）。
  *
  * 本文件只有**类型与枚举**，不含任何 GPU 依赖，供编译器、执行器与测试共用。
  */
 
-/** 资源生命周期（ADR-0002 §5.1）。 */
+/**
+ * 资源生命周期（ADR-0002 §5.1）。
+ * @group 帧图
+ */
 export enum RG_RESOURCE_LIFETIME {
     /** 帧内有效，可被别名复用。 */
     TRANSIENT = 'transient',
@@ -17,7 +19,10 @@ export enum RG_RESOURCE_LIFETIME {
     EXTERNAL = 'external',
 }
 
-/** 纹理资源声明（编译期）。 */
+/**
+ * 纹理资源声明（编译期）。
+ * @group 帧图
+ */
 export interface RGTextureDesc {
     /** 资源键（同一张图内唯一），见 ADR-0002 §5.2 命名规范。 */
     name: string;
@@ -37,7 +42,10 @@ export interface RGTextureDesc {
     label?: string;
 }
 
-/** Pass 声明（编译期）。 */
+/**
+ * Pass 声明（编译期）。
+ * @group 帧图
+ */
 export interface RGPassDesc {
     /** Pass 唯一名（`after` 也用它引用）。 */
     name: string;
@@ -54,7 +62,10 @@ export interface RGPassDesc {
     enabled?: boolean;
 }
 
-/** 编译输入。 */
+/**
+ * 编译输入。
+ * @group 帧图
+ */
 export interface RGCompileInput {
     /** 视口像素宽（用于按 `scale` 推导资源尺寸）。 */
     width: number;
@@ -72,10 +83,16 @@ export interface RGCompileInput {
     outputs?: readonly string[];
 }
 
-/** 单个资源在编译后的信息。 */
+/**
+ * 单个资源在编译后的信息。
+ * @group 帧图
+ */
 export interface RGResourceInfo {
+    /** 资源键。 */
     name: string;
+    /** 原始资源声明。 */
     desc: RGTextureDesc;
+    /** 生效的生命周期。 */
     lifetime: RG_RESOURCE_LIFETIME;
     /** 推导出的像素尺寸。 */
     width: number;
@@ -95,26 +112,40 @@ export interface RGResourceInfo {
     readers: string[];
 }
 
-/** 单个 Pass 对单个资源的 `loadOp` / `storeOp`。 */
+/**
+ * 单个 Pass 对单个资源的 `loadOp` / `storeOp`。
+ * @group 帧图
+ */
 export interface RGAttachmentOps {
+    /** 加载操作（clear / load）。 */
     loadOp: ATTACHMENT_LOAD_OP;
+    /** 存储操作（store / discard）。 */
     storeOp: ATTACHMENT_STORE_OP;
     /** 是否由 FrameGraph 推导（external / persistent 为 false）。 */
     derived: boolean;
 }
 
-/** 编译后的 Pass。 */
+/**
+ * 编译后的 Pass。
+ * @group 帧图
+ */
 export interface RGPassPlan {
+    /** Pass 名称。 */
     name: string;
     /** 执行顺序（0 起）。 */
     index: number;
+    /** 读取的资源键。 */
     reads: string[];
+    /** 写入的资源键。 */
     writes: string[];
     /** 每个写入附件的 ops。 */
     ops: Record<string, RGAttachmentOps>;
 }
 
-/** 编译诊断。 */
+/**
+ * 编译诊断。
+ * @group 帧图
+ */
 export interface RGCompileDiagnostics {
     /** 声明的 Pass 总数（含被裁剪）。 */
     totalPasses: number;
@@ -136,10 +167,16 @@ export interface RGCompileDiagnostics {
     writeConflicts: { resource: string; passes: string[] }[];
 }
 
-/** 编译结果。 */
+/**
+ * 编译结果。
+ * @group 帧图
+ */
 export interface RGCompileResult {
+    /** 排序 / 裁剪后的 Pass 计划。 */
     passes: RGPassPlan[];
+    /** 全部资源在编译后的信息。 */
     resources: RGResourceInfo[];
+    /** 编译诊断。 */
     diagnostics: RGCompileDiagnostics;
 }
 
@@ -153,6 +190,7 @@ export interface RGCompileResult {
  *
  * 由 `PostChainPass` 每帧从 `viewport.camera` 解析并经 `RGPassIO.camera` 下发；
  * 解析不到（正交相机 / 无相机）时为 `undefined`，消费方应自行降级。
+ * @group 帧图
  */
 export interface RGPostCamera {
     near: number;
@@ -161,20 +199,38 @@ export interface RGPostCamera {
     aspect: number;
 }
 
-/** 编译错误码。 */
+/**
+ * 编译错误码。
+ * @group 帧图
+ */
 export enum RG_COMPILE_ERROR {
+    /** 资源重复声明。 */
     DUPLICATE_RESOURCE = 'duplicate-resource',
+    /** Pass 重复声明。 */
     DUPLICATE_PASS = 'duplicate-pass',
+    /** 引用了未声明的资源。 */
     UNKNOWN_RESOURCE = 'unknown-resource',
+    /** `after` 引用了不存在的 Pass。 */
     UNKNOWN_PASS_AFTER = 'unknown-pass-after',
+    /** Pass 依赖存在环。 */
     CYCLE = 'cycle',
 }
 
-/** 编译错误（带结构化细节，便于测试与诊断）。 */
+/**
+ * 编译错误（带结构化细节，便于测试与诊断）。
+ * @group 帧图
+ */
 export class RGCompileError extends Error {
+    /** 错误码。 */
     public readonly code: RG_COMPILE_ERROR;
+    /** 结构化细节（如涉及的资源 / Pass 名）。 */
     public readonly details: Record<string, unknown>;
 
+    /**
+     * @param code 错误码
+     * @param message 错误消息（会自动加 `[FrameGraph]` 前缀）
+     * @param details 结构化细节
+     */
     constructor(code: RG_COMPILE_ERROR, message: string, details: Record<string, unknown> = {}) {
         super(`[FrameGraph] ${message}`);
         this.name = 'RGCompileError';

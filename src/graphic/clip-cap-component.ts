@@ -21,6 +21,7 @@ import { Nullable } from '../util/nullable';
 import { GraphicComponent } from './graphic-component';
 import { MeshComponent } from './mesh-component';
 
+/** 裁剪封口组件配置。 */
 export interface ClipCapComponentConfig extends ComponentConfig {
     /** 世界空间裁剪平面（需与目标材质的世界裁剪平面一致） */
     plane: Plane;

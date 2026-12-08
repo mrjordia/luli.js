@@ -3,7 +3,7 @@ import { RGPassIO } from '../core/frame-graph/frame-graph-executor';
 import { PostPassUniforms } from './post-pass-uniforms';
 
 /**
- * 金字塔 Bloom（ADR-0002 §4，替换极简的 `BoxBloomEffect`）。
+ * 金字塔 Bloom。
  *
  * 结构：
  *
@@ -13,15 +13,17 @@ import { PostPassUniforms } from './post-pass-uniforms';
  * scene + up0 ──composite──▶ out
  * ```
  *
- * 与旧实现的区别（ADR §3.5）：
- * - 多尺度（默认 5 级），光晕有连续衰减而不是单一半径；
- * - 软膝阈值，高光边缘不再突变、移动时不闪烁；
+ * - 多尺度（默认 5 级），光晕有连续衰减；
+ * - 软膝阈值，高光边缘不突变、移动时不闪烁；
  * - 降采样带 Karis 亮度限幅，抑制 firefly；
  * - 升采样 9-tap tent 逐级累加，形成层次；
  * - 中间链默认 `rgba16float`（由链统一决定），不受 8-bit 场景格式限制。
+ * @group 特效
  */
 export class BloomEffect implements RGPostEffect {
+    /** 效果名称（用于 Pass 前缀与诊断）。 */
     public readonly name = 'BloomEffect';
+    /** 是否启用（关闭时不产生任何资源与 Pass）。 */
     public enabled = true;
 
     /** 亮度阈值（软膝中心）。HDR 场景建议 ≥1.0。 */
@@ -37,7 +39,10 @@ export class BloomEffect implements RGPostEffect {
     /** mip 级数（1..6）。 */
     public levels = 5;
 
-    /** 级数影响资源结构，变化时需要重建链。 */
+    /**
+     * 影响资源结构的参数签名（此处为 mip 级数）；变化时后处理链会重建资源。
+     * @returns 级数签名
+     */
     public resourceKey(): string {
         return `levels:${Math.max(1, Math.min(6, Math.floor(this.levels)))}`;
     }
@@ -47,6 +52,10 @@ export class BloomEffect implements RGPostEffect {
     private readonly _up = new PostPassUniforms('post/bloom/upsample', 1);
     private readonly _composite = new PostPassUniforms('post/bloom/composite', 1);
 
+    /**
+     * 声明 Bloom 的资源与 Pass（前置 prefilter、降采样金字塔、升采样累加、合成）。
+     * @param ctx effect 声明上下文
+     */
     declare(ctx: RGPostEffectContext): void {
         const levels = Math.max(1, Math.min(6, Math.floor(this.levels)));
 
@@ -101,6 +110,7 @@ export class BloomEffect implements RGPostEffect {
         });
     }
 
+    /** 亮度软膝预过滤 Pass（1/2 分辨率）。 */
     private _runPrefilter(io: RGPassIO, source: string, target: string): void {
         const format = io.format(target);
         const dst = io.size(target);
@@ -118,6 +128,7 @@ export class BloomEffect implements RGPostEffect {
         });
     }
 
+    /** 降采样（Karis 亮度限幅）Pass。 */
     private _runDownsample(io: RGPassIO, source: string, target: string): void {
         const format = io.format(target);
         const src = io.size(source);
@@ -136,6 +147,7 @@ export class BloomEffect implements RGPostEffect {
         });
     }
 
+    /** 升采样 9-tap tent 累加 Pass。 */
     private _runUpsample(io: RGPassIO, source: string, fine: string, target: string): void {
         const format = io.format(target);
         const fineSize = io.size(fine);
@@ -155,6 +167,7 @@ export class BloomEffect implements RGPostEffect {
         });
     }
 
+    /** 场景 + bloom 合成输出 Pass。 */
     private _runComposite(io: RGPassIO, scene: string, bloom: string, target: string): void {
         const format = io.format(target);
         const dst = io.size(target);
@@ -171,6 +184,7 @@ export class BloomEffect implements RGPostEffect {
         });
     }
 
+    /** 释放各 Pass 的 uniform 资源。 */
     public destroy(): void {
         this._prefilter.destroy();
         this._down.destroy();

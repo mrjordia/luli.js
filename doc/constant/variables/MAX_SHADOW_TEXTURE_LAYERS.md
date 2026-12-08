@@ -1,0 +1,13 @@
+[**luli.js API文档**](../../README.md)
+
+***
+
+[luli.js API文档](../../modules.md) / [constant](../README.md) / MAX\_SHADOW\_TEXTURE\_LAYERS
+
+# Variable: MAX\_SHADOW\_TEXTURE\_LAYERS
+
+> `const` **MAX\_SHADOW\_TEXTURE\_LAYERS**: `number`
+
+Defined in: [src/constant.ts:310](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L310)
+
+阴影纹理层数上限（投射灯数 × 每灯面数）。

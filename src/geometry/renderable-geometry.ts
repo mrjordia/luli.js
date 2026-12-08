@@ -10,7 +10,7 @@ import type { COLOR_SPACE } from '../color/color-space';
  * 设计目的：
  *  - 让管线创建 / 绘制提交 / 阴影编译等通用路径只依赖"顶点输入"这一件事，
  *    而不是具体的几何子类；
- *  - 几何体（{@link AbstractGeometry}）与"几何体 + 实例缓冲"的组合（实例绑定）
+ *  - 几何体（`AbstractGeometry`）与"几何体 + 实例缓冲"的组合（实例绑定）
  *    都满足该契约，从而在保持几何体可共享的前提下支持实例渲染。
  *
  * 不变量：
@@ -46,7 +46,6 @@ export interface RenderableGeometry {
     /** 是否携带每实例颜色（决定 USE_INSTANCE_COLOR 编译开关与实例布局 stride） */
     readonly hasInstanceColor: boolean;
     /**
-     * 是否携带**第二套 UV**（`TEXCOORD_1`，ADR-0003 Phase 5）。
      *
      * 可选：只有需要 lightmap 的几何体会提供；材质在 `hasUv2 === true` 时才生成
      * `USE_UV2` 变体，否则 lightmap 复用第一套 UV。

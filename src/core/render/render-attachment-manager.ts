@@ -3,6 +3,10 @@ import { Renderer } from "../renderer";
 import { GPUTextureResource } from "../resource/gpu-texture-resource";
 import { ResourceManager } from "../resource/resource-manager";
 
+/**
+ * 渲染附件管理器：按尺寸 / sampleCount 构建并在尺寸变化时重建颜色 / 深度附件。
+ * @group 渲染管
+ */
 export class RenderAttachmentManager {
     private _depthStencilTextureRes: GPUTextureResource | null = null;
     private _msaaTextureRes: GPUTextureResource | null = null;

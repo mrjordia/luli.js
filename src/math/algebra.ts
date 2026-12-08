@@ -12,12 +12,18 @@ import { Sphere } from "./sphere";
 import { Aabb } from "./aabb";
 import { Plane } from './plane';
 
+/** 数值比较与判零容差（`1e-9`）。 */
 export const EPSILON = 1E-9;
+/** 角度转弧度系数（`π / 180`）。 */
 export const D2R = Math.PI / 180;
+/** 弧度转角度系数（`180 / π`）。 */
 export const R2D = 180 / Math.PI;
 
+/** 六分量图元（仅 {@link Aabb}）。 */
 export type Element6 = Aabb;
+/** 四分量图元（{@link Vector4} / {@link Color4} / {@link Quaternion} / {@link Sphere} / {@link Plane}）。 */
 export type Element4 = Vector4 | Color4 | Quaternion | Sphere | Plane;
+/** 三分量图元（{@link Vector3} / {@link Color3}）。 */
 export type Element3 = Vector3 | Color3;
 
 /**
@@ -52,6 +58,14 @@ const _tm1 = new Matrix33();
 const _tm2 = new Matrix44();
 const _tm3 = new Matrix33();
 
+/**
+ * 逐分量相加：`out = a + b`。
+ * @param a 图元 a
+ * @param b 图元 b
+ * @param out 输出
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function Add<T extends AbstractAlgebraPrimitive>(a: T, b: T, out: T): T {
     const aelements = a.elements, belements = b.elements, outelements = out.elements;
     for (let i = 0; i < aelements.length; i++) {
@@ -60,6 +74,13 @@ export function Add<T extends AbstractAlgebraPrimitive>(a: T, b: T, out: T): T {
     return out;
 }
 
+/**
+ * 计算两个方向向量的夹角（弧度，范围 `[0, π]`）。
+ * @param v 向量 a
+ * @param target 向量 b
+ * @returns 归一化后两向量的夹角（弧度）
+ * @group 数学
+ */
 export function AngleTo(v: Vector3, target: Vector3): number {
     const temp1 = _tv4;
     const temp2 = _tv5;
@@ -69,6 +90,14 @@ export function AngleTo(v: Vector3, target: Vector3): number {
     return Math.acos(Math.min(Math.max(dot, -1), 1));
 }
 
+/**
+ * 轴角转四元数。
+ * @param normalizedAxis 旋转轴（必须已归一化）
+ * @param angle 旋转角（弧度）
+ * @param out 输出四元数
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function AxisAngleToQuat(normalizedAxis: Vector3, angle: number, out: Quaternion): Quaternion {
     const outelements = out.elements, normalizedAxisElements = normalizedAxis.elements;
     const halfAngle = angle * 0.5;
@@ -82,6 +111,14 @@ export function AxisAngleToQuat(normalizedAxis: Vector3, angle: number, out: Qua
     return out;
 }
 
+/**
+ * 轴角转 3×3 旋转矩阵。
+ * @param axis 旋转轴（应归一化）
+ * @param angle 旋转角（弧度）
+ * @param out 输出矩阵
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function AxisAngleToMat33(axis: Vector3, angle: number, out: Matrix33): Matrix33 {
     const x = axis.x, y = axis.y, z = axis.z;
     const c = Math.cos(angle);
@@ -100,6 +137,14 @@ export function AxisAngleToMat33(axis: Vector3, angle: number, out: Matrix33): M
     );
 }
 
+/**
+ * 组合「3×3 线性变换 + 平移」为 4×4 矩阵。
+ * @param mat33 3×3 线性部分（旋转/缩放）
+ * @param translation 平移向量
+ * @param out 输出 4×4 矩阵
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function ComposeMat33AndTranslation(mat33: Matrix33, translation: Vector3, out: Matrix44): Matrix44 {
     const m33e = mat33.elements;
     const tx = translation.x, ty = translation.y, tz = translation.z;
@@ -113,6 +158,15 @@ export function ComposeMat33AndTranslation(mat33: Matrix33, translation: Vector3
     );
 }
 
+/**
+ * 由「缩放 + 旋转四元数 + 平移」组合标准 TRS 4×4 变换矩阵。
+ * @param scale 缩放
+ * @param rotation 旋转四元数
+ * @param translation 平移
+ * @param out 输出 4×4 矩阵
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function ComposeMat44(scale: Vector3, rotation: Quaternion, translation: Vector3, out: Matrix44): Matrix44 {
     const sx = scale.x, sy = scale.y, sz = scale.z;
     const tx = translation.x, ty = translation.y, tz = translation.z;
@@ -143,11 +197,26 @@ export function ComposeMat44(scale: Vector3, rotation: Quaternion, translation: 
     );
 }
 
+/**
+ * 拷贝图元数值：`out = a`。
+ * @param a 源图元
+ * @param out 输出
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function Copy<T extends AbstractAlgebraPrimitive>(a: T, out: T): T {
     out.elements.set(a.elements);
     return out;
 }
 
+/**
+ * 三维向量叉积：`out = a × b`。
+ * @param a 向量 a
+ * @param b 向量 b
+ * @param out 输出
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function Cross(a: Vector3, b: Vector3, out: Vector3): Vector3 {
     const aelements = a.elements, belements = b.elements, outelements = out.elements;
     const ax = aelements[0], ay = aelements[1], az = aelements[2];
@@ -158,6 +227,13 @@ export function Cross(a: Vector3, b: Vector3, out: Vector3): Vector3 {
     return out;
 }
 
+/**
+ * 四元数共轭（虚部取反、实部不变）。
+ * @param target 源四元数
+ * @param out 输出
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function Conjugate(target: Quaternion, out: Quaternion): Quaternion {
     const targetElements = target.elements, outelements = out.elements;
     outelements[3] = targetElements[3];
@@ -167,6 +243,14 @@ export function Conjugate(target: Quaternion, out: Quaternion): Quaternion {
     return out;
 }
 
+/**
+ * 分解 4×4 变换矩阵为「缩放 / 旋转 / 平移」。
+ * @param mat44 源矩阵
+ * @param outScale 输出缩放
+ * @param outRotation 输出旋转四元数
+ * @param outTranslation 输出平移
+ * @group 数学
+ */
 export function DecomposeMat44(mat44: Matrix44, outScale: Vector3, outRotation: Quaternion, outTranslation: Vector3): void {
     const e = mat44.elements;
 
@@ -209,10 +293,25 @@ export function DecomposeMat44(mat44: Matrix44, outScale: Vector3, outRotation: 
     Normalize(outRotation, outRotation);
 }
 
+/**
+ * 标量除法：`out = a / b`（`|b|` 接近 0 时输出零向量）。
+ * @param a 被除数图元
+ * @param b 标量
+ * @param out 输出
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function DivideScalar<T extends AbstractAlgebraPrimitive>(a: T, b: number, out: T): T {
     return Math.abs(b) < EPSILON ? Zero(out) : MultiplyScalar(a, 1 / b, out);
 }
 
+/**
+ * 两个图元间的欧氏距离平方（避免开方，适合做大小比较）。
+ * @param a 图元 a
+ * @param b 图元 b
+ * @returns 距离平方
+ * @group 数学
+ */
 export function DistanceSq<T extends AbstractAlgebraPrimitive>(a: T, b: T): number {
     const aelements = a.elements, belements = b.elements;
     let sum = 0;
@@ -223,11 +322,25 @@ export function DistanceSq<T extends AbstractAlgebraPrimitive>(a: T, b: T): numb
     return sum;
 }
 
+/**
+ * 两个图元间的欧氏距离。
+ * @param a 图元 a
+ * @param b 图元 b
+ * @returns 距离
+ * @group 数学
+ */
 export function Distance<T extends AbstractAlgebraPrimitive>(a: T, b: T): number {
     const lsq = DistanceSq(a, b);
     return lsq < EPSILON ? 0 : Math.sqrt(lsq);
 }
 
+/**
+ * 逐分量点积（对向量即标准点积）。
+ * @param a 图元 a
+ * @param b 图元 b
+ * @returns 点积结果
+ * @group 数学
+ */
 export function Dot<T extends AbstractAlgebraPrimitive>(a: T, b: T): number {
     const aelements = a.elements, belements = b.elements;
     let sum = 0;
@@ -237,6 +350,13 @@ export function Dot<T extends AbstractAlgebraPrimitive>(a: T, b: T): number {
     return sum;
 }
 
+/**
+ * 判断两个图元是否近似相等（各分量差均在 {@link EPSILON} 容差内）。
+ * @param a 图元 a
+ * @param b 图元 b
+ * @returns 近似相等返回 `true`
+ * @group 数学
+ */
 export function Equals<T extends AbstractAlgebraPrimitive>(a: T, b: T): boolean {
     const aelements = a.elements, belements = b.elements;
     for (let i = 0; i < aelements.length; i++) {
@@ -248,6 +368,13 @@ export function Equals<T extends AbstractAlgebraPrimitive>(a: T, b: T): boolean 
     return true;
 }
 
+/**
+ * 从 4×4 矩阵提取左上角 3×3 线性部分。
+ * @param mat44 源 4×4 矩阵
+ * @param out 输出 3×3 矩阵
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function ExtractMat33(mat44: Matrix44, out: Matrix33): Matrix33 {
     const m = mat44.elements;
 
@@ -259,6 +386,15 @@ export function ExtractMat33(mat44: Matrix44, out: Matrix33): Matrix33 {
     );
 }
 
+/**
+ * 由 View-Projection 矩阵构建视锥的 6 个裁剪面。
+ *
+ * @remarks
+ * 采用 Gribb-Hartmann 提取法：由 MVP 的行/列线性组合得到 6 个（已归一化的）平面。
+ * @param frustum 输出视锥
+ * @param viewProj View-Projection 矩阵
+ * @group 数学
+ */
 export function FrustumFromViewProjection(frustum: Frustum, viewProj: Matrix44): void {
     const m = viewProj.elements;
     const p = frustum;
@@ -290,16 +426,35 @@ export function FrustumFromViewProjection(frustum: Frustum, viewProj: Matrix44):
     p.setPlane(FrustumPlane.FAR, v.x, v.y, v.z, (m[15] - m[14]) * il);
 }
 
+/**
+ * 将四元数设为单位四元数 `(0, 0, 0, 1)`。
+ * @param target 目标四元数
+ * @returns 写入结果后的 `target`
+ * @group 数学
+ */
 export function IdentityQuat(target: Quaternion): Quaternion {
     Set4(target, 0, 0, 0, 1);
     return target;
 }
 
+/**
+ * 将 4×4 矩阵设为单位矩阵。
+ * @param target 目标矩阵
+ * @returns 写入结果后的 `target`
+ * @group 数学
+ */
 export function IdentityMat44(target: Matrix44): Matrix44 {
     Set16(target, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
     return target;
 }
 
+/**
+ * 四元数求逆（共轭除以模长平方）。
+ * @param target 源四元数
+ * @param out 输出逆四元数
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function InverseQuat(target: Quaternion, out: Quaternion): Quaternion {
     const lenSq = LengthSq(target);
     if (lenSq < EPSILON) return IdentityQuat(out);
@@ -307,6 +462,13 @@ export function InverseQuat(target: Quaternion, out: Quaternion): Quaternion {
     return DivideScalar(out, lenSq, out);
 }
 
+/**
+ * 3×3 矩阵求逆（行列式接近 0 时返回单位阵并打印错误）。
+ * @param target 源矩阵
+ * @param out 输出逆矩阵
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function InvertMat33(target: Matrix33, out: Matrix33): Matrix33 {
     const e = target.elements;
     const c0r0 = e[0], c0r1 = e[1], c0r2 = e[2];
@@ -332,6 +494,16 @@ export function InvertMat33(target: Matrix33, out: Matrix33): Matrix33 {
     );
 }
 
+/**
+ * 仿射 4×4 矩阵求逆（假定由「旋转/缩放 + 平移」构成、最后一行无透视项）。
+ *
+ * @remarks
+ * 比通用 {@link InvertMat44} 更快，但仅对仿射矩阵正确。
+ * @param target 源仿射矩阵
+ * @param out 输出逆矩阵
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function InvertAffine(target: Matrix44, out: Matrix44): Matrix44 {
     const e = target.elements;
     const c0r0 = e[0], c0r1 = e[1], c0r2 = e[2];
@@ -358,6 +530,13 @@ export function InvertAffine(target: Matrix44, out: Matrix44): Matrix44 {
     );
 }
 
+/**
+ * 通用 4×4 矩阵求逆（行列式接近 0 时返回单位阵并打印错误）。
+ * @param target 源矩阵
+ * @param out 输出逆矩阵
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function InvertMat44(target: Matrix44, out: Matrix44): Matrix44 {
     const m = target.elements;
     const a00 = m[0], a01 = m[1], a02 = m[2], a03 = m[3];
@@ -401,6 +580,15 @@ export function InvertMat44(target: Matrix44, out: Matrix44): Matrix44 {
     );
 }
 
+/**
+ * 逐分量线性插值：`out = a + (b - a) * t`。
+ * @param a 起点图元
+ * @param b 终点图元
+ * @param t 插值系数（通常 `[0, 1]`）
+ * @param out 输出
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function Lerp<T extends AbstractAlgebraPrimitive>(a: T, b: T, t: number, out: T): T {
     const aelements = a.elements, belements = b.elements, outelements = out.elements;
     for (let i = 0; i < aelements.length; i++) {
@@ -409,6 +597,12 @@ export function Lerp<T extends AbstractAlgebraPrimitive>(a: T, b: T, t: number, 
     return out;
 }
 
+/**
+ * 图元的长度平方（各分量平方和，避免开方）。
+ * @param a 图元
+ * @returns 长度平方
+ * @group 数学
+ */
 export function LengthSq<T extends AbstractAlgebraPrimitive>(a: T): number {
     const aelements = a.elements;
     let sum = 0;
@@ -418,11 +612,26 @@ export function LengthSq<T extends AbstractAlgebraPrimitive>(a: T): number {
     return sum;
 }
 
+/**
+ * 图元的长度（各分量平方和开方）。
+ * @param a 图元
+ * @returns 长度
+ * @group 数学
+ */
 export function Length<T extends AbstractAlgebraPrimitive>(a: T): number {
     const lsq = LengthSq(a);
     return lsq < EPSILON ? 0 : Math.sqrt(lsq);
 }
 
+/**
+ * 构建视图矩阵（相机位于 `eye`，看向 `target`，`up` 为上方向）。
+ * @param eye 相机位置
+ * @param target 注视点
+ * @param up 上方向（应归一化）
+ * @param out 输出视图矩阵
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function LookAtMat44(eye: Vector3, target: Vector3, up: Vector3, out: Matrix44): Matrix44 {
     const zAxis = _tv13;
     Sub(eye, target, zAxis);
@@ -456,6 +665,14 @@ export function LookAtMat44(eye: Vector3, target: Vector3, up: Vector3, out: Mat
     );
 }
 
+/**
+ * 图元与标量相乘：`out = a * b`。
+ * @param a 源图元
+ * @param b 标量
+ * @param out 输出；省略时原地写回 `a`
+ * @returns 写入结果后的输出图元（省略 `out` 时为 `a`）
+ * @group 数学
+ */
 export function MultiplyScalar<T extends AbstractAlgebraPrimitive>(a: T, b: number, out?: T): T {
     const ot = out ?? a;
     const aelements = a.elements, outelements = ot.elements;
@@ -465,6 +682,14 @@ export function MultiplyScalar<T extends AbstractAlgebraPrimitive>(a: T, b: numb
     return ot;
 }
 
+/**
+ * 四元数乘法（组合两次旋转，`out = a * b`）。
+ * @param a 四元数 a
+ * @param b 四元数 b
+ * @param out 输出
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function MultiplyQuat(a: Quaternion, b: Quaternion, out: Quaternion): Quaternion {
     const aelements = a.elements, belements = b.elements, outelements = out.elements;
     const ax = aelements[0], ay = aelements[1], az = aelements[2], aw = aelements[3];
@@ -476,6 +701,14 @@ export function MultiplyQuat(a: Quaternion, b: Quaternion, out: Quaternion): Qua
     return out;
 }
 
+/**
+ * 3×3 矩阵乘法：`out = a * b`。
+ * @param a 矩阵 a
+ * @param b 矩阵 b
+ * @param out 输出
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function MultiplyMat33(a: Matrix33, b: Matrix33, out: Matrix33): Matrix33 {
     const a_c0r0 = a.elements[0], a_c0r1 = a.elements[1], a_c0r2 = a.elements[2];
     const a_c1r0 = a.elements[3], a_c1r1 = a.elements[4], a_c1r2 = a.elements[5];
@@ -505,6 +738,14 @@ export function MultiplyMat33(a: Matrix33, b: Matrix33, out: Matrix33): Matrix33
     );
 }
 
+/**
+ * 4×4 矩阵乘法：`out = a * b`。
+ * @param a 矩阵 a
+ * @param b 矩阵 b
+ * @param out 输出
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function MultiplyMat44(a: Matrix44, b: Matrix44, out: Matrix44): Matrix44 {
     const aEle = a.elements;
     const bEle = b.elements;
@@ -548,6 +789,13 @@ export function MultiplyMat44(a: Matrix44, b: Matrix44, out: Matrix44): Matrix44
     );
 }
 
+/**
+ * 3×3 旋转矩阵转四元数（内部会归一化结果）。
+ * @param mat 源 3×3 旋转矩阵
+ * @param out 输出四元数
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function Mat33ToQuat(mat: Matrix33, out: Quaternion): Quaternion {
     const e = mat.elements;
     const m00 = e[0], m01 = e[3], m02 = e[6];
@@ -600,6 +848,16 @@ export function Mat33ToQuat(mat: Matrix33, out: Quaternion): Quaternion {
 }
 
 
+/**
+ * 构建透视投影矩阵（列主序）。
+ * @param fov 垂直视场角（弧度）
+ * @param aspect 宽高比（宽 / 高）
+ * @param near 近裁剪面距离
+ * @param far 远裁剪面距离
+ * @param out 输出投影矩阵
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function MakePerspective(fov: number, aspect: number, near: number, far: number, out: Matrix44): Matrix44 {
     const f = 1 / Math.tan(fov / 2);
     const rangeInv = 1 / (far - near);
@@ -613,6 +871,18 @@ export function MakePerspective(fov: number, aspect: number, near: number, far: 
     );
 }
 
+/**
+ * 构建正交投影矩阵（列主序）。
+ * @param left 左边界
+ * @param right 右边界
+ * @param bottom 下边界
+ * @param top 上边界
+ * @param near 近裁剪面距离
+ * @param far 远裁剪面距离
+ * @param out 输出投影矩阵
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function MakeOrtho(left: number, right: number, bottom: number, top: number, near: number, far: number, out: Matrix44): Matrix44 {
     const tx = -(right + left) / (right - left);
     const ty = -(top + bottom) / (top - bottom);
@@ -627,6 +897,13 @@ export function MakeOrtho(left: number, right: number, bottom: number, top: numb
     );
 }
 
+/**
+ * 归一化图元：将 `a` 归一化写入 `out`。
+ * @param a 源图元
+ * @param out 输出（归一化结果）
+ * @returns 原长度的倒数（可用于复用缩放因子）；零向量时返回 0 并把 `out` 置零
+ * @group 数学
+ */
 export function Normalize<T extends AbstractAlgebraPrimitive>(a: T, out: T): number {
     const lsq = LengthSq(a);
     if (lsq < EPSILON) {
@@ -638,23 +915,53 @@ export function Normalize<T extends AbstractAlgebraPrimitive>(a: T, out: T): num
     return invLen;
 }
 
+/**
+ * 归一化图元并返回结果。
+ * @param a 源图元
+ * @param out 输出；省略时原地写回 `a`
+ * @returns 归一化后的图元（省略 `out` 时为 `a`）
+ * @group 数学
+ */
 export function Normalized<T extends AbstractAlgebraPrimitive>(a: T, out?: T): T {
     let ot = out ?? a;
     Normalize(a, ot);
     return ot;
 }
 
+/**
+ * 向量 `v` 在 `target` 方向上的投影分量（`target` 应归一化）。
+ * @param v 源向量
+ * @param target 目标方向（应归一化）
+ * @param out 输出
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function ProjectVecOnVec(v: Vector3, target: Vector3, out: Vector3): Vector3 {
     const dot = Dot(v, target);
     return MultiplyScalar(target, dot, out);
 }
 
+/**
+ * 向量 `v` 在平面上的投影（`planeNormal` 应归一化）。
+ * @param v 源向量
+ * @param planeNormal 平面法线（应归一化）
+ * @param out 输出
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function ProjectVecOnPlane(v: Vector3, planeNormal: Vector3, out: Vector3): Vector3 {
     const temp = _tv2;
     ProjectVecOnVec(v, planeNormal, temp);
     return Sub(v, temp, out);
 }
 
+/**
+ * 四元数转 3×3 旋转矩阵。
+ * @param q 源四元数（应为单位四元数）
+ * @param out 输出 3×3 矩阵
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function QuatToMat33(q: Quaternion, out: Matrix33): Matrix33 {
     const x = q.x, y = q.y, z = q.z, w = q.w;
     const xx = x * x, yy = y * y, zz = z * z;
@@ -669,6 +976,14 @@ export function QuatToMat33(q: Quaternion, out: Matrix33): Matrix33 {
     );
 }
 
+/**
+ * 求 `v` 关于法线的反射向量（`normal` 应归一化）：`out = v - 2 * dot(v, n) * n`。
+ * @param v 入射向量
+ * @param normal 反射面法线（应归一化）
+ * @param out 输出
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function Reflect(v: Vector3, normal: Vector3, out: Vector3): Vector3 {
     const dot = Dot(v, normal);
     const temp = _tv3;
@@ -676,6 +991,14 @@ export function Reflect(v: Vector3, normal: Vector3, out: Vector3): Vector3 {
     return Sub(v, temp, out);
 }
 
+/**
+ * 用四元数旋转三维向量。
+ * @param v 源向量
+ * @param q 旋转四元数（应为单位四元数）
+ * @param out 输出
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function RotateVecByQuat(v: Vector3, q: Quaternion, out: Vector3): Vector3 {
     const velements = v.elements, qelements = q.elements, outelements = out.elements;
     const qx = qelements[0], qy = qelements[1], qz = qelements[2], qw = qelements[3];
@@ -693,6 +1016,14 @@ export function RotateVecByQuat(v: Vector3, q: Quaternion, out: Vector3): Vector
     return out;
 }
 
+/**
+ * 逐分量相减：`out = a - b`。
+ * @param a 图元 a
+ * @param b 图元 b
+ * @param out 输出
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function Sub<T extends AbstractAlgebraPrimitive>(a: T, b: T, out: T): T {
     const aelements = a.elements, belements = b.elements, outelements = out.elements;
     for (let i = 0; i < aelements.length; i++) {
@@ -701,17 +1032,44 @@ export function Sub<T extends AbstractAlgebraPrimitive>(a: T, b: T, out: T): T {
     return out;
 }
 
+/**
+ * 一次性设置 Vector2 的两个分量。
+ * @param out 目标向量
+ * @param v0 X 分量
+ * @param v1 Y 分量
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function Set2(out: Vector2, v0: number, v1: number): Vector2 {
     out.elements[0] = v0;
     out.elements[1] = v1;
     return out;
 }
+/**
+ * 一次性设置三分量图元（Vector3 / Color3 等）。
+ * @param out 目标图元
+ * @param v0 第 0 分量
+ * @param v1 第 1 分量
+ * @param v2 第 2 分量
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function Set3<T extends Element3>(out: T, v0: number, v1: number, v2: number): T {
     out.elements[0] = v0;
     out.elements[1] = v1;
     out.elements[2] = v2;
     return out;
 }
+/**
+ * 一次性设置四分量图元（Vector4 / Color4 / Quaternion / Sphere / Plane 等）。
+ * @param out 目标图元
+ * @param v0 第 0 分量
+ * @param v1 第 1 分量
+ * @param v2 第 2 分量
+ * @param v3 第 3 分量
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function Set4<T extends Element4>(out: T, v0: number, v1: number, v2: number, v3: number): T {
     out.elements[0] = v0;
     out.elements[1] = v1;
@@ -720,6 +1078,18 @@ export function Set4<T extends Element4>(out: T, v0: number, v1: number, v2: num
     return out;
 }
 
+/**
+ * 一次性设置六分量图元（{@link Aabb}）：`min(xyz)` + `max(xyz)`。
+ * @param out 目标 AABB
+ * @param v0 最小 X
+ * @param v1 最小 Y
+ * @param v2 最小 Z
+ * @param v3 最大 X
+ * @param v4 最大 Y
+ * @param v5 最大 Z
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function Set6<T extends Element6>(out: T, v0: number, v1: number, v2: number, v3: number, v4: number, v5: number): T {
     out.elements[0] = v0;
     out.elements[1] = v1;
@@ -730,6 +1100,21 @@ export function Set6<T extends Element6>(out: T, v0: number, v1: number, v2: num
     return out;
 }
 
+/**
+ * 一次性设置 3×3 矩阵的 9 个分量（参数按列主序：`c{列}r{行}`）。
+ * @param out 目标矩阵
+ * @param c0r0 第 0 列第 0 行
+ * @param c0r1 第 0 列第 1 行
+ * @param c0r2 第 0 列第 2 行
+ * @param c1r0 第 1 列第 0 行
+ * @param c1r1 第 1 列第 1 行
+ * @param c1r2 第 1 列第 2 行
+ * @param c2r0 第 2 列第 0 行
+ * @param c2r1 第 2 列第 1 行
+ * @param c2r2 第 2 列第 2 行
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function Set9(out: Matrix33, c0r0: number, c0r1: number, c0r2: number, c1r0: number, c1r1: number, c1r2: number, c2r0: number, c2r1: number, c2r2: number): Matrix33 {
     const elements = out.elements;
     elements[0] = c0r0; elements[1] = c0r1; elements[2] = c0r2;
@@ -738,6 +1123,28 @@ export function Set9(out: Matrix33, c0r0: number, c0r1: number, c0r2: number, c1
     return out;
 }
 
+/**
+ * 一次性设置 4×4 矩阵的 16 个分量（参数按列主序：`c{列}r{行}`，即 `c0r0..c0r3, c1r0..c3r3`）。
+ * @param out 目标矩阵
+ * @param c0r0 第 0 列第 0 行
+ * @param c0r1 第 0 列第 1 行
+ * @param c0r2 第 0 列第 2 行
+ * @param c0r3 第 0 列第 3 行
+ * @param c1r0 第 1 列第 0 行
+ * @param c1r1 第 1 列第 1 行
+ * @param c1r2 第 1 列第 2 行
+ * @param c1r3 第 1 列第 3 行
+ * @param c2r0 第 2 列第 0 行
+ * @param c2r1 第 2 列第 1 行
+ * @param c2r2 第 2 列第 2 行
+ * @param c2r3 第 2 列第 3 行
+ * @param c3r0 第 3 列第 0 行
+ * @param c3r1 第 3 列第 1 行
+ * @param c3r2 第 3 列第 2 行
+ * @param c3r3 第 3 列第 3 行
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function Set16(out: Matrix44, c0r0: number, c0r1: number, c0r2: number, c0r3: number, c1r0: number, c1r1: number, c1r2: number, c1r3: number, c2r0: number, c2r1: number, c2r2: number, c2r3: number, c3r0: number, c3r1: number, c3r2: number, c3r3: number): Matrix44 {
     const elements = out.elements;
     elements[0] = c0r0; elements[1] = c0r1; elements[2] = c0r2; elements[3] = c0r3;
@@ -747,6 +1154,18 @@ export function Set16(out: Matrix44, c0r0: number, c0r1: number, c0r2: number, c
     return out;
 }
 
+/**
+ * 四元数球面线性插值（Slerp）。
+ *
+ * @remarks
+ * 自动处理两个四元数方向相反（点积为负）的情形，并在近似共线时退化为线性插值。
+ * @param q1 起止四元数 a
+ * @param q2 目标四元数 b
+ * @param t 插值系数（通常 `[0, 1]`）
+ * @param out 输出
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function SlerpQuat(q1: Quaternion, q2: Quaternion, t: number, out: Quaternion): Quaternion {
     let dot = Dot(q1, q2);
     const q2copy = _tq0;
@@ -778,6 +1197,13 @@ export function SlerpQuat(q1: Quaternion, q2: Quaternion, t: number, out: Quater
     return out;
 }
 
+/**
+ * 构建缩放矩阵（4×4）。
+ * @param v 各轴缩放（x, y, z）
+ * @param out 输出矩阵
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function ScalingToMat44(v: Vector3, out: Matrix44): Matrix44 {
     const velements = v.elements;
     const sx = velements[0], sy = velements[1], sz = velements[2];
@@ -791,6 +1217,13 @@ export function ScalingToMat44(v: Vector3, out: Matrix44): Matrix44 {
     );
 }
 
+/**
+ * 3×3 矩阵转置。
+ * @param target 源矩阵
+ * @param out 输出转置矩阵
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function TransposeMat33(target: Matrix33, out: Matrix33): Matrix33 {
     const e = target.elements;
     const e0 = e[0], e1 = e[1], e2 = e[2];
@@ -804,6 +1237,14 @@ export function TransposeMat33(target: Matrix33, out: Matrix33): Matrix33 {
     );
 }
 
+/**
+ * 用 3×3 矩阵线性变换三维向量（不含平移）。
+ * @param v 源向量
+ * @param m 3×3 矩阵
+ * @param out 输出
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function TransformVecByMat33(v: Vector3, m: Matrix33, out: Vector3): Vector3 {
     const x = v.x, y = v.y, z = v.z;
     const e = m.elements;
@@ -814,6 +1255,14 @@ export function TransformVecByMat33(v: Vector3, m: Matrix33, out: Vector3): Vect
     return out;
 }
 
+/**
+ * 用 4×4 矩阵变换包围球（球心按点变换，半径按最大轴缩放）。
+ * @param sphere 源球
+ * @param mat44 变换矩阵
+ * @param out 输出球
+ * @returns 用于半径缩放的「最大轴缩放因子」
+ * @group 数学
+ */
 export function TransformSphereByMat44(sphere: Sphere, mat44: Matrix44, out: Sphere): number {
     const se = sphere.elements;
     const me = mat44.elements;
@@ -839,6 +1288,14 @@ export function TransformSphereByMat44(sphere: Sphere, mat44: Matrix44, out: Sph
     return maxScale;
 }
 
+/**
+ * 用 4×4 矩阵变换三维点（含平移，并做透视除法 `w`）。
+ * @param v 源向量/点
+ * @param m 4×4 矩阵
+ * @param out 输出
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function TransformVecByMat44(v: Vector3, m: Matrix44, out: Vector3): Vector3 {
     const x = v.x, y = v.y, z = v.z;
     const e = m.elements;
@@ -852,6 +1309,13 @@ export function TransformVecByMat44(v: Vector3, m: Matrix44, out: Vector3): Vect
     return out;
 }
 
+/**
+ * 构建平移矩阵（4×4）。
+ * @param v 平移向量
+ * @param out 输出矩阵
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function TranslationToMat44(v: Vector3, out: Matrix44): Matrix44 {
     const velements = v.elements;
     const tx = velements[0], ty = velements[1], tz = velements[2];
@@ -865,6 +1329,13 @@ export function TranslationToMat44(v: Vector3, out: Matrix44): Matrix44 {
     );
 }
 
+/**
+ * 4×4 矩阵转置。
+ * @param target 源矩阵
+ * @param out 输出矩阵；省略时原地写回 `target`
+ * @returns 写入结果后的输出矩阵（省略 `out` 时为 `target`）
+ * @group 数学
+ */
 export function TransposeMat44(target: Matrix44, out?: Matrix44): Matrix44 {
     const e = target.elements;
     const e0 = e[0], e1 = e[1], e2 = e[2], e3 = e[3];
@@ -881,6 +1352,17 @@ export function TransposeMat44(target: Matrix44, out?: Matrix44): Matrix44 {
     );
 }
 
+/**
+ * 由两个单位向量构造「把 `from` 旋转到 `to`」的四元数。
+ *
+ * @remarks
+ * 自动处理平行/反平行两种退化情形（反平行时选取任一正交轴旋转 180°）。
+ * @param from 起始单位向量
+ * @param to 目标单位向量
+ * @param out 输出四元数
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function UnitVecToQuat(from: Vector3, to: Vector3, out: Quaternion): Quaternion {
     const dot = Math.min(Math.max(Dot(from, to), -1), 1);
 
@@ -912,6 +1394,15 @@ export function UnitVecToQuat(from: Vector3, to: Vector3, out: Quaternion): Quat
     return AxisAngleToQuat(axis, angle, out);
 }
 
+/**
+ * 由偏航/俯仰/横滚（欧拉角，弧度）构造四元数。
+ * @param pitch 俯仰角（绕 X，弧度）
+ * @param yaw 偏航角（绕 Y，弧度）
+ * @param roll 横滚角（绕 Z，弧度）
+ * @param out 输出四元数
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function YawPitchRollToQuat(pitch: number, yaw: number, roll: number, out: Quaternion): Quaternion {
     const halfYaw = yaw * 0.5;
     const halfPitch = pitch * 0.5;
@@ -932,12 +1423,27 @@ export function YawPitchRollToQuat(pitch: number, yaw: number, roll: number, out
     return out;
 }
 
+/**
+ * 由偏航/俯仰/横滚（欧拉角，弧度）构造 3×3 旋转矩阵。
+ * @param yaw 偏航角（绕 Y，弧度）
+ * @param pitch 俯仰角（绕 X，弧度）
+ * @param roll 横滚角（绕 Z，弧度）
+ * @param out 输出矩阵
+ * @returns 写入结果后的 `out`
+ * @group 数学
+ */
 export function YawPitchRollToMat33(yaw: number, pitch: number, roll: number, out: Matrix33): Matrix33 {
     const rotation = _tq0;
     YawPitchRollToQuat(pitch, yaw, roll, rotation);
     return QuatToMat33(rotation, out);
 }
 
+/**
+ * 将图元所有分量置零。
+ * @param out 目标图元
+ * @returns 置零后的 `out`
+ * @group 数学
+ */
 export function Zero<T extends AbstractAlgebraPrimitive>(out: T): T {
     out.elements.fill(0);
     return out;

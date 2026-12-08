@@ -13,6 +13,12 @@ const IMAGE_MIME_BY_EXTENSION: Record<string, string> = {
     '.avif': 'image/avif',
 };
 
+/**
+ * 根据 URL 扩展名推断图片 MIME 类型。
+ * @param url 图片地址
+ * @returns 推断出的 MIME 类型；无法识别时返回 null
+ * @group 纹理
+ */
 export function inferImageMimeType(url: string): string | null {
     const path = url.split('?')[0].split('#')[0].toLowerCase();
     const dot = path.lastIndexOf('.');

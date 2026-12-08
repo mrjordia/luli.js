@@ -6,11 +6,19 @@ import { TEXTURE_FILTER_MODE, TEXTURE_FORMAT, TEXTURE_WRAP_MODE } from "../const
 import { COLOR_SPACE } from '../color/color-space';
 import { getGPUDevice } from '../core/gpu-device-provider';
 
+/**
+ * 视频纹理选项。
+ * @group 纹理
+ */
 export interface VideoTextureOptions extends TextureCreateOptions {
     video: HTMLVideoElement;
     autoUpdate?: boolean;
 }
 
+/**
+ * 视频纹理（以 `HTMLVideoElement` 为源，逐帧上传当前画面）。
+ * @group 纹理
+ */
 export class VideoTexture extends AbstractTexture<VideoTextureOptions> {
     private autoUpdate: boolean;
     private resizeHandler: () => void;

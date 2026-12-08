@@ -66,8 +66,14 @@ export interface EngineLimits {
     texturePoolSizeInMB?: number;
 }
 
+/**
+ * 引擎配置。
+ * @group 引擎
+ */
 export interface EngineConfig {
+    /** 唯一 ID 生成模式，默认 `PERFORMANCE` */
     UUIDMode?: UUID_MODE;
+    /** 渲染器配置（canvas 等）。 */
     renderer: RendererConfig;
     /** 纹理池预算（MB）；等价于 limits.texturePoolSizeInMB，保留以兼容旧调用 */
     texturePoolSizeInMB?: number;
@@ -90,25 +96,31 @@ export interface EngineConfig {
     /**
      * 需要申请的 WebGPU 特性（如 `'timestamp-query'`）。
      * 省略时不申请任何特性；适配器不支持时 `requestDevice` 会拒绝，
-     * 由 `Engine.Create` 的调用方处理（参考 `gpgpu/PHASE-0-BASELINE.md` §5）。
+     * 由 `Engine.Create` 的调用方处理。
      */
     requiredFeatures?: GPUFeatureName[];
     /**
      * 需要申请的设备限额（键名见 `GPUDevice.limits`）。
      * 省略时使用规范默认值；首期迭代求解的规模在默认限额内，
-     * 详见 `gpgpu/PHASE-0-BASELINE.md` §5.2 / §6。
      */
     requiredLimits?: Record<string, number>;
 }
 
+/**
+ * 引擎生命周期监听器（设备丢失 / 恢复 / 销毁）。
+ * @group 引擎
+ */
 export interface EngineLifecycleListener {
+    /** GPU 设备丢失时回调。 */
     onDeviceLost?(): void;
+    /** GPU 设备恢复后回调。 */
     onDeviceRestored?(): void;
+    /** 引擎销毁时回调。 */
     onDestroy?(): void;
 }
 
 /**
- * 多视口诊断统计（Multiview Phase 7）。
+ * 多视口诊断统计。
  *
  * 汇总「组状态 + 计划结果 + 计划器缓存 + 显存估算」，
  * 用于调试面板、日志与性能基线。
@@ -146,6 +158,22 @@ export interface MultiviewStats {
     presentedThisFrame: boolean;
 }
 
+/**
+ * WebGPU 渲染引擎入口（单例）。
+ *
+ * @remarks
+ * 通过 {@link Engine.Create} 异步创建；负责 GPU 设备 / 适配器生命周期、视口管理、
+ * 多视口共享 HDR 场景目标调度、颜色管理解析与每帧驱动（`start` / `stop`）。
+ * 同一时刻仅存在一个实例；设备丢失会自动重建并恢复视口。
+ *
+ * @example
+ * ```ts
+ * const engine = await Engine.Create({ renderer: { canvas } });
+ * engine.addViewport({ x: 0, y: 0, width: canvas.clientWidth, height: canvas.clientHeight, scene, camera });
+ * engine.start();
+ * ```
+ * @group 引擎
+ */
 export class Engine {
     private static _instance: Nullable<Engine> = null;
     private static _adapter: Nullable<GPUAdapter> = null;
@@ -158,11 +186,11 @@ export class Engine {
     private _requestId = 0;
     /** 单调递增的渲染帧号，供系统做跨 Viewport 去重 */
     private _frameId = 0;
-    /** Canvas 级资源组（共享目标所有权 + 组级输出；Phase 6） */
+    /** Canvas 级资源组（共享目标所有权 + 组级输出） */
     private readonly _canvasGroup = new CanvasGroup();
     /** 最近一次多视口计划（诊断用；决策逻辑本身由 `computeMultiviewPlan` 纯函数产出） */
     private _multiviewPlan: MultiviewPlan | null = null;
-    /** 组级最终输出（Multiview Phase 2；由 CanvasGroup 持有） */
+    /** 组级最终输出（由 CanvasGroup 持有） */
     private get _groupPresenter(): GroupPresenter {
         return this._canvasGroup.presenter;
     }
@@ -176,7 +204,7 @@ export class Engine {
     private _warnedColorScopeView = false;
     /** 多视口资源策略（组级，已解析） */
     private readonly _multiviewConfig: ResolvedMultiviewConfig;
-    /** 上一次计划输入摘要（Phase 7 脏检查；null 表示需要重算） */
+    /** 上一次计划输入摘要（null 表示需要重算） */
     private _multiviewPlanKey: string | null = null;
     /** 计划器累计执行次数 */
     private _plannerRuns = 0;
@@ -435,10 +463,8 @@ export class Engine {
      * （包含共享深度），从而恢复多视口叠加/深度测试语义。
      *
      * 判定逻辑已提取到 `computeMultiviewPlan()`（纯函数、可单测）；
-     * 本方法只负责把计划落地为 GPU 资源与视口引用，**行为与 Phase F 一致**。
+     * 本方法只负责把计划落地为 GPU 资源与视口引用。
      *
-     * 每帧重算一次（与 Phase F 的每帧 `.filter/.every` 等价）；
-     * 如需降低分配，可在 Phase 7 引入脏标记缓存。
      */
     private _syncSharedCanvasSceneTarget(): void {
         const input = {
@@ -459,14 +485,12 @@ export class Engine {
             hdrSupported: this.renderer.hdrSupported,
             pixelWidth: this.renderer.pixelWidth,
             pixelHeight: this.renderer.pixelHeight,
-            // Phase 3：显式组级策略（AUTO / SHARED / PRIVATE + 颜色/深度意图）
             resourceMode: this._multiviewConfig.resourceMode,
             sharedColor: this._multiviewConfig.sharedColor,
             sharedDepth: this._multiviewConfig.sharedDepth,
             colorScope: this._multiviewConfig.colorScope,
         };
 
-        // Phase 7：输入未变化时复用上一帧计划与组状态（避免每帧重算 + 重复同步）
         const key = buildMultiviewPlanKey(input);
         if (this._multiviewPlanKey === key && this._multiviewPlan) {
             this._plannerCacheHits++;
@@ -479,7 +503,6 @@ export class Engine {
         this._multiviewPlan = plan;
         this._warnMultiviewPolicy(plan);
 
-        // Phase 6：共享目标的创建 / resize / 释放 / 引用分发由 CanvasGroup 统一负责
         const shared = this._canvasGroup.sync(this.renderer, plan, this._viewports);
         if (plan.shared && !shared) {
             // 组内创建失败已由 CanvasGroup 释放并回退，这里只更新诊断计划
@@ -496,7 +519,6 @@ export class Engine {
         }
     }
 
-    /** 释放共享目标并清除视口引用（Phase 6：委托 CanvasGroup）。 */
     private _releaseSharedCanvasSceneTarget(): void {
         this._canvasGroup.release(this._viewports);
     }
@@ -538,13 +560,11 @@ export class Engine {
 
     public addViewport(viewportConfig: ViewportConfig): Viewport {
         const viewport = new Viewport(viewportConfig, new RenderSystem(this.renderer));
-        // Phase 7：视口集合变化 → 计划缓存失效
         this._invalidateMultiviewPlan();
         viewport.addPass(new ClearPass());
         viewport.addPass(new GpgpuPass());
         viewport.addPass(new ParticleComputePass());
         viewport.addPass(new ShadowPass());
-        // 天空盒：清屏之后、几何之前（ADR-0003 Phase 4）
         viewport.addPass(new SkyboxPass());
         viewport.addPass(new GeometryPass(viewport.renderSystem));
         // 统一最终输出（LDR 直出时自动 no-op）
@@ -561,7 +581,6 @@ export class Engine {
     public removeViewport(viewport: Viewport): void {
         const idx = this._viewports.findIndex(v => v.id === viewport.id);
         if (idx !== -1) {
-            // Phase 6：先解除组内引用，避免视口销毁后组仍持有/写回已销毁的目标引用
             this._canvasGroup.detach(this._viewports[idx]);
             this._viewports[idx].destroy();
             this._viewports.splice(idx, 1);
@@ -636,7 +655,6 @@ export class Engine {
                 vp.passes.forEach(pass => {
                     if (pass.enabled) pass.prepare(this.renderer, vp);
                 });
-                // IBL（ADR-0003 Phase 3）：环境从场景读取，BRDF LUT 走全局单例。
                 // setEnvironment 内部做引用比较，未变化时不会重建 bind group。
                 const sceneEnvironment = vp.scene.config.environment ?? null;
                 vp.lightSystem.setEnvironment(
@@ -739,7 +757,6 @@ export class Engine {
     /**
      * 最近一次多视口计划（只读诊断）。
      *
-     * 说明（Multiview Phase 1）：
      * - 计划由 `computeMultiviewPlan()` 纯函数产出，`AUTO` 决策与既有行为一致；
      * - 可用于排查「为什么没有共享」「谁负责最终输出」「每个视口走哪条路径」；
      * - `null` 表示尚未渲染过任何一帧。
@@ -754,7 +771,6 @@ export class Engine {
     /**
      * 多视口资源策略（组级，已解析/只读）。
      *
-     * Multiview Phase 3：`resourceMode` + `sharedColor` / `sharedDepth`
      * 决定是否尝试共享 Canvas 级 HDR 场景目标；实际结果见 `multiviewPlan`。
      */
     public get multiviewConfig(): ResolvedMultiviewConfig { return this._multiviewConfig; }
@@ -762,7 +778,6 @@ export class Engine {
     /**
      * Canvas 组状态快照（只读诊断）。
      *
-     * Multiview Phase 6：共享目标的创建 / resize / 释放由 `CanvasGroup` 统一负责，
      * 这里暴露 `shared` / 尺寸 / `revision` / 参与者数量等生命周期信息。
      */
     public get canvasGroup(): CanvasGroupStatus { return this._canvasGroup.status(); }

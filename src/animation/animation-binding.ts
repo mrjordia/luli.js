@@ -19,6 +19,10 @@ export interface AnimationBinding {
     set(values: Float32Array, components: number): void;
 }
 
+/**
+ * 创建动画绑定的选项（目标对象 / 属性 + 采样值描述）。
+ * @group 动画
+ */
 export interface CreateAnimationBindingOptions {
     target: AnimationTarget;
     valueType: ANIMATION_VALUE_TYPE;
@@ -27,6 +31,12 @@ export interface CreateAnimationBindingOptions {
     get?(out: Float32Array): void;
 }
 
+/**
+ * 创建动画绑定：把动画通道的采样值写入指定目标对象的属性。
+ * @param options 绑定选项
+ * @returns 动画绑定对象
+ * @group 动画
+ */
 export function createAnimationBinding(options: CreateAnimationBindingOptions): AnimationBinding {
     if (!Number.isInteger(options.components) || options.components <= 0) {
         throw new Error(`[AnimationBinding] 非法分量数: ${options.components}`);

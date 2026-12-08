@@ -10,7 +10,6 @@ import { UniformSlot } from '../core/render/uniform-arena';
 import { Nullable } from '../util/nullable';
 
 /**
- * 后处理全屏 Pass 的**共享**资源（ADR-0002 §22 / Phase C3）。
  *
  * 只负责「pipeline / bind group layout / sampler」——按 `shader × 格式` 缓存，
  * **不持有 uniform buffer**：参数由 `UniformArena` 的每 Pass 槽位提供（动态偏移）。
@@ -23,6 +22,7 @@ import { Nullable } from '../util/nullable';
  * | 1 | `textureSampler` |
  * | 2 | `frame`（`PostFrame` 48B，**hasDynamicOffset**） |
  * | 3.. | 额外采样纹理（`extraTextureBinding0` …） |
+ * @group 特效
  */
 export class PostPassUniforms {
     public static readonly SRC_BINDING = 0;
@@ -58,15 +58,24 @@ export class PostPassUniforms {
         this._shaderPublic = new ShaderPublic(...entries);
     }
 
+    /** 着色器名。 */
     public get shaderKey(): string {
         return this._shaderKey;
     }
 
+    /**
+     * 指定格式的管线是否已就绪。
+     * @param format 目标纹理格式
+     * @returns 已就绪返回 `true`
+     */
     public hasPipeline(format: GPUTextureFormat): boolean {
         return this._pipelines.has(format);
     }
 
-    /** 确保 layout / sampler / 目标格式 pipeline 就绪。 */
+    /**
+     * 确保 layout / sampler / 目标格式 pipeline 就绪（惰性创建）。
+     * @param format 目标纹理格式
+     */
     public prepare(format: GPUTextureFormat): void {
         this._ensureResources();
         if (this._pipelines.has(format)) return;
@@ -87,6 +96,12 @@ export class PostPassUniforms {
         }));
     }
 
+    /**
+     * 取指定格式的输出管线（须先 `prepare`）。
+     * @param format 目标纹理格式
+     * @returns 渲染管线
+     * @throws 未 prepare 该格式时抛出
+     */
     public pipeline(format: GPUTextureFormat): GPURenderPipeline {
         const res = this._pipelines.get(format);
         if (!res) throw new Error(`[PostChain] pipeline 未准备：${this._shaderKey} (${format})`);
@@ -141,6 +156,7 @@ export class PostPassUniforms {
         };
     }
 
+    /** 兜底 uniform buffer（arena 溢出 / 无 buffer 时使用，写入槽位数据）。 */
     private _ensureFallbackBuffer(slot: UniformSlot): GPUBuffer {
         const device = getGPUDevice();
         if (!this._fallbackBuffer) {
@@ -154,6 +170,7 @@ export class PostPassUniforms {
         return this._fallbackBuffer;
     }
 
+    /** 惰性创建采样器与 BindGroup 布局。 */
     private _ensureResources(): void {
         if (this._layoutRes) return;
         this._samplerRes = new GPUSamplerResource({
@@ -186,6 +203,7 @@ export class PostPassUniforms {
         this._layoutRes = new GPUBindGroupLayoutResource({ entries });
     }
 
+    /** 释放采样器、BindGroup 布局、全部管线与兜底 buffer。 */
     public destroy(): void {
         if (this._samplerRes) ResourceManager.instance.release(this._samplerRes);
         if (this._layoutRes) ResourceManager.instance.release(this._layoutRes);

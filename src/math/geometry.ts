@@ -6,16 +6,33 @@ import { Frustum, FrustumPlane } from './frustum';
 import { Plane } from './plane';
 import { Aabb } from './aabb';
 
+/** 世界坐标系原点 `(0, 0, 0)`。 */
 export const ORIGIN = new Vector3(0, 0, 0);
+/** `+Y` 方向单位向量。 */
 export const UP = new Vector3(0, 1, 0);
+/** `-Y` 方向单位向量。 */
 export const DOWN = new Vector3(0, -1, 0);
+/** `-X` 方向单位向量。 */
 export const LEFT = new Vector3(-1, 0, 0);
+/** `+X` 方向单位向量。 */
 export const RIGHT = new Vector3(1, 0, 0);
+/** `+Z` 方向单位向量（正面朝向）。 */
 export const FRONT = new Vector3(0, 0, 1);
+/** `-Z` 方向单位向量（背面朝向）。 */
 export const BACK = new Vector3(0, 0, -1);
+/** 前向单位向量（`-Z`，常用于相机朝向）。 */
 export const FRONTWARD = new Vector3(0, 0, -1);
+/** 后向单位向量（`+Z`）。 */
 export const BACKWARD = new Vector3(0, 0, 1);
 
+/**
+ * 几何计算工具集（静态方法）。
+ *
+ * @remarks
+ * 提供视锥剔除、包围体（球 / AABB）构建等常用几何算法；
+ * 均为纯计算，内部复用临时对象以避免频繁分配。
+ * @group 数学
+ */
 export class Geometry {
 
     private static _rowX = new Vector3();
@@ -25,6 +42,17 @@ export class Geometry {
     private static _plane = new Plane();
     private static _normal = new Vector3();
 
+    /**
+     * 判断带世界变换的 AABB 是否与视锥相交（保守测试）。
+     *
+     * @remarks
+     * AABB 以「世界矩阵 + 半边长」隐式表达；对 6 个裁剪面逐一做分离轴测试。
+     * 结果为「可能可见」：返回 `true` 不保证一定可见，但返回 `false` 一定不可见。
+     * @param worldMatrix 物体世界矩阵
+     * @param halfExt AABB 半边长（本地空间）
+     * @param frustum 视锥
+     * @returns 若 AABB 完全位于某个裁剪面外侧则返回 `false`
+     */
     public static aabbFrustumIntersect(worldMatrix: Matrix44, halfExt: Vector3, frustum: Frustum): boolean {
         const wm = worldMatrix.elements;
         const rowX = Algebra.Set3(this._rowX, wm[0], wm[1], wm[2]);
@@ -51,6 +79,15 @@ export class Geometry {
         return true;
     }
 
+    /**
+     * 由顶点位置数组计算包围球。
+     *
+     * @remarks
+     * 球心取 AABB 中心，半径取到最远顶点的距离（非最紧包围，但计算快，足够用于剔除）。
+     * @param positions 顶点位置（每 3 个数一个点，通常为 `xyzxyz...`）
+     * @param out 输出包围球
+     * @returns 写入结果后的 `out`
+     */
     public static computeBoundingSphereFromPositions(positions: Float32Array, out: Sphere): Sphere {
         if (positions.length < 3) {
             return Algebra.Set4(out, 0, 0, 0, 0);
@@ -93,6 +130,15 @@ export class Geometry {
         return Algebra.Set4(out, cx, cy, cz, radius);
     }
 
+    /**
+     * 由一组点计算包围球。
+     *
+     * @remarks
+     * 算法与 {@link Geometry.computeBoundingSphereFromPositions} 相同，输入为 `Vector3` 数组。
+     * @param points 点集合
+     * @param out 输出包围球
+     * @returns 写入结果后的 `out`
+     */
     public static computeBoundingSphereFromVectors(points: Vector3[], out: Sphere): Sphere {
         if (points.length === 0) {
             return Algebra.Set4(out, 0, 0, 0, 0);
@@ -127,6 +173,12 @@ export class Geometry {
         return Algebra.Set4(out, cx, cy, cz, radius);
     }
 
+    /**
+     * 判断球是否在视锥内（保守，用于剔除粗筛）。
+     * @param frustum 视锥
+     * @param sphere 包围球
+     * @returns 若球完全位于任一裁剪面外侧则返回 `false`
+     */
     public static frustumContainsSphere(frustum: Frustum, sphere: Sphere): boolean {
         const se = sphere.elements;
         const fe = frustum.elements;
@@ -137,6 +189,12 @@ export class Geometry {
         return true;
     }
 
+    /**
+     * 由顶点位置数组计算轴对齐包围盒（AABB）。
+     * @param positions 顶点位置（每 3 个数一个点）
+     * @param out 输出 AABB
+     * @returns 写入结果后的 `out`
+     */
     public static computeAabbFromPositions(positions: Float32Array | number[], out: Aabb): Aabb {
         const len = positions.length;
         if (len < 3) {

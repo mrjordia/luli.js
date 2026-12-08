@@ -17,6 +17,10 @@ import {
     packOutputUniform,
 } from '../../color';
 
+/**
+ * 相机系统：按需更新相机矩阵与视锥（在变换系统之后执行）。
+ * @group 系统
+ */
 export class CameraSystem extends AbstractSystem {
 
     public readonly type = SYSTEM_TYPE.CAMERA;

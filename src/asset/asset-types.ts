@@ -4,12 +4,11 @@ import type { TextureCreateOptions } from '../texture/texture-options';
 /**
  * 资产类型。
  * 注意：与 RESOURCE_TYPE（GPU 资源类型）区分；本枚举描述“用户可加载内容”。
- * Phase 0 仅定义契约，不包含加载实现。
  */
 export enum ASSET_TYPE {
     MODEL = 'model',
     IMAGE = 'image',
-    /** HDR 环境贴图（.hdr / RGBE，ADR-0003 Phase 1） */
+    /** HDR 环境贴图（.hdr / RGBE） */
     HDR = 'hdr',
     VIDEO = 'video',
     AUDIO = 'audio',
@@ -83,7 +82,7 @@ export interface Asset {
     release(): void;
 }
 
-/** 图片资产选项；Phase 3 与 ImageTexture 实现对齐。 */
+/** 图片资产选项；与 ImageTexture 实现对齐。 */
 export interface ImageAssetOptions extends Partial<TextureCreateOptions> {
     /** 加载失败策略，默认 'magenta' */
     fallback?: 'magenta' | 'reject';
@@ -92,7 +91,7 @@ export interface ImageAssetOptions extends Partial<TextureCreateOptions> {
 }
 
 /**
- * HDR 环境贴图资产选项（ADR-0003 Phase 1）。
+ * HDR 环境贴图资产选项。
  *
  * `.hdr`(RGBE) 解码为线性 float，默认上传为 `rgba16float`；
  * 需要更高保真（例如 HDR 天光数值范围极大）时可选 `rgba32float`。
@@ -143,10 +142,12 @@ export interface ModelAssetOptions {
     formatOptions?: Record<string, unknown>;
 }
 
+/** JSON 资产选项。 */
 export interface JsonAssetOptions {
     reviver?: (key: string, value: unknown) => unknown;
 }
 
+/** 文本资产选项。 */
 export interface TextAssetOptions {
     encoding?: string;
 }
@@ -202,6 +203,7 @@ export enum ASSET_LOAD_PHASE {
     DONE = 'done',
 }
 
+/** 单个资产加载进度。 */
 export interface AssetProgress {
     key: string;
     type: ASSET_TYPE;
@@ -216,6 +218,7 @@ export interface AssetProgress {
     item?: string;
 }
 
+/** 批量资产加载进度。 */
 export interface AssetBatchProgress {
     completed: number;
     total: number;
@@ -227,7 +230,7 @@ export interface AssetBatchProgress {
 
 /**
  * 资源系统统计。
- * Phase 0 仅定义契约；Phase 1 由 AssetStore 填充，AssetSystem.stats() 聚合返回。
+ * 由 AssetStore 填充，AssetSystem.stats() 聚合返回。
  */
 export interface AssetSystemStats {
     /** 缓存中的条目总数（含 loading / ready / failed / idle） */

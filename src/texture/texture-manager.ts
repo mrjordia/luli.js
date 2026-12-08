@@ -16,15 +16,20 @@ export { isPowerOfTwo, calcMaxMipLevel } from './texture-options';
  * @internal
  * 纹理创建工具与默认纹理缓存。
  * 用户入口为 AssetSystem / ImageLoader / VideoLoader；本类不再从根入口导出。
+ * @group 纹理
  */
 export class TextureManager {
     private static _instance: TextureManager;
     private readonly _imageCache = new Map<string, ImageTexture>();
     private readonly _allTextures = new Set<AbstractTexture<TextureCreateOptions>>();
     private readonly _solidTexCache = new Map<SOLID_TEXTURE_TYPE, SolidTexture>();
+    /** mip 降采样计算管线（线性）。 */
     public mipComputePipeline: GPUComputePipeline | null = null;
+    /** mip 降采样 BindGroup 布局（线性）。 */
     public mipBindGroupLayout: GPUBindGroupLayout | null = null;
+    /** mip 降采样计算管线（sRGB 感知）。 */
     public mipComputePipelineSrgb: GPUComputePipeline | null = null;
+    /** mip 降采样 BindGroup 布局（sRGB 感知）。 */
     public mipBindGroupLayoutSrgb: GPUBindGroupLayout | null = null;
     private readonly _mipShaderCode = `
         @workgroup_size(8, 8)
@@ -42,7 +47,6 @@ export class TextureManager {
     `;
     /**
      * sRGB-aware Mip：先在 sRGB 解码后的线性空间平均，再编码回 sRGB。
-     * 纹理本身仍是 rgba8unorm（存储 sRGB 编码值），与 Phase 1 的 shader 解码一致。
      */
     private readonly _mipShaderCodeSrgb = `
         fn srgbToLinear(c: f32) -> f32 {
@@ -73,6 +77,7 @@ export class TextureManager {
         @group(0) @binding(1) var dstTex: texture_storage_2d<rgba8unorm, write>;
     `;
 
+    /** 单例（懒创建）。 */
     public static get instance(): TextureManager {
         if (!TextureManager._instance) {
             TextureManager._instance = new TextureManager();
@@ -82,6 +87,7 @@ export class TextureManager {
 
     private constructor() { }
 
+    /** 初始化（惰性创建）mip 降采样计算管线与布局（线性 + sRGB 两套）。 */
     public initMipComputePipeline(): void {
         const device = getGPUDevice();
 
@@ -126,6 +132,7 @@ export class TextureManager {
         }
     }
 
+    /** 获取缓存的白色 1×1 纹理（缺省贴图兜底）。 */
     public getWhiteTexture(): SolidTexture {
         const typ = SOLID_TEXTURE_TYPE.WHITE;
         if (this._solidTexCache.has(typ)) return this._solidTexCache.get(typ)!;
@@ -134,6 +141,7 @@ export class TextureManager {
         this._allTextures.add(tex);
         return tex;
     }
+    /** 获取缓存的品红 1×1 纹理（错误/缺失贴图兜底）。 */
     public getMagentaTexture(): SolidTexture {
         const typ = SOLID_TEXTURE_TYPE.MAGENTA;
         if (this._solidTexCache.has(typ)) return this._solidTexCache.get(typ)!;
@@ -142,6 +150,7 @@ export class TextureManager {
         this._allTextures.add(tex);
         return tex;
     }
+    /** 获取缓存的默认法线纹理（0.5,0.5,1）。 */
     public getDefaultNormalTexture(): SolidTexture {
         const typ = SOLID_TEXTURE_TYPE.NORMAL_DEFAULT;
         if (this._solidTexCache.has(typ)) return this._solidTexCache.get(typ)!;
@@ -151,6 +160,7 @@ export class TextureManager {
         return tex;
     }
 
+    /** 获取黑色纯色 cube 纹理（环境兜底）。 */
     public getEmptyCubeTexture(): SolidCubeTexture {
         const tex = SolidCubeTexture.createBlackCube();
         this._allTextures.add(tex);
@@ -238,12 +248,25 @@ export class TextureManager {
         return tex;
     }
 
+    /**
+     * 创建基础（可写 / 渲染附件）纹理并登记管理。
+     * @param name 名称
+     * @param opt 纹理选项
+     * @returns 基础纹理
+     */
     public createBaseTexture(name: string, opt: Partial<BaseTextureOptions>): BaseTexture {
         const tex = BaseTexture.create(name, opt);
         this._allTextures.add(tex);
         return tex;
     }
 
+    /**
+     * 创建画布纹理并登记管理。
+     * @param name 名称
+     * @param canvas 画布源
+     * @param opt 纹理选项
+     * @returns 画布纹理
+     */
     public createCanvasTexture(name: string, canvas: HTMLCanvasElement | OffscreenCanvas, opt?: Partial<TextureCreateOptions>): CanvasTexture {
         const tex = CanvasTexture.create(name, canvas, opt);
         this._allTextures.add(tex);
@@ -258,10 +281,12 @@ export class TextureManager {
         this.mipBindGroupLayoutSrgb = null;
     }
 
+    /** 释放与新设备相关的计算管线（等价于 `onDeviceLost`）。 */
     public release(): void {
         this.onDeviceLost();
     }
 
+    /** 销毁并清空全部缓存纹理与 mip 管线。 */
     public destroy(): void {
         this._allTextures.forEach(tex => tex.destroy());
         this._allTextures.clear();

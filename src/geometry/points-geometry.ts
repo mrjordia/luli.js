@@ -3,6 +3,10 @@ import { Geometry } from '../math/geometry';
 import { VERTEX_FORMAT, VERTEX_STEP_MODE } from "../constant";
 import { COLOR_SPACE } from '../color/color-space';
 
+/**
+ * 点集几何体配置。
+ * @group 几何
+ */
 export interface PointsGeometryConfig extends AbstractIndexedGeometryConfig {
     positions: Float32Array;
     colors?: Float32Array;

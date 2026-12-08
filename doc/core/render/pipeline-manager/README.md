@@ -1,0 +1,17 @@
+[**luli.js API文档**](../../../README.md)
+
+***
+
+[luli.js API文档](../../../modules.md) / core/render/pipeline-manager
+
+# core/render/pipeline-manager
+
+## Functions
+
+- [resolveBlendState](functions/resolveBlendState.md)
+- [resolveColorWriteMask](functions/resolveColorWriteMask.md)
+- [resolveDepthStencilState](functions/resolveDepthStencilState.md)
+
+## 渲染管
+
+- [PipelineManager](classes/PipelineManager.md)

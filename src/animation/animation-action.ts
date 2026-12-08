@@ -3,6 +3,10 @@ import { AnimationLayer } from './animation-layer';
 import { AnimationState } from './animation-state';
 import { UUIDGenerator } from '../util/uuid';
 
+/**
+ * 动画动作配置。
+ * @group 动画
+ */
 export interface AnimationActionConfig {
     /** 用户可读名称，默认取 clip.name；不要求唯一 */
     name?: string;

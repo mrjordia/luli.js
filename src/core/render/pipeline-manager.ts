@@ -65,6 +65,10 @@ export function resolveDepthStencilState(
     };
 }
 
+/**
+ * 管线管理器：按描述符缓存并按需创建 `GPURenderPipeline` / `GPUComputePipeline`。
+ * @group 渲染管
+ */
 export class PipelineManager {
   private _cache = new Map<string, GPURenderPipelineResource>();
   private _layoutCache = new Map<string, GPUPipelineLayoutResource>();

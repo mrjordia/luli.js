@@ -3,8 +3,13 @@ import { SAFE_LOOP } from '../constant';
 import { ShaderLibrary } from './shader-library';
 import { ShaderPublic } from './shader-public';
 
+/** 着色器宏定义集合（define 名称）。 */
 export type ShaderDefineSet = Set<string>;
 
+/**
+ * 着色器预处理器：解析 `#ifdef / #ifndef / #define` 等宏指令，生成最终 WGSL 源码。
+ * @group 着色器
+ */
 export class ShaderPreprocessor {
     private static readonly includeReg = /^[^\S\r\n]*#include\s+"([^"]+)"/gm;
 

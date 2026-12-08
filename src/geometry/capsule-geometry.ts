@@ -1,6 +1,10 @@
 import { AbstractMeshGeometry, AbstractMeshGeometryConfig } from "./abstract-mesh-geometry";
 import * as Algebra from "../math/algebra";
 
+/**
+ * 胶囊体几何体配置。
+ * @group 几何
+ */
 export interface CapsuleGeometryConfig extends AbstractMeshGeometryConfig {
     radius: number;
     height: number;
@@ -9,6 +13,10 @@ export interface CapsuleGeometryConfig extends AbstractMeshGeometryConfig {
     capSegments: number;
 }
 
+/**
+ * 胶囊体（Capsule）几何体。
+ * @group 几何
+ */
 export class CapsuleGeometry extends AbstractMeshGeometry {
 
     constructor(config: Partial<CapsuleGeometryConfig> = {}) {

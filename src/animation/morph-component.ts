@@ -13,6 +13,10 @@ export interface MorphComponentConfig extends ComponentConfig {
     ownsGeometry?: boolean;
 }
 
+/**
+ * 变形（Morph）目标组件：管理多个 morph target 的权重与形变。
+ * @group 动画
+ */
 export class MorphComponent extends Component {
     public readonly geometry: AbstractGeometry;
     public readonly weights: Float32Array;

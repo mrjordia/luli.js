@@ -5,13 +5,26 @@ import { Vector3 } from './vector3';
  *
  * 引擎此前**没有任何相交测试**（ADR-0004 §2.2 第 6 条），空间索引与拾取都依赖这里。
  * 约定：所有 `ray*` 函数**未命中返回 -1**，命中返回 `t`（`tMin ≤ t ≤ tMax`）。
+ * @group 数学
  */
 export class Ray {
+    /** 射线起点（世界空间）。 */
     public readonly origin = new Vector3(0, 0, 0);
+    /** 射线方向（应为单位向量，默认指向 `-Z`）。 */
     public readonly direction = new Vector3(0, 0, -1);
+    /** 最近命中距离下限（默认 0）。 */
     public tMin = 0;
+    /** 最远命中距离上限（默认无穷大）。 */
     public tMax = Infinity;
 
+    /**
+     * 设置射线参数（`direction` 应已归一化）。
+     * @param origin 起点
+     * @param direction 方向（单位向量）
+     * @param tMin 最近距离下限，默认 0
+     * @param tMax 最远距离上限，默认无穷大
+     * @returns 自身，支持链式调用
+     */
     public set(origin: Vector3, direction: Vector3, tMin = 0, tMax = Infinity): Ray {
         this.origin.x = origin.x;
         this.origin.y = origin.y;
@@ -24,6 +37,11 @@ export class Ray {
         return this;
     }
 
+    /**
+     * 复制另一条射线的全部参数。
+     * @param other 源射线
+     * @returns 自身，支持链式调用
+     */
     public copy(other: Ray): Ray {
         return this.set(other.origin, other.direction, other.tMin, other.tMax);
     }
@@ -38,9 +56,17 @@ export class Ray {
 }
 
 /**
- * 射线 × 球。
+ * 射线 × 球（几何解法，假设 `direction` 已归一化）。
  *
- * 几何解法（假设 `direction` 已归一化）：`oc = o - c`，`b = dot(oc, d)`，`c² = dot(oc,oc) - r²`。
+ * @remarks
+ * `oc = o - c`，`b = dot(oc, d)`，`c² = dot(oc,oc) - r²`；先取近交点，越界再取远交点。
+ * @param ray 射线
+ * @param centerX 球心 X
+ * @param centerY 球心 Y
+ * @param centerZ 球心 Z
+ * @param radius 半径
+ * @returns 命中距离 `t`；未命中返回 -1
+ * @group 数学
  */
 export function raySphereAt(
     ray: Ray,
@@ -67,7 +93,14 @@ export function raySphereAt(
     return t;
 }
 
-/** 射线 × 球（`Vector3` 便利版） */
+/**
+ * 射线 × 球（`Vector3` 便利版）。
+ * @param ray 射线
+ * @param center 球心
+ * @param radius 半径
+ * @returns 命中距离 `t`；未命中返回 -1
+ * @group 数学
+ */
 export function raySphere(ray: Ray, center: Vector3, radius: number): number {
     return raySphereAt(ray, center.x, center.y, center.z, radius);
 }
@@ -75,8 +108,18 @@ export function raySphere(ray: Ray, center: Vector3, radius: number): number {
 /**
  * 射线 × AABB（slab 法）。
  *
+ * @remarks
  * 刻意**不对 `1/0` 做分支**：`Infinity` 参与 `min/max` 时结果依然正确（标准做法），
  * 分支反而更容易写错轴方向。
+ * @param ray 射线
+ * @param minX AABB 最小 X
+ * @param minY AABB 最小 Y
+ * @param minZ AABB 最小 Z
+ * @param maxX AABB 最大 X
+ * @param maxY AABB 最大 Y
+ * @param maxZ AABB 最大 Z
+ * @returns 命中距离 `t`（进入包围盒的距离）；未命中返回 -1
+ * @group 数学
  */
 export function rayAabbRange(
     ray: Ray,
@@ -116,7 +159,14 @@ export function rayAabbRange(
     return tMin >= ray.tMin ? tMin : tMax;
 }
 
-/** 射线 × AABB（`Vector3` 便利版；`min` 取 xyz 最小值、`max` 取最大值） */
+/**
+ * 射线 × AABB（`Vector3` 便利版；`min` 取 xyz 最小值、`max` 取最大值）。
+ * @param ray 射线
+ * @param min AABB 最小角点
+ * @param max AABB 最大角点
+ * @returns 命中距离 `t`；未命中返回 -1
+ * @group 数学
+ */
 export function rayAabb(ray: Ray, min: Vector3, max: Vector3): number {
     return rayAabbRange(ray, min.x, min.y, min.z, max.x, max.y, max.z);
 }
@@ -124,8 +174,21 @@ export function rayAabb(ray: Ray, min: Vector3, max: Vector3): number {
 /**
  * 射线 × 三角形（Möller–Trumbore，双面命中）。
  *
- * 直接吃 9 个分量而不是 3 个 `Vector3`：精确拾取要在三角形循环里调用，
- * 避免每个三角形构造临时对象。
+ * @remarks
+ * 直接接收 9 个分量而不是 3 个 `Vector3`：精确拾取需在三角形循环里调用，
+ * 避免为每个三角形构造临时对象。
+ * @param ray 射线
+ * @param ax 顶点 A X
+ * @param ay 顶点 A Y
+ * @param az 顶点 A Z
+ * @param bx 顶点 B X
+ * @param by 顶点 B Y
+ * @param bz 顶点 B Z
+ * @param cx 顶点 C X
+ * @param cy 顶点 C Y
+ * @param cz 顶点 C Z
+ * @returns 命中距离 `t`；未命中返回 -1
+ * @group 数学
  */
 export function rayTriangleAt(
     ray: Ray,
@@ -165,7 +228,15 @@ export function rayTriangleAt(
     return t;
 }
 
-/** 射线 × 三角形（`Vector3` 便利版） */
+/**
+ * 射线 × 三角形（`Vector3` 便利版）。
+ * @param ray 射线
+ * @param a 顶点 A
+ * @param b 顶点 B
+ * @param c 顶点 C
+ * @returns 命中距离 `t`；未命中返回 -1
+ * @group 数学
+ */
 export function rayTriangle(ray: Ray, a: Vector3, b: Vector3, c: Vector3): number {
     return rayTriangleAt(ray, a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z);
 }

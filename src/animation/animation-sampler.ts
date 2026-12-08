@@ -6,6 +6,10 @@ import {
     animationValueIsQuaternion,
 } from './animation-target';
 
+/**
+ * 动画值描述（目标属性 / 分量 / 长度等）。
+ * @group 动画
+ */
 export interface AnimationValueDescriptor {
     components: number;
     quaternion: boolean;

@@ -47,6 +47,10 @@ import {
 } from './animation-pose-buffer';
 import type { AnimationEvent, AnimationEventListener } from './animation-event';
 
+/**
+ * 动画播放选项（循环 / 速度 / 淡入等）。
+ * @group 动画
+ */
 export interface PlayOptions {
     /** 播放所在层，可传层名称或层实例；传名称时不存在会自动创建 */
     layer?: string | AnimationLayer;
@@ -65,8 +69,17 @@ export interface PlayOptions {
     holdLastFrame?: boolean;
 }
 
+/** 创建动画层的选项（继承 {@link AnimationLayerConfig}，但不含 `name`）。 */
 export type CreateLayerOptions = Omit<AnimationLayerConfig, 'name'>;
 
+/**
+ * 动画组件：播放 / 混合 / 过渡动画，并驱动 Transform 与骨骼。
+ *
+ * @remarks
+ * 支持多层动画（{@link AnimationLayerConfig}）、交叉淡化过渡、事件回调与状态图；
+ * 由 `AnimationSystem` 每帧推进。
+ * @group 动画
+ */
 export class AnimationComponent extends Component {
     /** 所有 Action，按唯一 id 索引 */
     private _actions = new Map<string, AnimationAction>();

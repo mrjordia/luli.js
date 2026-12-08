@@ -1,5 +1,14 @@
 import { EPSILON } from "../math/algebra";
 
+/**
+ * 由位置 / UV / 索引计算每顶点切线（带符号的 vec4 切线，供法线贴图使用）。
+ * @param positions 顶点位置（xyz）
+ * @param uvs 顶点 UV（uv）
+ * @param indices 三角形索引
+ * @param vertexCount 顶点数
+ * @param out 输出切线缓冲（每顶点 4 个 float：xyz + handedness）
+ * @group 几何
+ */
 export function ComputeMeshTangents(
     positions: Float32Array,
     uvs: Float32Array,

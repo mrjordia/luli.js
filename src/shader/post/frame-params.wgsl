@@ -1,5 +1,4 @@
-// 后处理统一帧参数（ADR-0002 §22 / Phase C3）
-//
+
 // 一个 Pass 一份（`UniformArena` 槽位，通过 dynamic offset 区分）：
 //   resolution : 目标分辨率
 //   p0 / p1    : 两个 vec4 参数

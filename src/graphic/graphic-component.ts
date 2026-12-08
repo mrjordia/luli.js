@@ -6,6 +6,7 @@ import { Aabb } from '../math/aabb';
 import { Component, ComponentConfig } from '../core/component';
 import { COMPONENT_TYPE } from '../constant';
 
+/** 图形组件基础配置（几何 / 材质 / 可见性 / 渲染顺序等）。 */
 export interface GraphicComponentConfig extends ComponentConfig {
     renderOrder: number,
     renderingGroupId: number,
@@ -26,6 +27,14 @@ export interface GraphicComponentConfig extends ComponentConfig {
     passMaterials?: AbstractMaterial[],
 }
 
+/**
+ * 图形组件抽象基类：几何 + 材质 + 可见性的可渲染组件。
+ *
+ * @remarks
+ * 是所有可渲染组件（网格 / 点 / 线 / 实例 / LOD 等）的共同父类，
+ * 由 `RenderSystem` 每帧收集并生成绘制命令；视锥剔除与射线拾取也基于此组件。
+ * @group 图形
+ */
 export class GraphicComponent extends Component {
     public geometry: AbstractGeometry;
     public material: AbstractMaterial;

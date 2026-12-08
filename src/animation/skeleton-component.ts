@@ -5,6 +5,10 @@ import { Matrix44 } from '../math/matrix44';
 import { GPUBufferResource } from '../core/resource/gpu-buffer-resource';
 import { ResourceManager } from '../core/resource/resource-manager';
 
+/**
+ * 骨骼组件：为蒙皮网格提供骨骼层级与动画目标（骨骼世界矩阵 / 调色板）。
+ * @group 动画
+ */
 export class SkeletonComponent extends Component {
     public readonly skeleton: Skeleton;
     /** 实际骨骼数量（调色板有效区间） */

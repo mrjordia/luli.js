@@ -1,6 +1,10 @@
 import { AbstractMeshGeometry, AbstractMeshGeometryConfig } from "./abstract-mesh-geometry";
 import * as Algebra from "../math/algebra";
 
+/**
+ * 圆柱几何体配置。
+ * @group 几何
+ */
 export interface CylinderGeometryConfig extends AbstractMeshGeometryConfig {
     radiusTop: number;
     radiusBottom: number;
@@ -12,6 +16,10 @@ export interface CylinderGeometryConfig extends AbstractMeshGeometryConfig {
     thetaLength: number;
 }
 
+/**
+ * 圆柱（Cylinder）几何体。
+ * @group 几何
+ */
 export class CylinderGeometry extends AbstractMeshGeometry {
 
     constructor(config: Partial<CylinderGeometryConfig> = {}) {

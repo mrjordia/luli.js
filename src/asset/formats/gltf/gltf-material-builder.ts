@@ -17,6 +17,7 @@ import {
     GltfTextureInfo,
 } from './gltf-types';
 
+/** glTF 纹理解析函数：按 image / 选项创建或复用纹理。 */
 export type GltfTextureResolver = (
     textureIndex: number,
     image: GltfImageSource | null,
@@ -25,6 +26,7 @@ export type GltfTextureResolver = (
     name: string
 ) => Promise<AbstractTexture>;
 
+/** glTF 材质构建选项。 */
 export interface GltfMaterialBuildOptions {
     /** alphaMode=MASK 的降级方式，默认 opaque */
     alphaMaskFallback?: 'opaque' | 'blend';
@@ -46,6 +48,12 @@ export type GltfColorTextureSlot =
     | 'metallicRoughness'
     | 'occlusion';
 
+/**
+ * 按纹理槽返回其应使用的颜色空间（baseColor / emissive 为 sRGB，其余为线性）。
+ * @param slot 纹理槽
+ * @returns 对应颜色空间
+ * @group 资产
+ */
 export function resolveGltfTextureColorSpace(slot: GltfColorTextureSlot): COLOR_SPACE {
     return slot === 'baseColor' || slot === 'emissive'
         ? COLOR_SPACE.SRGB
@@ -134,6 +142,15 @@ export function buildTextureCreateOptions(
     };
 }
 
+/**
+ * 默认 glTF 纹理解析器：按图片数据创建/复用纹理，图片缺失时返回白色占位纹理。
+ * @param image 图片源（data URI / bufferView / 外部 URL）
+ * @param options 纹理创建选项
+ * @param cacheKey 缓存键
+ * @param name 纹理名称
+ * @returns 解析得到的纹理
+ * @group 资产
+ */
 export async function defaultTextureResolver(
     _textureIndex: number,
     image: GltfImageSource | null,

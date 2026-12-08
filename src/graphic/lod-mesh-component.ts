@@ -21,6 +21,7 @@ export interface LODLevel {
     maxDistance: number;
 }
 
+/** LOD 网格组件配置。 */
 export interface LODMeshComponentConfig extends GraphicComponentConfig {
     levels: ReadonlyArray<LODLevel>;
     /**

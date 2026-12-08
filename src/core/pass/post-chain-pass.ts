@@ -77,7 +77,6 @@ export function resolvePostCamera(
 }
 
 /**
- * 统一后处理链 Pass（ADR-0002 Phase 3）。
  *
  * 与旧 `PostProcessPass` 的关系：
  * - 复用同一 `PASS_NAME.POST_PROCESS` / `PASS_PRIORITY.POST_PROCESS`，
@@ -241,7 +240,6 @@ export class PostChainPass extends RenderPass {
             skipped: outcome.skipped,
             gpuMs: this._gpuMsByName(),
             cpuMs: this._cpuTimes,
-            // Phase C6：uniform arena 使用量
             uniformArena: arena.stats,
         });
     }

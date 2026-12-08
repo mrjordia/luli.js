@@ -3,6 +3,7 @@ import { AnimationPoseSnapshot } from './animation-pose-snapshot';
 import { Vector3 } from '../math/vector3';
 import { Quaternion } from '../math/quaternion';
 
+/** 交叉淡化缓动函数 `(t) => number`。 */
 export type CrossFadeEasing = (t: number) => number;
 
 /** 线性缓动 */
@@ -17,6 +18,10 @@ export type TransitionSyncMode = 'none' | 'phase' | 'marker';
 /** 过渡打断策略 */
 export type TransitionInterruptMode = 'none' | 'source' | 'target' | 'all';
 
+/**
+ * 交叉淡化（cross-fade）过渡选项。
+ * @group 动画
+ */
 export interface CrossFadeOptions {
     /** 起始动画的初始权重，默认取其当前权重（为 0 时使用 1） */
     fromWeight?: number;
@@ -194,4 +199,5 @@ export class AnimationTransition {
     }
 }
 
+/** 过渡选项（等价于 {@link CrossFadeOptions}）。 */
 export type TransitionOptions = CrossFadeOptions;

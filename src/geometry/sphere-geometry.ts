@@ -1,6 +1,10 @@
 import { AbstractMeshGeometry, AbstractMeshGeometryConfig } from "./abstract-mesh-geometry";
 import * as Algebra from "../math/algebra";
 
+/**
+ * 球几何体配置。
+ * @group 几何
+ */
 export interface SphereGeometryConfig extends AbstractMeshGeometryConfig {
     radius: number;
     widthSegments: number;
@@ -11,6 +15,10 @@ export interface SphereGeometryConfig extends AbstractMeshGeometryConfig {
     thetaLength: number;
 }
 
+/**
+ * 球（Sphere）几何体。
+ * @group 几何
+ */
 export class SphereGeometry extends AbstractMeshGeometry {
 
     constructor(config: Partial<SphereGeometryConfig> = {}) {

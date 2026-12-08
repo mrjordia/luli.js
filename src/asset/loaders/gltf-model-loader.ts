@@ -13,6 +13,7 @@ import type { GltfParserOptions } from '../formats/gltf/gltf-parser';
 import { AbstractAssetLoader, AbstractAssetLoaderConfig } from './abstract-asset-loader';
 import type { ImageLoader } from './image-loader';
 
+/** glTF 模型加载器配置。 */
 export interface GltfModelLoaderConfig extends AbstractAssetLoaderConfig {
     /** 贴图依赖 Loader；默认按需加载 ImageLoader.instance，需与 store 保持一致 */
     imageLoader?: ImageLoader;

@@ -1,6 +1,4 @@
 /**
- * SH9（球谐 L2）辐照度（ADR-0003 Phase 2）。
- *
  * 纯 CPU：把 equirect 环境图投影成 9 个系数，供材质做**漫反射**环境光。
  *
  * 约定：
@@ -12,6 +10,7 @@
 
 /** 系数个数（9）与 float 数量（9 × rgb = 27）。 */
 export const SH_COEFF_COUNT = 9;
+/** 球谐系数的 float 总数（9 个系数 × RGB）。 */
 export const SH_FLOAT_COUNT = SH_COEFF_COUNT * 3;
 
 /** Lambert 余弦卷积系数（按 band 0/1/2）。 */
@@ -20,6 +19,7 @@ const BAND_CONVOLUTION = [Math.PI, (2 * Math.PI) / 3, Math.PI / 4];
 /** 每个系数所属的 band（0/1/2）。 */
 const COEFF_BAND = [0, 1, 1, 1, 2, 2, 2, 2, 2];
 
+/** 球谐（SH9）计算结果（系数 + 强度等）。 */
 export interface Sh9Result {
     /** 27 个 float：`sh[i * 3 + channel]` */
     sh: Float32Array;

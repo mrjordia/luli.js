@@ -11,10 +11,18 @@ import { AbstractTexture } from '../texture/abstract-texture';
 import { RenderableGeometry } from '../geometry/renderable-geometry';
 import type { MaterialShaderContext } from './material-shader-context';
 
+/**
+ * 基础网格材质配置（无光照）。
+ * @group 材质
+ */
 export interface MeshBasicMaterialConfig extends AbstractMeshMaterialConfig {
     albedoTexture: AbstractTexture;
 }
 
+/**
+ * 基础网格材质：不受光照影响，直接输出 albedo × 贴图（可选顶点色 / 雾）。
+ * @group 材质
+ */
 export class MeshBasicMaterial extends AbstractMeshMaterial {
 
     protected readonly MATERIAL_PARAMS_OFFSET = 0;

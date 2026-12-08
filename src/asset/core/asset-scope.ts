@@ -48,6 +48,12 @@ export class AssetScopeImpl implements AssetScope {
     }
 }
 
+/**
+ * 创建资产作用域（用于批量持有 / 释放与隔离）。
+ * @param name 作用域名称（调试用）
+ * @returns 新建的资产作用域
+ * @group 资产
+ */
 export function createAssetScope(name: string): AssetScope {
     return new AssetScopeImpl(name);
 }

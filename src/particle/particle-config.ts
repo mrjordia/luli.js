@@ -67,6 +67,7 @@ export interface ParticleAtlasConfig {
     fps: number;
 }
 
+/** 粒子发射器配置（发射率 / 生命周期 / 速度 / 颜色等）。 */
 export interface ParticleEmitterConfig {
     name: string;
     /** 初始实例容量（按 2 倍自动增长；实际上限受 maxParticles 约束） */
@@ -127,7 +128,9 @@ export interface ParticleEmitterConfig {
     boundsMode: PARTICLE_BOUNDS_MODE;
 }
 
+/** 默认粒子缓冲容量。 */
 export const DEFAULT_PARTICLE_CAPACITY = 512;
+/** 默认最大粒子数。 */
 export const DEFAULT_PARTICLE_MAX_PARTICLES = 10000;
 
 /** 解析为完整配置（向量/颜色均做深拷贝，避免共享默认值被调用方改写） */

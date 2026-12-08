@@ -2,9 +2,17 @@ import { Nullable } from "../util/nullable";
 import { AbstractGeometry, AbstractGeometryConfig } from "./abstract-geometry";
 import { IndexInfo } from './vertex-input-bundle';
 
+/**
+ * 索引几何体配置。
+ * @group 几何
+ */
 export interface AbstractIndexedGeometryConfig extends AbstractGeometryConfig {
 }
 
+/**
+ * 索引几何体抽象基类（顶点属性 + 索引缓冲）。
+ * @group 几何
+ */
 export abstract class AbstractIndexedGeometry extends AbstractGeometry {
 
     public get indexCount(): number {

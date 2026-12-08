@@ -10,6 +10,7 @@ import {
 const DEFAULT_LUT_SIZE = 64;
 const DEFAULT_LUT_SAMPLES = 128;
 
+/** 环境注册表统计（缓存条目 / 命中 / 显存估算等）。 */
 export interface EnvironmentRegistryStats {
     /** 缓存中的环境数量 */
     environments: number;
@@ -22,7 +23,6 @@ export interface EnvironmentRegistryStats {
 }
 
 /**
- * 环境注册表（ADR-0003 Phase 2）。
  *
  * 职责：
  * - 按 `key` 缓存 `Environment`（多个材质/场景共享同一份预过滤结果）；

@@ -14,6 +14,10 @@ import { COLOR_SPACE } from '../color/color-space';
 import { COLOR_PIPELINE_MODE } from '../color/color-management';
 import type { MaterialShaderContext } from './material-shader-context';
 
+/**
+ * 材质基础配置（颜色 / 不透明度 / 混合 / 深度 / 模板等公共项）。
+ * @group 材质
+ */
 export interface AbstractMaterialConfig {
     name: string;
     albedoColor: Color3;
@@ -35,6 +39,14 @@ export interface AbstractMaterialConfig {
     stencilReference?: number;
 }
 
+/**
+ * 材质抽象基类。
+ *
+ * @remarks
+ * 负责材质 UBO / BindGroup 的创建与缓存、混合 / 深度 / 模板等管线状态，
+ * 以及设备丢失后的统一重建（内部注册表）。混合 / 深度写 / 颜色写 / 模板模式变化会触发管线重建。
+ * @group 材质
+ */
 export abstract class AbstractMaterial {
     /** 设备丢失恢复时用于统一重建材质 GPU 状态 */
     private static readonly _registry = new Set<AbstractMaterial>();

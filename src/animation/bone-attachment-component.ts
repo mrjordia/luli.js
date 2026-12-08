@@ -5,6 +5,10 @@ import * as Algebra from '../math/algebra';
 import type { Entity } from '../core/entity';
 import type { Skeleton } from './skeleton';
 
+/**
+ * 骨骼挂点组件配置。
+ * @group 动画
+ */
 export interface BoneAttachmentComponentConfig extends ComponentConfig {
     /** 目标骨骼名称或索引 */
     bone?: string | number;

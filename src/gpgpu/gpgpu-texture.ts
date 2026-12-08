@@ -6,6 +6,7 @@ import { GpgpuLimits } from './gpgpu-limits';
 
 const ERROR_PREFIX = '[GpgpuTexture]';
 
+/** GPGPU 纹理配置。 */
 export interface GpgpuTextureConfig {
     /** 调试标签 */
     name?: string;

@@ -1,15 +1,31 @@
+/**
+ * 代数图元类型标识（与底层存储长度/语义对应，用于泛型运算分发）。
+ * @group 常量
+ */
 export enum ALGEBRA_PRIMITIVE_TYPE {
     VECTOR2, VECTOR3, VECTOR4, AABB, COLOR3, COLOR4, FRUSTUM, MATRIX33, MATRIX44, PLANE, QUATERNION, SPHERE,
 }
 
+/**
+ * 渲染/纹理格式常量（当前仅深度 32 位浮点）。
+ * @group 常量
+ */
 export enum FORMAT {
     DEPTH_32_FLOAT = "depth32float",
 }
 
+/**
+ * 缓冲用途类型（当前仅 Uniform）。
+ * @group 常量
+ */
 export enum BUFFER_TYPE {
     UNIFORM = "uniform",
 }
 
+/**
+ * 组件类型标识（Ecs 中用于区分组件类别与检索）。
+ * @group 常量
+ */
 export enum COMPONENT_TYPE {
     TRANSFORM, MESH, POINTS, CAMERA, LIGHT, SKELETON, ANIMATION,
     MORPH, BONE_ATTACHMENT,
@@ -41,12 +57,20 @@ export enum COMPONENT_TYPE {
     LOD_MESH,
 }
 
+/**
+ * 面剔除模式：剔除正面 / 剔除背面 / 不剔除（双面）。
+ * @group 常量
+ */
 export enum CULL_MODE {
     FRONT = 'front',
     BACK = 'back',
     NONE = 'none'
 }
 
+/**
+ * alpha 处理模式（预乘 / 不透明）。
+ * @group 常量
+ */
 export enum ALPHA_MODE {
     PREMULTIPLIED = 'premultiplied',
     OPAQUE = 'opaque'
@@ -78,16 +102,28 @@ export enum FOG_TYPE {
     EXPONENTIAL_CLASSIC = 2,
 }
 
+/**
+ * 索引缓冲的整数格式（16 位 / 32 位无符号）。
+ * @group 常量
+ */
 export enum INDEX_FORMAT {
     UINT16 = 'uint16',
     UINT32 = 'uint32'
 }
 
+/**
+ * 网格材质的渲染面朝向（映射自 {@link CULL_MODE}）。
+ * @group 常量
+ */
 export enum MESH_MATERIAL_SIDE {
     FRONT = CULL_MODE.FRONT,
     BACK = CULL_MODE.BACK,
     DOUBLE = CULL_MODE.NONE
 }
+/**
+ * 内建系统的执行优先级（数值越大越晚执行）；同一帧内按此顺序遍历系统。
+ * @group 常量
+ */
 export enum SYSTEM_PRIORITY {
     /** 在 TRANSFORM 之前：属性动画写入 Transform 后同帧计算世界矩阵 */
     ANIMATION = 500,
@@ -105,6 +141,10 @@ export enum SYSTEM_PRIORITY {
     CLIP_CAP = 4800,
 }
 
+/**
+ * 系统类型标识（字符串，便于调试与序列化）。
+ * @group 常量
+ */
 export enum SYSTEM_TYPE {
     RENDER = 'render',
     CAMERA = 'camera',
@@ -117,32 +157,56 @@ export enum SYSTEM_TYPE {
     CLIP_CAP = 'clip-cap',
 }
 
+/**
+ * GPU 功耗偏好（对应 `requestAdapter` 的 `powerPreference`）。
+ * @group 常量
+ */
 export enum GPU_POWER_PREFERENCE {
     HIGH_PERFORMANCE = "high-performance",
     LOW_POWER = "low-power"
 }
 
+/**
+ * 唯一 ID 生成模式（性能优先 / 平衡）。
+ * @group 常量
+ */
 export enum UUID_MODE {
     PERFORMANCE = 'performance',
     BALANCED = 'balanced'
 }
 
+/**
+ * 附件加载操作（进入 RenderPass 时保留或清空）。
+ * @group 常量
+ */
 export enum ATTACHMENT_LOAD_OP {
     LOAD = 'load',
     CLEAR = 'clear',
 }
 
+/**
+ * 附件存储操作（离开 RenderPass 时保留或丢弃）。
+ * @group 常量
+ */
 export enum ATTACHMENT_STORE_OP {
     STORE = 'store',
     DISCARD = 'discard',
 }
 
+/**
+ * WGSL 着色器入口函数名约定（顶点 / 片元 / 计算）。
+ * @group 常量
+ */
 export enum ENTRY_POINT {
     VERTEX = 'vertexMain',
     FRAGMENT = 'fragmentMain',
     COMPUTE = 'computeMain'
 }
 
+/**
+ * 深度比较函数（值与 WebGPU `GPUCompareFunction` 一致）。
+ * @group 常量
+ */
 export enum DEPTH_COMPARE_MODE {
     NEVER = 'never',
     LESS = 'less',
@@ -198,13 +262,25 @@ export enum STENCIL_PASS_MODE {
     TEST_NOT_EQUAL = 'test-not-equal'
 }
 
+/**
+ * 灯光类型（数值写入灯光 UBO，供着色器分支）。
+ * @group 常量
+ */
 export enum LIGHT_TYPE {
+    /** 环境光（无位置/方向，全局常亮） */
     AMBIENT = 0,
+    /** 平行光（方向光，如太阳） */
     DIRECTIONAL = 1,
+    /** 点光源（全向，按距离衰减） */
     POINT = 2,
+    /** 聚光灯（带内外锥角） */
     SPOT = 3
 }
 
+/**
+ * 渲染 Pass 的提交优先级（数值越大越晚执行）。
+ * @group 常量
+ */
 export enum PASS_PRIORITY {
     CLEAR = 0,
     /** GPGPU 作业入队（早于粒子 compute，保证"通用计算产出 → 粒子消费"的顺序） */
@@ -221,13 +297,22 @@ export enum PASS_PRIORITY {
     FINAL = 500,
 }
 
+/** 单帧最大灯光数（编入 WGSL 与 UBO 布局，属编译期上限）。 */
 export const MAX_LIGHTS = 8;
 
+/** 可投射阴影的最大灯光数。 */
 export const MAX_SHADOW_CAST_LIGHTS = 4;
+/** 阴影 cube 贴图的面数（固定 6）。 */
 export const MAX_SHADOW_CUBE_FACES = 6;
+/** 级联阴影的最大级数。 */
 export const MAX_SHADOW_CASCADES = 4;
+/** 阴影纹理层数上限（投射灯数 × 每灯面数）。 */
 export const MAX_SHADOW_TEXTURE_LAYERS = MAX_SHADOW_CAST_LIGHTS * MAX_SHADOW_CUBE_FACES;
 
+/**
+ * 资源类型标识（GPU 资源与部分 CPU 资源，供 ResourceManager 分类管理）。
+ * @group 常量
+ */
 export enum RESOURCE_TYPE {
     BUFFER = 'buffer',
     TEXTURE = 'texture',
@@ -244,6 +329,10 @@ export enum RESOURCE_TYPE {
     MODEL = 'model',
 }
 
+/**
+ * 各渲染 Pass 的名称约定。
+ * @group 常量
+ */
 export enum PASS_NAME {
     CLEAR = 'ClearPass',
     GPGPU = 'GpgpuPass',
@@ -258,8 +347,13 @@ export enum PASS_NAME {
     FINAL_BUILD = 'FinalBuildPass'
 }
 
+/** 循环安全上限（用于防止异常情况下死循环）。 */
 export const SAFE_LOOP = 500;
 
+/**
+ * 材质相关 BindGroup 的组索引（与 WGSL `@group` 一致）。
+ * @group 常量
+ */
 export enum MATERIAL_BIND_GROUP_INDEX {
     CAMERA = 0,
     LIGHT = 1,
@@ -267,6 +361,10 @@ export enum MATERIAL_BIND_GROUP_INDEX {
     MATERIAL = 3,
 }
 
+/**
+ * Transform BindGroup 内的 binding 索引。
+ * @group 常量
+ */
 export enum TRANSFORM_BINDING_INDEX {
     TRANSFORM_MATRIX = 0,
     SKELETON_BONES = 1,
@@ -283,6 +381,10 @@ export enum SKELETON_BINDING_INDEX {
     BONES = 0,
 }
 
+/**
+ * Camera BindGroup（`@group(0)`）内的 binding 索引。
+ * @group 常量
+ */
 export enum CAMERA_BINDING_INDEX {
     VIEW_PROJECTION_MATRIX = 0,
     /**
@@ -295,12 +397,16 @@ export enum CAMERA_BINDING_INDEX {
     OUTPUT = 2,
 }
 
+/**
+ * Light/Environment BindGroup（`@group(1)`）内的 binding 索引。
+ * @group 常量
+ */
 export enum LIGHT_BINDING_INDEX {
     LIGHTS_IN = 0,
     LIGHTS_SHADOW = 1,
     SHADOW_SAMPLER = 2,
     SHADOW_TEXTURE = 3,
-    /** 环境参数 UBO（SH9 + params，160B；ADR-0003 Phase 3） */
+    /** 环境参数 UBO（SH9 + params，160B） */
     ENVIRONMENT = 4,
     /** 预过滤镜面 cube（PMREM mip 链） */
     ENV_SPECULAR = 5,
@@ -348,8 +454,13 @@ export const MAX_LOCAL_CLIP_PLANES = 8;
  *   "不透明物体 → mask → cap → 透明物体"。
  */
 export const CLIP_CAP_MASK_RENDER_ORDER = 1000;
+/** 裁剪封口填充（cap）趟的绘制顺序（模板相等填充，紧随 mask 趟）。 */
 export const CLIP_CAP_FILL_RENDER_ORDER = 1001;
 
+/**
+ * 渲染命令类型（命令队列中的操作码）。
+ * @group 常量
+ */
 export enum RENDER_COMMAND_TYPE {
     BEGIN_RENDER_PASS = 1,
     END_RENDER_PASS = 2,
@@ -370,7 +481,7 @@ export enum RENDER_COMMAND_TYPE {
     /** 缓冲拷贝（回读暂存等；与 compute 一同先于渲染编码） */
     BUFFER_COPY = 16,
     /**
-     * 在当前 RenderPass **内部**画一个全屏三角形（ADR-0003 Phase 6 修复）。
+     * 在当前 RenderPass **内部**画一个全屏三角形。
      *
      * 与 `POST_BLIT` 的区别：不 begin/end RenderPass，只 setPipeline/bindGroup/draw(3)，
      * 因此可以安全地插在「ClearPass 开 pass」与「GeometryPass 加 draw」之间（天空盒）。
@@ -378,23 +489,39 @@ export enum RENDER_COMMAND_TYPE {
     FULLSCREEN_DRAW = 17,
 }
 
+/**
+ * 纹理环绕（寻址）模式。
+ * @group 常量
+ */
 export enum TEXTURE_WRAP_MODE {
     CLAMP_TO_EDGE = "clamp-to-edge",
     REPEAT = "repeat",
     MIRROR_REPEAT = "mirror-repeat"
 }
 
+/**
+ * 纹理过滤模式（最近邻 / 线性）。
+ * @group 常量
+ */
 export enum TEXTURE_FILTER_MODE {
     NEAREST = "nearest",
     LINEAR = "linear",
 }
 
+/**
+ * 纯色占位纹理类型（白色 / 品红 / 默认法线）。
+ * @group 常量
+ */
 export enum SOLID_TEXTURE_TYPE {
     WHITE = 'white',
     MAGENTA = 'magenta',
     NORMAL_DEFAULT = 'normal-default'
 }
 
+/**
+ * 着色器公共保留键（用于模板替换的宏 / 绑定占位符）。
+ * @group 常量
+ */
 export enum SHADER_PUBLIC_RESERVE_KEY {
     BIND_GROUP_CAMERA = 'bindGroupCamera',
     BIND_GROUP_LIGHT = 'bindGroupLight',
@@ -418,7 +545,7 @@ export enum SHADER_PUBLIC_RESERVE_KEY {
     BINDING_LIGHT_LIGHTS_SHADOW = 'bindingLightLightsShadow',
     BINDING_LIGHT_SHADOW_SAMPLER = 'bindingLightShadowSampler',
     BINDING_LIGHT_SHADOW_TEXTURE = 'bindingLightShadowTexture',
-    /** 环境（IBL）绑定：ADR-0003 Phase 3，与灯光同组（group 1 = scene） */
+    /** 环境（IBL）绑定，与灯光同组（group 1 = scene） */
     BINDING_LIGHT_ENVIRONMENT = 'bindingLightEnvironment',
     BINDING_LIGHT_ENV_SPECULAR = 'bindingLightEnvSpecular',
     BINDING_LIGHT_ENV_BRDF_LUT = 'bindingLightEnvBrdfLut',
@@ -430,11 +557,19 @@ export enum SHADER_PUBLIC_RESERVE_KEY {
     MAX_LOCAL_CLIP_PLANE_COUNT = 'maxLocalClipPlaneCount',
 }
 
+/**
+ * 点精灵尺寸模式（屏幕像素恒定 / 透视缩放）。
+ * @group 常量
+ */
 export enum POINT_SIZE_MODE {
     PIXEL = 'pixel',
     PERSPECTIVE = 'perspective'
 }
 
+/**
+ * 图元拓扑（对应 WebGPU `GPUPrimitiveTopology`）。
+ * @group 常量
+ */
 export enum TOPOLOGY {
     POINT_LIST = 'point-list',
     LINE_LIST = 'line-list',
@@ -443,6 +578,10 @@ export enum TOPOLOGY {
     TRIANGLE_STRIP = 'triangle-strip'
 }
 
+/**
+ * cube 贴图的 6 个面索引（对应 WebGPU 的正/负轴顺序）。
+ * @group 常量
+ */
 export enum CUBE_FACE {
     POSITIVE_X = 0,
     NEGATIVE_X = 1,
@@ -452,40 +591,69 @@ export enum CUBE_FACE {
     NEGATIVE_Z = 5,
 }
 
+/** cube 贴图面数（固定 6）。 */
 export const CUBE_FACE_COUNT = 6;
 
+/**
+ * 材质绑定资源种类（UBO / 采样器 / 2D 纹理 / cube 纹理）。
+ * @group 常量
+ */
 export enum MATERIAL_BIND_RESOURCE_KIND {
     UBO, SAMPLER, TEXTURE_2D, TEXTURE_CUBE
 }
 
+/**
+ * 采样器类型（当前仅比较采样器）。
+ * @group 常量
+ */
 export enum SAMPLER_TYPE {
     COMPARISON = 'comparison',
 }
 
+/**
+ * 纹理采样的数据类型（深度 / 浮点）。
+ * @group 常量
+ */
 export enum SAMPLE_TYPE {
     DEPTH = 'depth',
     FLOAT = 'float',
 }
 
+/**
+ * 纹理视图维度（2D / 2D 数组 / cube）。
+ * @group 常量
+ */
 export enum VIEW_DIMENSION {
     TWO_D = '2d',
     TWO_D_ARRAY = '2d-array',
     CUBE = 'cube',
 }
 
+/**
+ * 过滤模式（线性 / 最近邻）。
+ * @group 常量
+ */
 export enum FILTER_MODE {
     LINEAR = 'linear',
     NEAREST = 'nearest',
 }
 
+/**
+ * 寻址模式（当前仅 clamp-to-edge）。
+ * @group 常量
+ */
 export enum ADDRESS_MODE {
     CLAMP_TO_EDGE = 'clamp-to-edge',
 }
 
+/**
+ * GPU 纹理格式。
+ * @group 常量
+ */
 export enum TEXTURE_FORMAT {
     DEPTH_24_PLUS_STENCIL_18 = 'depth24plus-stencil8',
     RGBA_8_UNORM = 'rgba8unorm',
-    /** HDR 场景颜色目标（Phase 3 唯一支持的 HDR 格式） */
+    /** HDR 场景颜色目标 */
     RGBA_16_FLOAT = 'rgba16float',
     /** 32 位浮点单通道（S4：MSAA 深度解析目标，也用于需要「原样深度」的后处理） */
     R32_FLOAT = 'r32float',
@@ -493,6 +661,10 @@ export enum TEXTURE_FORMAT {
     RGBA_32_FLOAT = 'rgba32float',
 }
 
+/**
+ * 顶点属性格式（对应 WebGPU `GPUVertexFormat`）。
+ * @group 常量
+ */
 export enum VERTEX_FORMAT {
     FLOAT32X3 = 'float32x3',
     FLOAT32X2 = 'float32x2',
@@ -502,13 +674,17 @@ export enum VERTEX_FORMAT {
     UINT16X4 = 'uint16x4',
 }
 
+/**
+ * 顶点步进模式（逐顶点 / 逐实例）。
+ * @group 常量
+ */
 export enum VERTEX_STEP_MODE {
     VERTEX = 'vertex',
     INSTANCE = 'instance',
 }
 
 /**
- * 通用网格渲染的顶点 @location 预算（集中登记，避免不同组件互相占位冲突）。
+ * 通用网格渲染的顶点 `@location` 预算（集中登记，避免不同组件互相占位冲突）。
  *
  * 现有占位：
  *   0 位置 / 1 UV / 2 法线 / 3 切线 / 4 骨骼索引 / 5 骨骼权重
@@ -534,18 +710,30 @@ export enum VERTEX_ATTRIBUTE_LOCATION {
     INSTANCE_COLOR = 10,
     /** 每顶点颜色（网格几何体可选属性，占用第 7 个基础槽） */
     VERTEX_COLOR = 11,
-    /** 第二套 UV（ADR-0003 Phase 5：lightmap 采样；占用预留区第一个槽） */
+    /** 第二套 UV（lightmap 采样；占用预留区第一个槽） */
     UV2 = 12,
 }
 
+/**
+ * 存储缓冲的访问模式（当前仅 write-only）。
+ * @group 常量
+ */
 export enum STORAGE_ACCESS {
     WRITE_ONLY = 'write-only',
 }
 
+/**
+ * 动画关键帧插值方式（线性 / 步进 / 三次样条）。
+ * @group 常量
+ */
 export enum ANIMATION_INTERPOLATE {
     LINEAR, STEP, CUBIC_SPLINE
 }
 
+/**
+ * 动画播放循环方式（单次 / 循环 / 往返）。
+ * @group 常量
+ */
 export enum ANIMATION_WRAP {
     ONCE, LOOP, PINGPONG
 }
@@ -566,8 +754,13 @@ export enum ANIMATION_EVENT_TYPE {
     KEYFRAME = 'keyframe',
 }
 
+/** 单实例最大骨骼数（编入蒙皮调色板与着色器上限）。 */
 export const MAX_BONES = 128;
 
+/**
+ * 动画轨道类型（平移 / 旋转 / 缩放）。
+ * @group 常量
+ */
 export enum ANIMATION_TRACK_TYPE {
     TRANSLATION, ROTATION, SCALE,
 }

@@ -2,6 +2,10 @@ import { ShaderLibrary } from './shader-library';
 import { ShaderPreprocessor } from './shader-preprocessor';
 import { ShaderPublic } from './shader-public';
 
+/**
+ * 着色器管理器：编译 / 缓存 GPU 着色器模块（含 WGSL 预处理与公共资源）。
+ * @group 着色器
+ */
 export class ShaderManager {
     private static _initialized = false;
 

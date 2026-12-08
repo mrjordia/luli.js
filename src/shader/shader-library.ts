@@ -77,6 +77,10 @@ import StandardFrag from './standard/fragment.wgsl';
 import ShadowVert from './shadow/vertex.wgsl';
 import ShadowFrag from './shadow/fragment.wgsl';
 
+/**
+ * 着色器库：注册 / 查询命名的 WGSL 着色器源。
+ * @group 着色器
+ */
 export class ShaderLibrary {
   private static readonly _shaders: Map<string, string> = new Map();
 

@@ -35,6 +35,7 @@ export interface SsaoQualityPreset {
  */
 export const MAX_BLUR_RADIUS = 8;
 
+/** SSAO 质量预设（各质量档的采样数 / 半径 / 强度参数）。 */
 export const SSAO_QUALITY_PRESETS: Readonly<Record<SSAO_QUALITY, SsaoQualityPreset>> = {
     [SSAO_QUALITY.LOW]: { resolutionScale: 0.5, radius: 0.4, blurRadius: 2, samples: 12 },
     [SSAO_QUALITY.MEDIUM]: { resolutionScale: 0.5, radius: 0.5, blurRadius: 4, samples: 24 },

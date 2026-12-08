@@ -1,5 +1,6 @@
 import type { AssetDescriptor } from '../asset-types';
 
+/** 资产键生成选项。 */
 export interface AssetKeyOptions {
     /** 相对 URL 的基准目录；默认使用 document.baseURI / location.href */
     baseUrl?: string;

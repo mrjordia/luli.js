@@ -3,6 +3,10 @@ import { AbstractResource } from "./abstract-resource";
 import { RESOURCE_TYPE } from '../../constant';
 import { getGPUDevice } from '../gpu-device-provider';
 
+/**
+ * `GPUBindGroupLayout` 资源封装。
+ * @group 资源
+ */
 export class GPUBindGroupLayoutResource extends AbstractResource {
     public readonly type = RESOURCE_TYPE.BIND_GROUP_LAYOUT;
     public destroyed = false;

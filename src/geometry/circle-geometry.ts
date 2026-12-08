@@ -2,6 +2,10 @@ import { AbstractMeshGeometry, AbstractMeshGeometryConfig } from "./abstract-mes
 import * as Algebra from "../math/algebra";
 import { EPSILON } from "../math/algebra";
 
+/**
+ * 圆盘几何体配置。
+ * @group 几何
+ */
 export interface CircleGeometryConfig extends AbstractMeshGeometryConfig {
     radius: number;
     segments: number;
@@ -9,6 +13,10 @@ export interface CircleGeometryConfig extends AbstractMeshGeometryConfig {
     thetaLength: number;
 }
 
+/**
+ * 圆盘（Circle）几何体（平面圆）。
+ * @group 几何
+ */
 export class CircleGeometry extends AbstractMeshGeometry {
 
     constructor(config: Partial<CircleGeometryConfig> = {}) {

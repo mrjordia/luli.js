@@ -32,7 +32,6 @@ import type { Nullable } from '../../util/nullable';
 export const SKYBOX_UNIFORM_BYTES = 96;
 
 /**
- * 天空盒 Pass（ADR-0003 Phase 4）。
  *
  * - **位置**：清屏之后、几何之前（`PASS_PRIORITY.SKYBOX = 60`）；
  * - **几何**：全屏三角形 + 逆 viewProjection 求方向（不建 cube mesh）；

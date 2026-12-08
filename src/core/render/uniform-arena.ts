@@ -1,7 +1,6 @@
 import { Nullable } from '../../util/nullable';
 
 /**
- * Per-Pass uniform arena（ADR-0002 §22 / Phase C1）。
  *
  * 设计目标（契约 C-U1 / C-U2 / C-U3）：
  *
@@ -91,6 +90,10 @@ export interface UniformArenaOptions {
     warn?: (message: string) => void;
 }
 
+/**
+ * Uniform 参数环形 arena：按帧对齐分配并批量上传 uniform 数据（后处理 / 每 Pass 参数）。
+ * @group 渲染管
+ */
 export class UniformArena {
     private readonly _structFloats: number;
     private readonly _strideFloats: number;

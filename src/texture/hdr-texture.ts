@@ -8,13 +8,16 @@ import { COLOR_SPACE } from '../color/color-space';
 import { ASSET_TYPE } from '../asset/asset-types';
 import type { Asset } from '../asset/asset-types';
 
+/**
+ * HDR 纹理选项（`.hdr` / RGBE，解码为线性 float，默认上传为 `rgba16float`）。
+ * @group 纹理
+ */
 export interface HdrTextureOptions extends TextureCreateOptions {
     /** RGBA 线性浮点数据（长度必须为 `width * height * 4`） */
     data: Float32Array;
 }
 
 /**
- * HDR 浮点纹理（ADR-0003 Phase 1）。
  *
  * 与 `ImageTexture` 的区别：数据源是 `Float32Array`（`.hdr` 解码结果），
  * 走 `queue.writeTexture` 而不是 `copyExternalImageToTexture`；
@@ -22,7 +25,6 @@ export interface HdrTextureOptions extends TextureCreateOptions {
  *
  * 约定：
  * - 恒 `LINEAR_SRGB`（`.hdr` 本身是线性数据，不参与 sRGB 解码）；
- * - 不做 mip：环境贴图的 mip 链由 PMREM（Phase 2）单独生成；
  * - 保留 CPU 侧数据（可选），用于设备丢失后免下载重建。
  */
 export class HdrTexture extends AbstractTexture<HdrTextureOptions> implements Asset {

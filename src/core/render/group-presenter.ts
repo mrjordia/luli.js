@@ -6,20 +6,21 @@ import { RenderCommandQueue } from './render-command-queue';
 import { MultiviewPlan } from './multiview-plan';
 
 /**
- * 组级 Presenter（Multiview Phase 2）。
  *
  * 把「共享 HDR 组的最终输出」从视口的 Pass 管线中拿出来，改由组统一执行：
  *
  * - 不再是某个视口 `OutputPass` 的副作用；
  * - 自带独立命令队列与 `OutputPass` 实例，不受视口 Pass 列表增删/重排影响；
  * - 由 `Engine` 在组内**最后一个参与者**提交之后调用，
- *   保证绘制顺序与 Phase F 完全一致（其他视口若在其后提交，仍会覆盖在上面）。
  *
  * 承担输出参数的视口由 `plan.presentOwnerId` 指定（组内第一个参与者），
  * 与「执行时机」解耦：`plan.presentAfterViewportId` 决定何时执行。
+ * @group 渲染管
  */
 export class GroupPresenter {
+    /** 组级输出 Pass（惰性创建，独立于视口 Pass 列表）。 */
     private _pass: Nullable<OutputPass> = null;
+    /** 组级输出命令队列（绑定的视口变化时重建）。 */
     private _queue: Nullable<RenderCommandQueue> = null;
     /** 队列绑定的视口 id（Presenter 变更时重建队列） */
     private _queueViewportId: string | null = null;
@@ -39,6 +40,9 @@ export class GroupPresenter {
     /**
      * 执行组级最终输出。
      *
+     * @param renderer 渲染器
+     * @param plan 多视口计划（决定是否共享、Presenter 与执行时机）
+     * @param viewports 组内视口列表
      * @returns 是否真正执行了输出
      */
     public present(
@@ -68,6 +72,7 @@ export class GroupPresenter {
         return true;
     }
 
+    /** 选择承担输出参数的 Presenter 视口（计划指定失效时退化为组内任一启用参与者）。 */
     private findPresenter(
         plan: MultiviewPlan,
         viewports: readonly Viewport[]
@@ -83,6 +88,7 @@ export class GroupPresenter {
         return null;
     }
 
+    /** 销毁组级输出 Pass 与队列。 */
     public destroy(): void {
         this._pass?.destroy();
         this._pass = null;
@@ -91,11 +97,13 @@ export class GroupPresenter {
         this._presentedThisFrame = false;
     }
 
+    /** 惰性创建组级输出 Pass。 */
     private _ensurePass(): OutputPass {
         if (!this._pass) this._pass = new OutputPass();
         return this._pass;
     }
 
+    /** 取绑定到指定视口的命令队列（视口变化时重建）。 */
     private _ensureQueue(viewport: Viewport): RenderCommandQueue {
         if (!this._queue || this._queueViewportId !== viewport.id) {
             this._queue = new RenderCommandQueue(viewport);

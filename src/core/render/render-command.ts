@@ -9,6 +9,10 @@ import { RenderTarget } from "../render-target";
 import { Matrix44 } from "../../math/matrix44";
 import { Nullable } from "../../util/nullable";
 
+/**
+ * RenderPass 描述：颜色 / 深度模板附件、加载存储操作、视口矩形与深度状态。
+ * @group 渲染管
+ */
 export interface RenderPassDesc {
     renderTarget: Nullable<RenderTarget>;
     colorLoadOp: ATTACHMENT_LOAD_OP;
@@ -32,6 +36,10 @@ export interface RenderPassDesc {
     depthStencilView: Nullable<GPUTextureView>
 }
 
+/**
+ * 绘制命令：几何 + 材质 + 变换 + 相机 / 灯光系统，供队列排序后编码为 draw。
+ * @group 渲染管
+ */
 export interface DrawCommand {
     type: RENDER_COMMAND_TYPE.DRAW | RENDER_COMMAND_TYPE.DRAW_INDEXED;
     passPriority: PASS_PRIORITY;
@@ -52,6 +60,10 @@ export interface DrawCommand {
     worldMatrix: Matrix44;
 }
 
+/**
+ * RenderPass 控制命令（开始 / 结束 / 深度清屏）。
+ * @group 渲染管
+ */
 export interface RenderPassControlCommand {
     type: RENDER_COMMAND_TYPE.BEGIN_RENDER_PASS | RENDER_COMMAND_TYPE.END_RENDER_PASS | RENDER_COMMAND_TYPE.CLEAR_DEPTH;
     passPriority: PASS_PRIORITY;
@@ -60,6 +72,10 @@ export interface RenderPassControlCommand {
     isOfflinePass?: boolean;
 }
 
+/**
+ * Blit 命令（后处理 / 屏幕拷贝）：把源纹理绘制到目标视图。
+ * @group 渲染管
+ */
 export interface BlitCommand {
     type: RENDER_COMMAND_TYPE.POST_BLIT | RENDER_COMMAND_TYPE.COPY_SCREEN;
     passPriority: PASS_PRIORITY;
@@ -81,19 +97,21 @@ export interface BlitCommand {
     /**
      * 动态偏移（`hasDynamicOffset` 的绑定）。
      *
-     * 用于 `UniformArena` 的每 Pass 槽位：同一 bind group layout + 同一 buffer，
-     * 通过不同偏移区分不同 Pass 的参数（ADR-0002 §22 / Phase C2）。
+     * 用于 `UniformArena` 的每 Pass 槽位：同一 bind group layout + 同一 buffer
      */
     dynamicOffsets?: number[];
 }
 
+/**
+ * 绑定管线命令（原始命令）。
+ * @group 渲染管
+ */
 export interface BindPipelineCommand {
     type: RENDER_COMMAND_TYPE.BIND_PIPELINE;
     pipeline: GPURenderPipeline;
 }
 
 /**
- * 在当前 RenderPass 内部画全屏三角形（ADR-0003 Phase 6 修复）。
  *
  * 与 `BlitCommand`（POST_BLIT）的关键差异：**不接管 pass 生命周期**。
  * `POST_BLIT` 会 `currentPass.end()` 后自开一个无深度的 pass，若插在
@@ -115,6 +133,10 @@ export interface FullscreenDrawCommand {
     viewportH?: number;
 }
 
+/**
+ * 绑定 BindGroup 命令（原始命令，支持动态偏移）。
+ * @group 渲染管
+ */
 export interface BindGroupCommand {
     type: RENDER_COMMAND_TYPE.BIND_GROUP;
     bindGroup: GPUBindGroup;
@@ -122,6 +144,10 @@ export interface BindGroupCommand {
     dynamicOffsets: number[];
 }
 
+/**
+ * 设置顶点缓冲命令（原始命令）。
+ * @group 渲染管
+ */
 export interface SetVertexBufferCommand {
     type: RENDER_COMMAND_TYPE.SET_VERTEX_BUFFER;
     buffer: GPUBuffer;
@@ -130,6 +156,10 @@ export interface SetVertexBufferCommand {
     slot: number;
 }
 
+/**
+ * 设置索引缓冲命令（原始命令）。
+ * @group 渲染管
+ */
 export interface SetIndexBufferCommand {
     type: RENDER_COMMAND_TYPE.SET_INDEX_BUFFER;
     buffer: GPUBuffer;
@@ -138,6 +168,10 @@ export interface SetIndexBufferCommand {
     size?: number;
 }
 
+/**
+ * 底层非索引 draw 命令。
+ * @group 渲染管
+ */
 export interface DrawRawCommand {
     type: RENDER_COMMAND_TYPE.DRAW_RAW;
     vertexCount: number;
@@ -146,6 +180,10 @@ export interface DrawRawCommand {
     firstInstance: number;
 }
 
+/**
+ * 底层索引 draw 命令。
+ * @group 渲染管
+ */
 export interface DrawIndexedRawCommand {
     type: RENDER_COMMAND_TYPE.DRAW_INDEXED_RAW;
     indexCount: number;
@@ -155,6 +193,10 @@ export interface DrawIndexedRawCommand {
     firstInstance: number;
 }
 
+/**
+ * 阴影绘制命令（阴影 Pass 使用，绑定阴影管线与骨骼调色板）。
+ * @group 渲染管
+ */
 export interface ShadowDrawCommand {
     type: RENDER_COMMAND_TYPE.SHADOW_DRAW;
     pipeline: GPURenderPipeline;
@@ -212,10 +254,15 @@ export interface BufferCopyCommand {
     viewport: Viewport;
 }
 
+/** 渲染命令的联合类型（命令队列可混合装填的各类命令）。 */
 export type RenderCommand = DrawCommand | RenderPassControlCommand | BlitCommand | FullscreenDrawCommand | BindPipelineCommand |
     BindGroupCommand | SetVertexBufferCommand | SetIndexBufferCommand | DrawRawCommand | DrawIndexedRawCommand |
     ShadowDrawCommand | ComputeDispatchCommand | BufferCopyCommand;
 
+/**
+ * 单帧渲染统计（draw call / 三角形数 / Pass 数 / 管线与 RT 切换 / 计算与拷贝次数）。
+ * @group 渲染管
+ */
 export class RenderFrameStats {
     public drawCall = 0;
     public indexedDrawCall = 0;

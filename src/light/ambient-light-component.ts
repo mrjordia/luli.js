@@ -1,6 +1,13 @@
 import { LIGHT_TYPE } from '../constant';
 import { AbstractLightComponent } from './abstract-light-component';
 
+/**
+ * 环境光组件：无位置 / 方向的全局常亮光。
+ *
+ * @remarks
+ * 始终不投射阴影（`castShadow` 恒为 `false`）。
+ * @group 灯光
+ */
 export class AmbientLightComponent extends AbstractLightComponent {
     public lightType: LIGHT_TYPE = LIGHT_TYPE.AMBIENT;
 
@@ -8,6 +15,7 @@ export class AmbientLightComponent extends AbstractLightComponent {
         return false;
     }
 
+    /** 写入环境光数据（颜色 + 强度 + 位置，无方向）。 */
     public getLightData(out: Float32Array, offset: number, linearizeColor = false): void {
         this.writeColor(out, offset, linearizeColor);
         out[offset + 3] = this.intensity;

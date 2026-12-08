@@ -24,6 +24,10 @@ import * as Algebra from '../../math/algebra';
  * 只有整个影响力球都在视锥外才能安全排除。
  */
 
+/**
+ * 灯预算选择的输入。
+ * @group 系统
+ */
 export interface LightSelectionOptions {
     /** 本帧收集到的全部灯（`LightSystem.currentLights`） */
     lights: ReadonlyArray<AbstractLightComponent>;
@@ -51,7 +55,10 @@ const _probeSphere = new Sphere(0, 0, 0, 1);
 
 /**
  * 把选中的灯写入 `out`（复用数组，不返回新数组）。
+ * @param options 选择输入（灯列表 / 相机 / 视锥 / 预算 / 迟滞）
+ * @param out 输出数组（会被清空并填充选中的灯）
  * @returns 被丢弃的灯数量（包含视锥粗筛淘汰与预算溢出）
+ * @group 系统
  */
 export function selectLights(options: LightSelectionOptions, out: AbstractLightComponent[]): number {
     out.length = 0;

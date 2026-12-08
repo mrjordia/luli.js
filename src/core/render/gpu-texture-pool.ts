@@ -1,6 +1,10 @@
 import { GPUTextureResource } from '../resource/gpu-texture-resource';
 import { ResourceManager } from '../resource/resource-manager';
 
+/**
+ * GPU 纹理池：按描述符（尺寸/格式/采样数/usage）复用并回收 GPUTexture，降低频繁创建 / 销毁开销。
+ * @group 渲染管
+ */
 export class GPUTexturePool {
   private static _instance: GPUTexturePool;
 

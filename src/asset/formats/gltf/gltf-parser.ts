@@ -21,6 +21,7 @@ import {
 } from './gltf-asset';
 import { AnimationClipResource, SkeletonResource } from './gltf-resources';
 
+/** glTF 解析器选项。 */
 export interface GltfParserOptions {
     /** 自定义 fetch，便于测试或接入资源系统 */
     fetch?: GltfFetch;

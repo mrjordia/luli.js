@@ -10,7 +10,6 @@ import { UniformSlot } from '../core/render/uniform-arena';
 import { Nullable } from '../util/nullable';
 
 /**
- * 以**深度纹理**为输入的全屏 Pass 共享资源（ADR-0002 §22 / Phase C3；§26 扩展额外纹理）。
  *
  * | binding | 内容 |
  * |---|---|
@@ -21,6 +20,7 @@ import { Nullable } from '../util/nullable';
  *
  * 与 `PostPassUniforms` 的差异在 binding 0 的类型与额外纹理的起始位置；
  * uniform 同样由 `UniformArena` 的每 Pass 槽位提供。
+ * @group 特效
  */
 export class PostDepthResources {
     public static readonly SRC_BINDING = 0;
@@ -71,10 +71,15 @@ export class PostDepthResources {
         this._shaderPublic = new ShaderPublic(...entries);
     }
 
+    /** 着色器名。 */
     public get shaderKey(): string {
         return this._shaderKey;
     }
 
+    /**
+     * 准备资源并按键与目标格式惰性创建管线。
+     * @param format 目标纹理格式
+     */
     public prepare(format: GPUTextureFormat): void {
         this._ensureResources();
         if (this._pipelines.has(format)) return;
@@ -95,13 +100,26 @@ export class PostDepthResources {
         }));
     }
 
+    /**
+     * 取指定格式的输出管线（须先 `prepare`）。
+     * @param format 目标纹理格式
+     * @returns 渲染管线
+     * @throws 未 prepare 该格式时抛出
+     */
     public pipeline(format: GPUTextureFormat): GPURenderPipeline {
         const res = this._pipelines.get(format);
         if (!res) throw new Error(`[PostChain] pipeline 未准备：${this._shaderKey} (${format})`);
         return res.pipeline;
     }
 
-    /** 为深度 Pass 的槽位创建 bind group。 */
+    /**
+     * 为深度 Pass 的槽位创建 bind group。
+     * @param depthView 深度纹理视图（binding 0）
+     * @param extraViews 额外纹理视图（binding 3 起）
+     * @param uniformBuffer uniform arena 的底层 buffer
+     * @param slot 本 Pass 的 uniform 槽位
+     * @returns bindGroup 与 dynamicOffsets
+     */
     public bind(
         depthView: GPUTextureView,
         extraViews: GPUTextureView[],
@@ -142,6 +160,7 @@ export class PostDepthResources {
         };
     }
 
+    /** 兜底 uniform buffer（arena 溢出 / 无 buffer 时使用，写入槽位数据）。 */
     private _ensureFallbackBuffer(slot: UniformSlot): GPUBuffer {
         const device = getGPUDevice();
         if (!this._fallbackBuffer) {
@@ -155,6 +174,7 @@ export class PostDepthResources {
         return this._fallbackBuffer;
     }
 
+    /** 惰性创建采样器与 BindGroup 布局（按 multisampled / float 深度决定 binding 0 类型）。 */
     private _ensureResources(): void {
         if (this._layoutRes) return;
         this._samplerRes = new GPUSamplerResource({
@@ -193,6 +213,7 @@ export class PostDepthResources {
         });
     }
 
+    /** 释放采样器、BindGroup 布局、全部管线与兜底 buffer。 */
     public destroy(): void {
         if (this._samplerRes) ResourceManager.instance.release(this._samplerRes);
         if (this._layoutRes) ResourceManager.instance.release(this._layoutRes);

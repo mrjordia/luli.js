@@ -25,6 +25,10 @@ export const INSTANCE_SHADER_KEYS = {
     COLOR: 'instanceColor',
 } as const;
 
+/**
+ * 实例缓冲配置（容量 / 步进布局等）。
+ * @group 几何
+ */
 export interface InstanceBufferConfig {
     /** 初始容量（实例数），按 2 倍增长；默认 64，最小 1 */
     capacity?: number;

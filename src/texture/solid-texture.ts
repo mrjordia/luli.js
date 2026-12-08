@@ -5,10 +5,18 @@ import { TextureCreateOptions } from "./texture-options";
 import { SOLID_TEXTURE_TYPE, TEXTURE_FILTER_MODE, TEXTURE_FORMAT, TEXTURE_WRAP_MODE } from "../constant";
 import { COLOR_SPACE } from '../color/color-space';
 
+/**
+ * 纯色纹理选项。
+ * @group 纹理
+ */
 export interface SolidTextureOptions extends TextureCreateOptions {
     pixelData: Uint8Array
 }
 
+/**
+ * 纯色纹理（1×1 占位，如白 / 品红 / 默认法线）。
+ * @group 纹理
+ */
 export class SolidTexture extends AbstractTexture<SolidTextureOptions> {
     public readonly solidType: SOLID_TEXTURE_TYPE;
 

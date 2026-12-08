@@ -11,10 +11,18 @@ import type { ImageTextureSource } from "./image-source";
 import { TEXTURE_FILTER_MODE, TEXTURE_FORMAT, TEXTURE_WRAP_MODE } from "../constant";
 import { COLOR_SPACE } from '../color/color-space';
 
+/**
+ * 图片纹理选项。
+ * @group 纹理
+ */
 export interface ImageTextureOptions extends TextureCreateOptions {
     bitmap: ImageBitmap
 }
 
+/**
+ * 图片纹理（以 `HTMLImageElement` / `ImageBitmap` 为源，实现 {@link Asset} 以接入资产引用计数）。
+ * @group 纹理
+ */
 export class ImageTexture extends AbstractTexture<ImageTextureOptions> implements Asset {
     public assetKey = '';
     public readonly assetType = ASSET_TYPE.IMAGE;

@@ -6,19 +6,26 @@ import type { COLOR_SPACE } from '../color/color-space';
 import type { Environment } from '../environment/environment';
 import type { AbstractTexture } from '../texture/abstract-texture';
 
+/**
+ * 雾配置。
+ * @group 场景实体
+ */
 export interface FogConfig {
+    /** 雾类型（线性 / 指数 / 经典指数） */
     type: FOG_TYPE;
+    /** 雾颜色（`0xRRGGBB`） */
     color: number;
     /** 雾色输入空间；默认 SRGB（新管线转换为线性）。 */
     colorSpace?: COLOR_SPACE;
+    /** 线性雾的近端距离（`type = LINEAR` 时使用） */
     near: Nullable<number>;
+    /** 线性雾的远端距离（`type = LINEAR` 时使用） */
     far: Nullable<number>;
+    /** 指数雾的密度（`EXPONENTIAL` / `EXPONENTIAL_CLASSIC` 时使用） */
     density: Nullable<number>;
 }
 
 /**
- * 天空盒来源（ADR-0003 Phase 4）。
- *
  * - `environment`：用 `scene.config.environment.specularCube`（mip0 = 原始 equirect→cube）；
  * - `cube`：直接用给定的立方体贴图。
  *
@@ -29,7 +36,12 @@ export type SceneBackground =
     | { type: 'environment' }
     | { type: 'cube'; texture: AbstractTexture };
 
+/**
+ * 场景配置。
+ * @group 场景实体
+ */
 export interface SceneConfig {
+    /** 雾配置；null 表示无雾 */
     fog: Nullable<FogConfig>;
     /**
      * 全局环境（IBL，ADR-0003）：`null` = 不启用（既有示例零变化）。
@@ -48,6 +60,22 @@ export interface SceneConfig {
     environmentRotation?: number;
 }
 
+/**
+ * 场景：实体树的根容器，并持有全局配置（雾 / 环境 IBL / 天空盒）。
+ *
+ * @remarks
+ * 通过 {@link Scene.add}/{@link Scene.remove} 管理根实体，{@link Scene.queryEntities} 支持按名称 / 组件检索。
+ * 结构变化（实体 / 组件增删）会自增 `revision`，供按结构建缓存的消费者（如空间索引）判断是否重建。
+ * 空间索引为 opt-in，见 {@link Scene.createSpatialIndex}。
+ *
+ * @example
+ * ```ts
+ * const scene = new Scene({ fog: { type: FOG_TYPE.LINEAR, color: 0x000000, near: 10, far: 100, density: null } });
+ * const root = new Entity('root');
+ * scene.add(root);
+ * ```
+ * @group 场景实体
+ */
 export class Scene {
     public config: Required<SceneConfig>;
     private _rootEntities: Entity[] = [];

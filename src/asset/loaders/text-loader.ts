@@ -5,6 +5,7 @@ import type { AssetCreateContext } from '../asset-loader';
 import { TextAsset } from '../assets/text-asset';
 import { AbstractAssetLoader, AbstractAssetLoaderConfig } from './abstract-asset-loader';
 
+/** 文本加载器配置。 */
 export interface TextLoaderConfig extends AbstractAssetLoaderConfig {
     /** TextDecoder 编码，默认 utf-8 */
     encoding?: string;

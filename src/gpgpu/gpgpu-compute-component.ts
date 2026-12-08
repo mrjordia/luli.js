@@ -3,6 +3,7 @@ import { Component } from '../core/component';
 import type { RenderCommandQueue } from '../core/render/render-command-queue';
 import type { GpgpuRunner } from './gpgpu-runner';
 
+/** GPGPU 计算组件配置。 */
 export interface GpgpuComputeComponentConfig {
     name?: string;
     /** 由组件驱动的运行器 */

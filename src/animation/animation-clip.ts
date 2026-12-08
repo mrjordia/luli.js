@@ -7,6 +7,10 @@ import {
     animationTrackTypeForProperty,
 } from './animation-target';
 
+/**
+ * 关键帧事件（在动画指定时间触发）。
+ * @group 动画
+ */
 export interface AnimationKeyframeEvent {
     name: string;
     time: number;

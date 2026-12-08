@@ -4,6 +4,7 @@ import type { GpgpuJobConfig } from './gpgpu-job';
 import { GpgpuReadback } from './gpgpu-readback';
 import type { GpgpuReadbackConfig } from './gpgpu-readback';
 
+/** GPGPU 运行器配置。 */
 export interface GpgpuRunnerConfig {
     /** 调试标签 */
     name?: string;

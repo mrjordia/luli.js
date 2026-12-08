@@ -2,6 +2,10 @@ import * as Algebra from "../math/algebra";
 import { EPSILON } from "../math/algebra";
 import { AbstractMeshGeometry, AbstractMeshGeometryConfig } from "./abstract-mesh-geometry";
 
+/**
+ * 平面几何体配置。
+ * @group 几何
+ */
 export interface PlaneGeometryConfig extends AbstractMeshGeometryConfig {
     width: number;
     height: number;
@@ -9,6 +13,10 @@ export interface PlaneGeometryConfig extends AbstractMeshGeometryConfig {
     heightSegments: number;
 }
 
+/**
+ * 平面（Plane）几何体。
+ * @group 几何
+ */
 export class PlaneGeometry extends AbstractMeshGeometry {
 
     constructor(config: Partial<PlaneGeometryConfig> = {}) {

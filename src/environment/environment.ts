@@ -14,6 +14,7 @@ export interface EquirectSource {
     data: Float32Array;
 }
 
+/** 环境（IBL）构建选项。 */
 export interface EnvironmentBuildOptions {
     /** specular cube 面尺寸（默认 64；128 会明显拉长 CPU 预过滤时间） */
     faceSize?: number;

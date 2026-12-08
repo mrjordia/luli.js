@@ -6,6 +6,7 @@ import {
 } from '../../../geometry/abstract-mesh-geometry';
 import { SkinnedMeshGeometry } from '../../../geometry/skinned-mesh-geometry';
 
+/** glTF 网格几何体配置。 */
 export interface GltfMeshGeometryConfig extends AbstractMeshGeometryConfig {
     positions: Float32Array;
     normals: Float32Array;
@@ -15,6 +16,7 @@ export interface GltfMeshGeometryConfig extends AbstractMeshGeometryConfig {
     morphTargets?: MorphTargetData[];
 }
 
+/** glTF 蒙皮网格几何体配置。 */
 export interface GltfSkinnedMeshGeometryConfig extends GltfMeshGeometryConfig {
     boneIndices: Uint8Array | Uint16Array;
     boneWeights: Float32Array;

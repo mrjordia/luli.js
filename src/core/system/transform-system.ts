@@ -52,6 +52,10 @@ export function updateWorldMatrices(entities: Entity[], delta = 0): void {
     }
 }
 
+/**
+ * 变换系统：每帧自根到叶更新实体世界矩阵（并向上传播"本地未变则跳过"的优化）。
+ * @group 系统
+ */
 export class TransformSystem extends AbstractSystem {
 
     public readonly type = SYSTEM_TYPE.TRANSFORM;

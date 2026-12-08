@@ -13,13 +13,16 @@ import { COLOR_SPACE } from '../color/color-space';
 import { ASSET_TYPE } from '../asset/asset-types';
 import type { Asset } from '../asset/asset-types';
 
+/**
+ * HDR 立方体贴图选项。
+ * @group 纹理
+ */
 export interface HdrCubeTextureOptions extends AbstractCubeTextureOptions {
     /** `faces[mip][face]`，每层 RGBA 线性 float，尺寸 `faceSize >> mip` */
     faces: Float32Array[][];
 }
 
 /**
- * HDR 立方体贴图（ADR-0003 Phase 2）：承载 PMREM 预过滤结果。
  *
  * - 格式默认 `rgba16float`（可过滤、显存友好），可选 `rgba32float`；
  * - mip 数**由数据决定**（`faces.length`），因为 PMREM 的 mip 是 GGX 预过滤而不是普通降采样；

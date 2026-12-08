@@ -8,6 +8,7 @@ import * as Algebra from '../../../math/algebra';
 import { GltfAccessorReader } from './gltf-accessor';
 import { GLTF_ACCESSOR_TYPE, GltfNode, GltfRoot, GltfSkin } from './gltf-types';
 
+/** glTF 骨骼构建选项。 */
 export interface GltfSkeletonBuildOptions {
     /** 最大骨骼数量，默认 MAX_BONES；内部不会超过 MAX_BONES */
     maxBones?: number;
@@ -19,6 +20,7 @@ export interface GltfSkeletonBuildOptions {
     meshNodeIndex?: number;
 }
 
+/** glTF 骨骼构建结果。 */
 export interface GltfSkeletonBuildResult {
     skinIndex: number;
     skeleton: Skeleton;

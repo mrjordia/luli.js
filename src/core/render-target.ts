@@ -8,13 +8,22 @@ import { TextureManager } from '../texture/texture-manager';
 import { TEXTURE_FORMAT } from '../constant';
 import { COLOR_SPACE } from '../color/color-space';
 
+/**
+ * 渲染目标配置。
+ * @group 引擎
+ */
 export interface RenderTargetConfig {
+    /** 目标宽度（像素） */
     width: number;
+    /** 目标高度（像素） */
     height: number;
+    /** 颜色格式，默认取 Canvas 首选格式 */
     format?: GPUTextureFormat;
     /** 颜色空间；rgba16float 默认线性，其他格式默认 sRGB。 */
     colorSpace?: COLOR_SPACE;
+    /** 是否启用深度/模板，默认 true */
     depthEnabled?: boolean;
+    /** 深度/模板格式，默认 `depth24plus-stencil8` */
     depthStencilFormat?: GPUTextureFormat;
     /**
      * 深度纹理是否可用于**采样**（`TEXTURE_BINDING`），默认 `true`。
@@ -23,10 +32,20 @@ export interface RenderTargetConfig {
      * 「仅作渲染附件」的精简用法（此时 `depthTextureView` 返回 null）。
      */
     depthTextureBinding?: boolean;
+    /** 颜色附件采样数（MSAA），默认 1 */
     sampleCount?: number;
+    /** 颜色纹理 usage，默认 `RENDER_ATTACHMENT | TEXTURE_BINDING` */
     usage?: GPUTextureUsageFlags;
 }
 
+/**
+ * 渲染目标（离屏渲染目标）：持有颜色纹理、可选的深度/模板与多重采样纹理。
+ *
+ * @remarks
+ * 支持 HDR（rgba16float）、MSAA，以及可采样的深度纹理（供 SSAO 等后处理读取）。
+ * `resize` 会向 {@link GPUTexturePool} 归还并重取纹理以复用显存；`destroy` 释放全部资源。
+ * @group 引擎
+ */
 export class RenderTarget implements DestroyableResource {
     public readonly id = UUIDGenerator.generate();
 
@@ -283,6 +302,12 @@ export class RenderTarget implements DestroyableResource {
 
 }
 
+/**
+ * 判断值是否为 {@link RenderTarget} 实例。
+ * @param value 待判定值
+ * @returns 若为渲染目标实例返回 `true`
+ * @group 引擎
+ */
 export function isRenderTarget(value: unknown): value is RenderTarget {
     return value instanceof RenderTarget;
 }

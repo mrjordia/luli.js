@@ -37,7 +37,6 @@ import { RENDER_STATS_TYPE } from '../render/render-stats';
 import { selectLights } from './light-selection';
 
 /**
- * 光照系统需要的最小环境信息（ADR-0003 Phase 3）。
  *
  * 用结构化接口而不是直接依赖 `Environment` 类，避免 core → environment 的强耦合；
  * `Environment` 天然满足该结构。
@@ -51,6 +50,10 @@ export interface EnvironmentBinding {
     mipCount: number;
 }
 
+/**
+ * 方向光级联阴影的投射实体绑定点。
+ * @group 系统
+ */
 export interface DirShadowEntity {
     viewProj: Matrix44;
     shadowBias: number;
@@ -60,6 +63,10 @@ export interface DirShadowEntity {
     cascadeSplits: number[];
 }
 
+/**
+ * 灯光系统：收集、排序、打包灯光与环境（IBL）数据并上传 UBO，并做灯光预算选择。
+ * @group 系统
+ */
 export class LightSystem extends AbstractSystem {
     public readonly type = SYSTEM_TYPE.LIGHT;
     public readonly priority = SYSTEM_PRIORITY.LIGHT;
@@ -83,7 +90,6 @@ export class LightSystem extends AbstractSystem {
     /** 按层视图缓存，避免每帧 createView */
     private _shadowLayerViews: GPUTextureView[] = [];
 
-    // ---------- 环境 / IBL（ADR-0003 Phase 3） ----------
     /** 环境参数 UBO：9 × vec4（SH9）+ params */
     private _envBufferResource: Nullable<GPUBufferResource> = null;
     private readonly _envUniformData = new Float32Array(ENVIRONMENT_UNIFORM_BYTES / 4);
@@ -215,7 +221,6 @@ export class LightSystem extends AbstractSystem {
                         viewDimension: VIEW_DIMENSION.TWO_D_ARRAY, sampleType: SAMPLE_TYPE.DEPTH
                     }
                 },
-                // 环境 / IBL（ADR-0003 Phase 3）：与灯光同组，避免新增第 5 个 bind group
                 { binding: LIGHT_BINDING_INDEX.ENVIRONMENT, visibility: GPUShaderStage.FRAGMENT, buffer: { type: BUFFER_TYPE.UNIFORM } },
                 {
                     binding: LIGHT_BINDING_INDEX.ENV_SPECULAR, visibility: GPUShaderStage.FRAGMENT,
@@ -385,7 +390,6 @@ export class LightSystem extends AbstractSystem {
     }
 
     /**
-     * 设置本视口的环境（ADR-0003 Phase 3）。
      *
      * - `environment` 为 null 时回落到 1×1 占位 + `flags = 0`（材质侧 `USE_IBL` 会得到 0 贡献）；
      * - `lut` 通常是 `EnvironmentRegistry.instance.getBrdfLut()`（全局单例）。

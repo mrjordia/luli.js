@@ -1,0 +1,82 @@
+[**luli.js API文档**](../../README.md)
+
+***
+
+[luli.js API文档](../../modules.md) / math/algebra
+
+# math/algebra
+
+## Type Aliases
+
+- [Element3](type-aliases/Element3.md)
+- [Element4](type-aliases/Element4.md)
+- [Element6](type-aliases/Element6.md)
+
+## Variables
+
+- [D2R](variables/D2R.md)
+- [EPSILON](variables/EPSILON.md)
+- [R2D](variables/R2D.md)
+
+## 数学
+
+- [Add](functions/Add.md)
+- [AngleTo](functions/AngleTo.md)
+- [AxisAngleToMat33](functions/AxisAngleToMat33.md)
+- [AxisAngleToQuat](functions/AxisAngleToQuat.md)
+- [ComposeMat33AndTranslation](functions/ComposeMat33AndTranslation.md)
+- [ComposeMat44](functions/ComposeMat44.md)
+- [Conjugate](functions/Conjugate.md)
+- [Copy](functions/Copy.md)
+- [Cross](functions/Cross.md)
+- [DecomposeMat44](functions/DecomposeMat44.md)
+- [Distance](functions/Distance.md)
+- [DistanceSq](functions/DistanceSq.md)
+- [DivideScalar](functions/DivideScalar.md)
+- [Dot](functions/Dot.md)
+- [Equals](functions/Equals.md)
+- [ExtractMat33](functions/ExtractMat33.md)
+- [FrustumFromViewProjection](functions/FrustumFromViewProjection.md)
+- [IdentityMat44](functions/IdentityMat44.md)
+- [IdentityQuat](functions/IdentityQuat.md)
+- [InverseQuat](functions/InverseQuat.md)
+- [InvertAffine](functions/InvertAffine.md)
+- [InvertMat33](functions/InvertMat33.md)
+- [InvertMat44](functions/InvertMat44.md)
+- [Length](functions/Length.md)
+- [LengthSq](functions/LengthSq.md)
+- [Lerp](functions/Lerp.md)
+- [LookAtMat44](functions/LookAtMat44.md)
+- [MakeOrtho](functions/MakeOrtho.md)
+- [MakePerspective](functions/MakePerspective.md)
+- [Mat33ToQuat](functions/Mat33ToQuat.md)
+- [MultiplyMat33](functions/MultiplyMat33.md)
+- [MultiplyMat44](functions/MultiplyMat44.md)
+- [MultiplyQuat](functions/MultiplyQuat.md)
+- [MultiplyScalar](functions/MultiplyScalar.md)
+- [Normalize](functions/Normalize.md)
+- [Normalized](functions/Normalized.md)
+- [ProjectVecOnPlane](functions/ProjectVecOnPlane.md)
+- [ProjectVecOnVec](functions/ProjectVecOnVec.md)
+- [QuatToMat33](functions/QuatToMat33.md)
+- [Reflect](functions/Reflect.md)
+- [RotateVecByQuat](functions/RotateVecByQuat.md)
+- [ScalingToMat44](functions/ScalingToMat44.md)
+- [Set16](functions/Set16.md)
+- [Set2](functions/Set2.md)
+- [Set3](functions/Set3.md)
+- [Set4](functions/Set4.md)
+- [Set6](functions/Set6.md)
+- [Set9](functions/Set9.md)
+- [SlerpQuat](functions/SlerpQuat.md)
+- [Sub](functions/Sub.md)
+- [TransformSphereByMat44](functions/TransformSphereByMat44.md)
+- [TransformVecByMat33](functions/TransformVecByMat33.md)
+- [TransformVecByMat44](functions/TransformVecByMat44.md)
+- [TranslationToMat44](functions/TranslationToMat44.md)
+- [TransposeMat33](functions/TransposeMat33.md)
+- [TransposeMat44](functions/TransposeMat44.md)
+- [UnitVecToQuat](functions/UnitVecToQuat.md)
+- [YawPitchRollToMat33](functions/YawPitchRollToMat33.md)
+- [YawPitchRollToQuat](functions/YawPitchRollToQuat.md)
+- [Zero](functions/Zero.md)

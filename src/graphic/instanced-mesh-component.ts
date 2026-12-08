@@ -12,6 +12,7 @@ import { Color4 } from '../math/color4';
 import * as Algebra from '../math/algebra';
 import { COLOR_SPACE } from '../color/color-space';
 
+/** 实例化网格组件配置。 */
 export interface InstancedMeshComponentConfig extends GraphicComponentConfig {
     /** 初始实例容量（按 2 倍自动增长），默认 64 */
     capacity?: number;

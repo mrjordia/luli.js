@@ -1,5 +1,4 @@
 /**
- * BRDF LUT（split-sum 的 DFG 项，ADR-0003 Phase 2 / 决策 D2）。
  *
  * 纯 CPU 积分：`G_Vis` 与菲涅尔项的经验表，供材质做镜面 IBL：
  *
@@ -12,8 +11,7 @@
  * 采样坐标 `x = NdotV`、`y = roughness`。
  *
  * > 为什么是 `rgba16float` 而不是 `rg16float`：WebGPU 的 `STORAGE_BINDING` 允许
- * > `rgba16float`，不允许 `rg16float`；本实现走 CPU 生成 + `writeTexture`，
- * > 但保持 `rgba16float` 可让 Phase 3 之后换成 compute 生成而无需改格式。
+ * > `rgba16float`，不允许 `rg16float`；本实现走 CPU 生成 + `writeTexture`
  */
 
 import { hammersley, importanceSampleGgx, type Vec3 } from './pmrem';
@@ -24,8 +22,12 @@ function geometrySchlickG1(ndotv: number, k: number): number {
 }
 
 /**
- * 单个 `(NdotV, roughness)` 的 DFG 积分。
- * @returns `[scale, bias]`
+ * 单个 `(NdotV, roughness)` 的 DFG 积分（蒙特卡洛，Smith-Schlick 几何项）。
+ * @param ndotv 法线·视线（`[0,1]`）
+ * @param roughness 粗糙度（`[0,1]`）
+ * @param samples 采样数，默认 128
+ * @returns `[scale, bias]`（即 A 项与 B 项）
+ * @group 环境
  */
 export function integrateBrdf(ndotv: number, roughness: number, samples = 128): [number, number] {
     const n = Math.max(1, Math.floor(samples));
@@ -68,6 +70,8 @@ export function integrateBrdf(ndotv: number, roughness: number, samples = 128): 
  *
  * @param size 边长（默认 64；`x` 轴为 NdotV，`y` 轴为 roughness）
  * @param samples 每个像素的积分样本数（默认 128）
+ * @returns 长度为 `size × size × 4` 的 RGBA float 数组
+ * @group 环境
  */
 export function computeBrdfLut(size = 64, samples = 128): Float32Array {
     const dim = Math.max(2, Math.floor(size));
@@ -89,7 +93,10 @@ export function computeBrdfLut(size = 64, samples = 128): Float32Array {
     return out;
 }
 
-/** LUT 采样坐标约定（供 shader 与单测共用）。 */
+/**
+ * LUT 采样坐标约定（供 shader 与单测共用）。
+ * @group 环境
+ */
 export const BRDF_LUT_SAMPLING = Object.freeze({
     xAxis: 'NdotV',
     yAxis: 'roughness',

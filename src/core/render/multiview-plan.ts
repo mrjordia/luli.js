@@ -4,10 +4,8 @@ import { COLOR_SPACE } from '../../color/color-space';
 /**
  * 多视口渲染计划器（Multiview Planner）。
  *
- * 目标（见 `MULTIVIEW-CONTRACT.md` Multiview Phase 1）：
  *
  * - 把 `Engine` 内联的「共享 / 私有」判定提升为**纯函数**，可单测、可诊断；
- * - `AUTO` 决策必须与 Phase F 的现有实现**逐项一致**（不改变任何渲染结果）；
  * - 输出「是否共享 / 为什么没共享 / 谁负责最终输出 / 每个视口走哪条路径」。
  *
  * 本模块不依赖 WebGPU、不依赖 `RenderTarget` 实例；
@@ -38,7 +36,10 @@ export enum PRESENT_TARGET_KIND {
     OUTPUT_TARGET = 'output-target',
 }
 
-/** 组级资源策略。Phase 1 只有 `AUTO` 参与实际决策。 */
+/**
+ * 多视口资源共享策略（自动推导 / 强制共享 / 强制私有）。
+ * @group 渲染管
+ */
 export enum MULTIVIEW_RESOURCE_MODE {
     /** 按条件自动推导（当前行为）。 */
     AUTO = 'auto',
@@ -89,7 +90,6 @@ export enum CLEAR_INTENT {
 }
 
 /**
- * 颜色作用域（契约 C6 / Phase 5）。
  *
  * 说明共享模式下只能有一套 `exposure / toneMapping / dither / hdrFormat / outputColorSpace`，
  * 因此共享成立时等价于「组级颜色」，否则为「视图级颜色」。
@@ -104,7 +104,6 @@ export enum COLOR_SCOPE {
 }
 
 /**
- * 后处理作用域（契约 C7 / Phase 5）。
  *
  * 首期只实现 `NONE` 与 `VIEW`；`GROUP` 为后续（组级后处理链）预留。
  */
@@ -129,7 +128,6 @@ export function isSupportedPostScope(scope: POST_SCOPE): boolean {
 }
 
 /**
- * 组级清屏所有权（契约 C3 / Phase 4）。
  *
  * 只描述**谁负责清**，不描述具体 `loadOp`：
  * 具体值仍由 `ClearPass` 结合配置与清屏令牌解析。
@@ -157,6 +155,7 @@ export const SHARED_OUTPUT_CONFIG_FIELDS = [
     'dither',
 ] as const;
 
+/** 共享输出配置的字段名联合类型（由 `SHARED_OUTPUT_CONFIG_FIELDS` 推导）。 */
 export type SharedOutputConfigField = typeof SHARED_OUTPUT_CONFIG_FIELDS[number];
 
 /** 计划器输入：一个 RenderView 的最小描述。 */
@@ -291,7 +290,6 @@ export interface MultiviewPlan {
     /**
      * 承担最终输出的视口（提供 exposure/tonemap/目标等参数）。
      *
-     * Phase 2 起为**组内第一个参与者**，与提交顺序解耦；
      * 实际执行时机由 `presentAfterViewportId` 决定，由组级 Presenter 统一执行。
      */
     presentOwnerId: string | null;
@@ -307,7 +305,6 @@ export interface MultiviewPlan {
     targetHeight: number;
     /** 共享目标格式；未共享时仍保留请求格式，便于排查。 */
     hdrFormat: string;
-    /** 组级清屏所有权（Phase 4）。 */
     clearPolicy: MultiviewClearPolicy;
     checks: MultiviewChecks;
     views: RenderViewPlan[];
@@ -357,7 +354,6 @@ export function firstMismatchedOutputField(
 }
 
 /**
- * 生成计划输入摘要（Multiview Phase 7 脏检查）。
  *
  * 用途：避免每帧重算 `computeMultiviewPlan()` 与重复同步共享目标。
  * 约定：**相同输入必然得到相同摘要**，但摘要相同不代表一定是同一批对象，
@@ -469,7 +465,6 @@ export function computeMultiviewPlan(input: MultiviewPlanInput): MultiviewPlan {
     }
 
     const participantIds = shared ? canvasViews.map(view => view.id) : [];
-    // Phase 2：承担输出参数的视口是组内第一个参与者（组领导），
     // 与“谁最后提交”解耦；执行时机另由 presentAfterViewportId 指定。
     const presentOwnerId = shared ? participantIds[0] : null;
     const presentAfterViewportId = shared ? participantIds[participantIds.length - 1] : null;
@@ -623,7 +618,6 @@ function buildViewPlan(view: RenderViewDescriptor, context: ViewPlanContext): Re
         clearIntent,
         // 共享 HDR 目标含共享深度；直写 Canvas 时深度来自 Canvas 附件。
         depthShared: isParticipant || sceneTarget === SCENE_TARGET_KIND.CANVAS,
-        // Phase 5：后处理作用域（当前只有 NONE / VIEW）
         postScope: view.hasPostProcess ? POST_SCOPE.VIEW : POST_SCOPE.NONE,
     };
 }

@@ -19,6 +19,7 @@ import { ParticleGeometry } from './particle-geometry';
 import { ParticleMaterial } from './particle-material';
 import { PARTICLE_STATS_TYPE } from './particle-stats';
 
+/** GPU 粒子发射器组件的图形配置。 */
 export interface ParticleGpuGraphicConfig extends GraphicComponentConfig {
     albedoTexture: Nullable<AbstractTexture>;
     /** 可选：共享材质；提供时组件不再自建 */

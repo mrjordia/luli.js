@@ -5,12 +5,28 @@ import { COMPONENT_TYPE } from '../constant';
 // 仅类型引用：`scene.ts` 以值方式依赖 `Entity`，这里若用值导入会形成运行时循环依赖。
 import type { Scene } from './scene';
 
+/**
+ * 实体查询条件。
+ * @group 场景实体
+ */
 export interface EntityQueryOptions {
+    /** 按名称精确匹配（可选） */
     name?: string;
+    /** 需同时具备的组件类型集合（可选） */
     componentTypes?: COMPONENT_TYPE[];
+    /** 是否递归查询子实体，默认 true */
     recursive?: boolean;
 }
 
+/**
+ * 场景实体（Ecs 中的节点 / 对象）。
+ *
+ * @remarks
+ * 每个实体自带一个 {@link TransformComponent}，并可挂载任意多个 {@link Component}。
+ * 支持父子层级（{@link Entity.add}/{@link Entity.remove}），世界矩阵由 `TransformSystem` 每帧计算。
+ * 组件增删 / 子树增删会触发所属场景的结构版本号自增（`Scene.revision`）。
+ * @group 场景实体
+ */
 export class Entity {
 
     public readonly id = UUIDGenerator.generate();

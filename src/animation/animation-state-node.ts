@@ -4,6 +4,10 @@ import { AnimationClip } from './animation-clip';
 import type { AnimationAction } from './animation-action';
 import type { AnimationComponent } from './animation-component';
 
+/**
+ * 动画状态节点配置。
+ * @group 动画
+ */
 export interface AnimationStateNodeConfig {
     name: string;
     /** 单剪辑状态；与 blendTree 二选一 */

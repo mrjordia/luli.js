@@ -35,6 +35,7 @@ export interface GltfPrimitiveBinding {
     materialIndex: number;
 }
 
+/** glTF 资产构建数据（解析后的资源集合）。 */
 export interface GltfAssetBuildData {
     name?: string;
     container: GltfContainer;
@@ -52,6 +53,7 @@ export interface GltfAssetBuildData {
     textureAssets?: Map<AbstractTexture, number>;
 }
 
+/** glTF 实例化选项。 */
 export interface GltfInstantiateOptions {
     /** 要实例化的 scene 索引，默认 glTF scene 字段或 0 */
     sceneIndex?: number;

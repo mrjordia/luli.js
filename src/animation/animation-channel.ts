@@ -25,6 +25,10 @@ export interface AnimationChannel {
     duration: number;
 }
 
+/**
+ * 创建动画通道的选项。
+ * @group 动画
+ */
 export interface CreateAnimationChannelOptions {
     target: AnimationTarget;
     valueType: ANIMATION_VALUE_TYPE;

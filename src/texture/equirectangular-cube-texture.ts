@@ -3,10 +3,21 @@ import { GPUTextureResource } from "../core/resource/gpu-texture-resource";
 import { CUBE_FACE, CUBE_FACE_COUNT, TEXTURE_FILTER_MODE, TEXTURE_FORMAT, TEXTURE_WRAP_MODE } from "../constant";
 import { GPUTexturePool } from "../core/render/gpu-texture-pool";
 
+/**
+ * 等距柱状（equirectangular）转立方体贴图选项。
+ * @group 纹理
+ */
 export interface EquirectangularCubeTextureOptions extends AbstractCubeTextureOptions {
     source: HTMLImageElement | ImageBitmap;
 }
 
+/**
+ * 把等距柱状（equirectangular）HDR 图像转换为立方体贴图。
+ *
+ * @remarks
+ * 常用于生成环境 cube（IBL）与天空盒，或作为 PMREM 预过滤的源。
+ * @group 纹理
+ */
 export class EquirectangularCubeTexture extends AbstractCubeTexture<EquirectangularCubeTextureOptions> {
 
     constructor(name: string, url: string, opt: EquirectangularCubeTextureOptions) {

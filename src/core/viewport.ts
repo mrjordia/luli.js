@@ -40,22 +40,41 @@ import {
 import type { MaterialShaderContext } from '../material/material-shader-context';
 import type { Renderer } from './renderer';
 
+/**
+ * 视口清屏 / 附件加载存储选项。
+ * @group 引擎
+ */
 export interface ViewportClearOptions {
+    /** 颜色附件加载操作（load / clear） */
     colorLoadOp: ATTACHMENT_LOAD_OP;
+    /** 颜色附件存储操作（store / discard） */
     colorStoreOp: ATTACHMENT_STORE_OP;
+    /** 深度附件加载操作 */
     depthLoadOp: ATTACHMENT_LOAD_OP;
+    /** 深度附件存储操作 */
     depthStoreOp: ATTACHMENT_STORE_OP;
+    /** 模板附件加载操作 */
     stencilLoadOp: ATTACHMENT_LOAD_OP;
+    /** 模板附件存储操作 */
     stencilStoreOp: ATTACHMENT_STORE_OP;
+    /** 清屏颜色 */
     colorClearValue: Color4;
     /** 清屏色输入空间；默认 SRGB。LDR_SRGB/HDR 按目标空间转换。 */
     colorClearColorSpace?: COLOR_SPACE;
+    /** 深度清屏值 */
     depthClearValue: number;
+    /** 模板清屏值 */
     stencilClearValue: number;
 }
 
+/**
+ * 视口深度测试选项。
+ * @group 引擎
+ */
 export interface ViewportDepthOptions {
+    /** 是否写入深度 */
     depthWriteEnabled: boolean;
+    /** 深度比较函数 */
     depthCompare: DEPTH_COMPARE_MODE;
 }
 
@@ -70,13 +89,24 @@ export interface ViewportGroupTransitionOptions {
     preserveStencil?: boolean;
 }
 
+/**
+ * 视口配置。
+ * @group 引擎
+ */
 export interface ViewportConfig {
+    /** 视口在画布上的 X（像素） */
     x: number;
+    /** 视口在画布上的 Y（像素） */
     y: number;
+    /** 视口宽度（像素） */
     width: number;
+    /** 视口高度（像素） */
     height: number;
+    /** 渲染的场景 */
     scene: Scene;
+    /** 相机实体（其 CAMERA 组件作为该视口的相机） */
     camera: Entity;
+    /** 离屏渲染目标；省略 / null 时直接渲染到 Canvas */
     renderTarget?: Nullable<RenderTarget>;
     /**
      * 最终输出 RT（可选）。
@@ -84,10 +114,15 @@ export interface ViewportConfig {
      * - 设置后：最终输出到该 RT（HDR/LDR 后处理均可）
      */
     outputTarget?: Nullable<RenderTarget>;
+    /** 视口名称（调试用） */
     name?: string;
+    /** 是否启用该视口的渲染，默认 true */
     enabled?: boolean;
+    /** 视口排序索引（升序渲染，用于叠加顺序） */
     index?: number;
+    /** 清屏 / 附件加载存储选项覆盖 */
     clearOptions?: Partial<ViewportClearOptions>;
+    /** 深度测试选项覆盖 */
     depthOptions?: Partial<ViewportDepthOptions>;
     /**
      * 视口级雾覆盖：
@@ -105,6 +140,10 @@ export interface ViewportConfig {
     colorManagement?: Partial<ColorManagementConfig>;
 }
 
+/**
+ * 拾取（射线拾取）选项。
+ * @group 引擎
+ */
 export interface PickOptions {
     /** 默认 `false`：包围球判定。`true`：三角级精确（仅 `AbstractIndexedGeometry`） */
     precise?: boolean;
@@ -116,8 +155,14 @@ export interface PickOptions {
     maxResults?: number;
 }
 
+/**
+ * 拾取结果。
+ * @group 引擎
+ */
 export interface PickResult {
+    /** 命中的实体 */
     entity: Entity;
+    /** 命中的图形组件 */
     component: GraphicComponent;
     /** 世界空间沿射线距离 */
     distance: number;
@@ -151,6 +196,14 @@ const _pickVertexC = new Vector3();
 const _pickCandidates: GraphicComponent[] = [];
 const _pickRayHits: { component: GraphicComponent; distance: number }[] = [];
 
+/**
+ * 视口：一个「场景 + 相机 + 渲染区域」的渲染单元。
+ *
+ * @remarks
+ * 视口拥有独立的系统集合（渲染 / 变换 / 相机 / 灯光 / 动画 / 粒子等）与 Pass 列表，
+ * 由 {@link Engine} 创建与管理；支持离屏渲染目标、后处理链、视口级雾 / 颜色管理覆盖，以及射线拾取能力。
+ * @group 引擎
+ */
 export class Viewport {
     public readonly id = UUIDGenerator.generate();
     public scene: Scene;
@@ -177,7 +230,6 @@ export class Viewport {
         encodeOutput: boolean;
         value: MaterialShaderContext;
     } | null = null;
-    /** HDR 场景颜色目标（每视口独立；Phase 3） */
     private _sceneTarget: Nullable<RenderTarget> = null;
     /** Canvas 级共享 HDR 场景目标（多视口共享颜色/深度；Engine 拥有） */
     private _sharedSceneTarget: Nullable<RenderTarget> = null;
@@ -386,7 +438,6 @@ export class Viewport {
                 mode: renderer.hdrSupported ? COLOR_PIPELINE_MODE.HDR : COLOR_PIPELINE_MODE.LDR_SRGB,
             });
         }
-        // Phase 3：设备不支持 HDR 或 HDR RT 创建失败时回退 LDR_SRGB。
         if (value.mode === COLOR_PIPELINE_MODE.HDR
             && (!renderer.hdrSupported || this._sceneTargetFailed)) {
             if (!value.fallbackToLdr) {
@@ -422,7 +473,6 @@ export class Viewport {
      * 最终输出是否由组级 Presenter（`GroupPresenter`）统一执行。
      *
      * 为 `true` 时该视口自身的 `OutputPass` 必须跳过，
-     * 避免与组级输出重复（Multiview Phase 2）。
      */
     public get presentedByGroup(): boolean {
         return this._presentedByGroup;

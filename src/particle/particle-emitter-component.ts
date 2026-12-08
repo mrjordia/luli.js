@@ -19,6 +19,7 @@ import { ParticleGeometry } from './particle-geometry';
 import { ParticleMaterial } from './particle-material';
 import { PARTICLE_STATS_TYPE } from './particle-stats';
 
+/** 粒子发射器组件的图形配置。 */
 export interface ParticleGraphicConfig extends GraphicComponentConfig {
     /** 粒子贴图（默认白色贴图，即纯色方块） */
     albedoTexture: Nullable<AbstractTexture>;

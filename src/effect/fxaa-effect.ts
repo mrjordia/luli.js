@@ -3,7 +3,6 @@ import { RGPassIO } from '../core/frame-graph/frame-graph-executor';
 import { PostPassUniforms } from './post-pass-uniforms';
 
 /**
- * FXAA 后处理（ADR-0002 Phase 3）。
  *
  * 单 Pass：读链输入 → 写链输出，全分辨率。
  * 属于 `POST_SCOPE.VIEW`（只作用于当前视口）。

@@ -1,6 +1,7 @@
 import type { AssetScheduler } from '../asset-loader';
 import { createAbortError } from './abort';
 
+/** 加载调度器配置（并发上限 / 重试等）。 */
 export interface AssetSchedulerConfig {
     /** 最大并发数，默认 6 */
     maxConcurrent?: number;

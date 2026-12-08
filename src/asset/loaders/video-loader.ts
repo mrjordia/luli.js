@@ -8,6 +8,7 @@ import { VideoAssetImpl } from '../assets/video-asset';
 import { VideoTexture } from '../../texture/video-texture';
 import { AbstractAssetLoader, AbstractAssetLoaderConfig } from './abstract-asset-loader';
 
+/** 视频加载器配置。 */
 export interface VideoLoaderConfig extends AbstractAssetLoaderConfig {
     /** 默认是否自动上传视频帧，默认 true */
     autoUpdate?: boolean;

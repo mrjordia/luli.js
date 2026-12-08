@@ -3,10 +3,18 @@ import { GPUTextureResource } from "../core/resource/gpu-texture-resource";
 import { GPUTexturePool } from "../core/render/gpu-texture-pool";
 import { TEXTURE_FILTER_MODE, TEXTURE_FORMAT, TEXTURE_WRAP_MODE } from "../constant";
 
+/**
+ * 纯色立方体贴图选项。
+ * @group 纹理
+ */
 export interface SolidCubeTextureOptions extends AbstractCubeTextureOptions {
     pixelData: Uint8Array; // 6个面，每个面rgba，总长度= faceSize*faceSize*4*6
 }
 
+/**
+ * 纯色立方体贴图（用于占位 / 环境兜底）。
+ * @group 纹理
+ */
 export class SolidCubeTexture extends AbstractCubeTexture<SolidCubeTextureOptions> {
 
     constructor(name: string, opt: SolidCubeTextureOptions) {

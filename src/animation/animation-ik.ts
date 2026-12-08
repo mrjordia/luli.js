@@ -5,6 +5,10 @@ import { Vector3 } from '../math/vector3';
 import { Quaternion } from '../math/quaternion';
 import * as Algebra from '../math/algebra';
 
+/**
+ * IK 求解上下文（骨骼链 / 目标等）。
+ * @group 动画
+ */
 export interface AnimationIKContext {
     /** 当前局部姿态；IK/约束直接修改 */
     pose: AnimationPoseBuffer;
@@ -15,12 +19,20 @@ export interface AnimationIKContext {
     updateWorldMatrices(): void;
 }
 
+/**
+ * IK 解算器接口。
+ * @group 动画
+ */
 export interface AnimationIKSolver {
     enabled: boolean;
     order: number;
     solve(context: AnimationIKContext): void;
 }
 
+/**
+ * 动画约束接口（LookAt / Position / Rotation 等）。
+ * @group 动画
+ */
 export interface AnimationConstraint {
     enabled: boolean;
     order: number;
@@ -154,6 +166,10 @@ function alignVectors(from: Vector3, to: Vector3, out: Quaternion): boolean {
 }
 
 
+/**
+ * CCD（循环坐标下降）IK 解算器配置。
+ * @group 动画
+ */
 export interface CCDIKSolverConfig {
     chain: Array<number | string>;
     /** mesh 空间目标点 */
@@ -243,6 +259,10 @@ export class TwoBoneIK extends CCDIKSolver {
 }
 
 
+/**
+ * FABRIK IK 解算器配置（继承 CCD 基础配置）。
+ * @group 动画
+ */
 export interface FABRIKSolverConfig extends CCDIKSolverConfig {
     maxIterations?: number;
 }
@@ -375,6 +395,10 @@ export class FABRIKSolver implements AnimationIKSolver {
 }
 
 
+/**
+ * LookAt 约束配置。
+ * @group 动画
+ */
 export interface LookAtConstraintConfig {
     bone: number | string;
     /** mesh 空间目标点 */
@@ -433,6 +457,10 @@ export class LookAtConstraint implements AnimationConstraint {
     }
 }
 
+/**
+ * 位置约束配置。
+ * @group 动画
+ */
 export interface PositionConstraintConfig {
     bone: number | string;
     /** mesh 空间目标点 */
@@ -469,6 +497,10 @@ export class PositionConstraint implements AnimationConstraint {
     }
 }
 
+/**
+ * 旋转约束配置。
+ * @group 动画
+ */
 export interface RotationConstraintConfig {
     bone: number | string;
     /** 世界空间目标旋转 */

@@ -20,6 +20,7 @@ import { isAbortError } from '../core/abort';
 import { globalAssetScheduler } from '../core/asset-scheduler';
 import { AssetStore } from '../core/asset-store';
 
+/** 资产加载器基础配置。 */
 export interface AbstractAssetLoaderConfig {
     /** 共享缓存；默认 AssetStore.global */
     store?: AssetStore;
@@ -128,7 +129,6 @@ export abstract class AbstractAssetLoader<
         }
     }
 
-    /** 默认无操作；GPU/媒体资源在后续 Phase 覆盖。 */
     public recreate(_asset: V): void | Promise<void> {
         // no-op
     }

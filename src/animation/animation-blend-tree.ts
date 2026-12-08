@@ -1,18 +1,31 @@
 import { AnimationClip } from './animation-clip';
 
+/**
+ * 一维混合采样项（阈值 + 姿态）。
+ * @group 动画
+ */
 export interface AnimationBlendSample1D {
     threshold: number;
     clip: AnimationClip;
 }
 
+/**
+ * 二维混合采样项（二维坐标 + 姿态）。
+ * @group 动画
+ */
 export interface AnimationBlendSample2D {
     x: number;
     y: number;
     clip: AnimationClip;
 }
 
+/** 混合树参数读取函数：按参数名返回数值。 */
 export type AnimationBlendTreeParameterReader = (name: string) => number;
 
+/**
+ * 动画混合树：按参数在多个姿态间做 1D / 2D 混合。
+ * @group 动画
+ */
 export interface AnimationBlendTree {
     readonly parameterNames: ReadonlyArray<string>;
     getClips(): AnimationClip[];

@@ -1,5 +1,5 @@
 /**
- * Radiance `.hdr`（RGBE）解码器（ADR-0003 Phase 1）。
+ * Radiance `.hdr`（RGBE）解码器。
  *
  * 纯 CPU、零 GPU 依赖，便于在无设备环境做单测。
  *
@@ -24,6 +24,7 @@ export interface HdrImageData {
     data: Float32Array;
 }
 
+/** RGBE（`.hdr`）解码选项。 */
 export interface RgbeDecodeOptions {
     /** 额外上下翻转（`+Y` 头部已自动翻转，这里再翻一次可回到文件顺序） */
     flipY?: boolean;

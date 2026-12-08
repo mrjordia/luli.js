@@ -1,3 +1,7 @@
+/**
+ * 根运动（Root Motion）选项。
+ * @group 动画
+ */
 export interface RootMotionOptions {
     /** 是否启用根运动提取，默认 false */
     enabled?: boolean;
@@ -11,6 +15,7 @@ export interface RootMotionOptions {
     stripTranslation?: boolean;
 }
 
+/** 根运动默认选项。 */
 export const DEFAULT_ROOT_MOTION_OPTIONS: Required<RootMotionOptions> = {
     enabled: false,
     boneName: '',

@@ -4,6 +4,10 @@ import { Vector3 } from '../math/vector3';
 
 const WARN_PREFIX = '[SpotLightComponent]';
 
+/**
+ * 聚光灯配置。
+ * @group 灯光
+ */
 export interface SpotLightComponentConfig extends AbstractLightComponentConfig {
     /** 光照范围（与点光一致，世界单位） */
     range: number;
@@ -26,6 +30,7 @@ export interface SpotLightComponentConfig extends AbstractLightComponentConfig {
  *
  * **v1 不支持聚光阴影**：`castShadow` 恒为 `false`，构造时传 `true` 会告警
  * （不能静默 —— 否则会变成"看起来支持但不生效"）。
+ * @group 灯光
  */
 export class SpotLightComponent extends AbstractLightComponent {
     public lightType: LIGHT_TYPE = LIGHT_TYPE.SPOT;
@@ -51,6 +56,7 @@ export class SpotLightComponent extends AbstractLightComponent {
         return false;
     }
 
+    /** 光照范围（世界单位） */
     public get range(): number {
         return (this._config as SpotLightComponentConfig).range;
     }
@@ -59,6 +65,7 @@ export class SpotLightComponent extends AbstractLightComponent {
         (this._config as SpotLightComponentConfig).range = range;
     }
 
+    /** 内锥半角（弧度） */
     public get innerAngle(): number {
         return (this._config as SpotLightComponentConfig).innerAngle;
     }
@@ -67,6 +74,7 @@ export class SpotLightComponent extends AbstractLightComponent {
         (this._config as SpotLightComponentConfig).innerAngle = clampAngle(angle, 1e-3);
     }
 
+    /** 外锥半角（弧度） */
     public get outerAngle(): number {
         return (this._config as SpotLightComponentConfig).outerAngle;
     }

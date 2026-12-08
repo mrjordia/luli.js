@@ -1,6 +1,9 @@
 import { ANIMATION_TRACK_TYPE } from '../constant';
 
-/** 动画可以驱动的目标类型 */
+/**
+ * 动画可以驱动的目标类型。
+ * @group 动画
+ */
 export enum ANIMATION_TARGET_KIND {
     BONE = 'bone',
     NODE = 'node',
@@ -9,7 +12,10 @@ export enum ANIMATION_TARGET_KIND {
     CUSTOM = 'custom',
 }
 
-/** 动画值类型；决定插值策略与分量数量 */
+/**
+ * 动画值类型；决定插值策略与分量数量。
+ * @group 动画
+ */
 export enum ANIMATION_VALUE_TYPE {
     FLOAT = 'float',
     VECTOR2 = 'vector2',
@@ -30,22 +36,36 @@ export enum ANIMATION_VALUE_TYPE {
  * - MORPH：key = 节点/网格 key，property = weights；
  * - MATERIAL：key = 材质 key，property = 属性名；
  * - CUSTOM：key = 绑定 key，property = 子属性名。
+ * @group 动画
  */
 export interface AnimationTarget {
+    /** 目标种类。 */
     kind: ANIMATION_TARGET_KIND;
+    /** 目标标识（骨骼索引 / 节点 key / 材质 key 等）。 */
     key: string | number;
+    /** 属性名（如 translation / rotation / scale / weights）。 */
     property: string;
     /** 可选数组下标（morph 权重、材质数组属性等） */
     index?: number;
 }
 
-/** 稳定的目标键，用于 binding / channel 索引 */
+/**
+ * 生成稳定的目标键（用于 binding / channel 索引）。
+ * @param target 动画目标
+ * @returns `kind:key:property[#index]` 形式的字符串
+ * @group 动画
+ */
 export function animationTargetKey(target: AnimationTarget): string {
     const index = target.index === undefined ? '' : `#${target.index}`;
     return `${target.kind}:${target.key}:${target.property}${index}`;
 }
 
-/** 值类型的默认分量数；FLOAT_ARRAY 返回 0，由 channel 自行指定 */
+/**
+ * 取值类型的默认分量数（`FLOAT_ARRAY` 返回 0，由 channel 自行指定）。
+ * @param type 值类型
+ * @returns 分量数量
+ * @group 动画
+ */
 export function animationValueComponents(type: ANIMATION_VALUE_TYPE): number {
     switch (type) {
         case ANIMATION_VALUE_TYPE.FLOAT: return 1;
@@ -61,7 +81,12 @@ export function animationValueComponents(type: ANIMATION_VALUE_TYPE): number {
     }
 }
 
-/** 骨骼属性名 -> 旧 TRS 枚举（用于 O(1) 骨骼通道索引） */
+/**
+ * 骨骼属性名转旧的 TRS 枚举（用于 O(1) 骨骼通道索引）。
+ * @param property 属性名（translation / rotation / scale）
+ * @returns 对应轨道类型；非 TRS 属性返回 null
+ * @group 动画
+ */
 export function animationTrackTypeForProperty(property: string): ANIMATION_TRACK_TYPE | null {
     switch (property) {
         case 'translation': return ANIMATION_TRACK_TYPE.TRANSLATION;
@@ -71,7 +96,12 @@ export function animationTrackTypeForProperty(property: string): ANIMATION_TRACK
     }
 }
 
-/** 判断值类型是否使用四元数插值 */
+/**
+ * 判断值类型是否使用四元数插值。
+ * @param type 值类型
+ * @returns 使用四元数插值返回 `true`
+ * @group 动画
+ */
 export function animationValueIsQuaternion(type: ANIMATION_VALUE_TYPE): boolean {
     return type === ANIMATION_VALUE_TYPE.QUATERNION;
 }

@@ -19,6 +19,7 @@ import type {
 import type { GltfParser } from '../formats/gltf/gltf-parser';
 import type { GltfParserOptions } from '../formats/gltf/gltf-parser';
 
+/** glTF 加载选项。 */
 export interface GltfLoadOptions {
     /** 自定义 glTF 容器 fetch；函数不会参与自动 key */
     fetch?: GltfFetch;

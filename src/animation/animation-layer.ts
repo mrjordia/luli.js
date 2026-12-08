@@ -7,6 +7,10 @@ export type AnimationBoneMask =
     | Set<number>
     | ((boneIndex: number, boneName: string) => boolean);
 
+/**
+ * 动画层配置。
+ * @group 动画
+ */
 export interface AnimationLayerConfig {
     /** 层名称 */
     name: string;

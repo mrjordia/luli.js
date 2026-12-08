@@ -1,8 +1,7 @@
 /**
  * float32 → float16（IEEE 754 半精度）位编码。
  *
- * 用途：`rgba16float` 纹理由 `queue.writeTexture` 上传时需要 `Uint16Array`，
- * 而 `.hdr` 解码结果是 `Float32Array`（ADR-0003 Phase 1）。
+ * 用途：`rgba16float` 纹理由 `queue.writeTexture` 上传时需要 `Uint16Array`
  *
  * 行为约定（与硬件一致，便于单测）：
  * - 正常数：round-to-nearest-even 的简化版（加 mantissa 最低位）
@@ -13,7 +12,12 @@
 const _f32 = new Float32Array(1);
 const _u32 = new Uint32Array(_f32.buffer);
 
-/** 单个 float32 → uint16 位模式。 */
+/**
+ * 把单个 float32 编码为 float16（IEEE 754 半精度）的 uint16 位模式。
+ * @param value 浮点值
+ * @returns float16 位模式（`Uint16`）
+ * @group 纹理
+ */
 export function float32ToFloat16(value: number): number {
     _f32[0] = value;
     const x = _u32[0];
@@ -49,7 +53,12 @@ export function float32ToFloat16(value: number): number {
     return bits;
 }
 
-/** 整块 float32 → uint16 位模式（不修改输入）。 */
+/**
+ * 批量把 float32 数组编码为 float16 位模式（不修改输入）。
+ * @param src 源浮点数组
+ * @returns 对应的 float16 位模式数组
+ * @group 纹理
+ */
 export function encodeFloat16Array(src: ArrayLike<number>): Uint16Array {
     const out = new Uint16Array(src.length);
     for (let i = 0; i < src.length; i++) {

@@ -9,9 +9,7 @@ struct StandardUBO{
     clipParams: vec4f,
     worldClipPlanes: array<vec4f, #{maxWorldClipPlaneCount}>,
     localClipPlanes: array<vec4f, #{maxLocalClipPlaneCount}>,
-    /* ADR-0003 Phase 5：lightmap 强度；恰好落在预留区首 float（MATERIAL_UBO_RESERVED_FLOAT_OFFSET） */
     lightmapIntensity: f32,
-    /* ADR-0003 Phase 6：IBL 环境强度（紧随其后，offset +1） */
     envMapIntensity: f32,
 };
 

@@ -6,6 +6,7 @@ import {
     GltfRoot,
 } from './gltf-types';
 
+/** glTF 访问器原始数组类型（按 `componentType` 归一化）。 */
 export type GltfRawArray =
     | Int8Array
     | Uint8Array
@@ -14,6 +15,7 @@ export type GltfRawArray =
     | Uint32Array
     | Float32Array;
 
+/** glTF 访问器读取选项。 */
 export interface GltfAccessorReaderOptions {
     /** 是否缓存已解码/转换结果，默认 true */
     cache?: boolean;

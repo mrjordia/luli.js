@@ -3,7 +3,7 @@ import { RGPassDesc, RGTextureDesc, RG_RESOURCE_LIFETIME } from './frame-graph-t
 import { COLOR_SPACE } from '../../color/color-space';
 
 /**
- * 统一后处理链（ADR-0002 Phase 3）。
+ * 统一后处理链。
  *
  * 设计目标：effect 只声明「需要哪些资源 / 哪些 Pass」，由链负责：
  * - 把 effect 串起来（前一个的输出 = 后一个的输入）；
@@ -13,10 +13,16 @@ import { COLOR_SPACE } from '../../color/color-space';
  * 本文件是**纯构建器**：只产出声明数据，不创建 GPU 资源、不录制命令。
  */
 
-/** 链内中间资源的默认格式（ADR-0002 §5.3）。 */
+/**
+ * 链内中间资源的默认格式（ADR-0002 §5.3）。
+ * @group 帧图
+ */
 export const POST_CHAIN_FORMAT = 'rgba16float';
 
-/** effect 声明上下文。 */
+/**
+ * effect 声明上下文（由链在构建时提供给每个 effect）。
+ * @group 帧图
+ */
 export interface RGPostEffectContext {
     /** 当前链输入资源名。 */
     readonly input: string;
@@ -37,7 +43,10 @@ export interface RGPostEffectContext {
     pass(desc: RGPassDesc & { execute: (io: RGPassIO) => void }): void;
 }
 
-/** 后处理效果（声明式）。 */
+/**
+ * 后处理效果（声明式）：只描述需要的资源与 Pass，不直接操作 GPU。
+ * @group 帧图
+ */
 export interface RGPostEffect {
     readonly name: string;
     /** 关闭时不产生任何资源与 Pass。 */
@@ -52,7 +61,10 @@ export interface RGPostEffect {
     destroy?(): void;
 }
 
-/** 构建选项。 */
+/**
+ * 后处理链构建选项。
+ * @group 帧图
+ */
 export interface RGChainBuildOptions {
     /** 链输入资源名（通常是 `scene.color`）。 */
     input: string;
@@ -90,9 +102,14 @@ export interface RGChainBuildOptions {
     preResources?: readonly RGTextureDesc[];
 }
 
-/** 构建结果。 */
+/**
+ * 后处理链构建结果。
+ * @group 帧图
+ */
 export interface RGChainBuildResult {
+    /** 链内声明的全部资源（外部 / 瞬态）。 */
     resources: RGTextureDesc[];
+    /** 链内全部 Pass（前置 Pass + 各 effect Pass，按执行顺序）。 */
     passes: (RGPassDesc & { execute: (io: RGPassIO) => void })[];
     /** 链的最终资源名（无效果时等于 `input`）。 */
     finalResource: string;
@@ -101,13 +118,17 @@ export interface RGChainBuildResult {
 }
 
 /**
- * 构建后处理链。
+ * 构建后处理链（纯声明构建：只产出资源 / Pass 声明，不创建 GPU 资源、不录制命令）。
  *
+ * @remarks
  * 规则：
  * 1. `enabled === false` 的 effect 完全跳过（不占资源、不占 Pass）；
  * 2. 每个 effect 的输出作为下一个 effect 的输入；
  * 3. 未声明则视为直通（输出 = 输入），便于渐进接入；
  * 4. 资源名带 `<prefix>.<effectIndex>.<name>` 前缀，保证链内唯一。
+ * @param options 构建选项（输入、尺寸、effect 列表、外部 / 前置资源等）
+ * @returns 资源与 Pass 声明、最终资源名与实际参与的效果列表
+ * @group 帧图
  */
 export function buildPostChain(options: RGChainBuildOptions): RGChainBuildResult {
     const prefix = options.prefix ?? 'post';

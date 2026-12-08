@@ -6,6 +6,7 @@ import { toToneMappingId } from './tone-mapping';
 
 /** OutputUniform 浮点数：exposureScale / toneMapping / flags / pad */
 export const OUTPUT_UNIFORM_FLOATS = 4;
+/** 输出变换 UBO 的字节数。 */
 export const OUTPUT_UNIFORM_BYTES = OUTPUT_UNIFORM_FLOATS * 4;
 
 /**
@@ -13,7 +14,7 @@ export const OUTPUT_UNIFORM_BYTES = OUTPUT_UNIFORM_FLOATS * 4;
  *
  * - [0] exposureScale = exp2(exposureEV)
  * - [1] toneMapping ID（TONE_MAPPING_ID）
- * - [2] flags（bit0 = dither，Phase 4）
+ * - [2] flags（bit0 = dither）
  * - [3] pad
  */
 export function packOutputUniform(

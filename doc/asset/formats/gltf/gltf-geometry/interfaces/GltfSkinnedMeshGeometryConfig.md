@@ -1,0 +1,158 @@
+[**luli.js API文档**](../../../../../README.md)
+
+***
+
+[luli.js API文档](../../../../../modules.md) / [asset/formats/gltf/gltf-geometry](../README.md) / GltfSkinnedMeshGeometryConfig
+
+# Interface: GltfSkinnedMeshGeometryConfig
+
+Defined in: [src/asset/formats/gltf/gltf-geometry.ts:20](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-geometry.ts#L20)
+
+glTF 蒙皮网格几何体配置。
+
+## Extends
+
+- [`GltfMeshGeometryConfig`](GltfMeshGeometryConfig.md)
+
+## Properties
+
+### boneIndices
+
+> **boneIndices**: `Uint8Array`\<`ArrayBufferLike`\> \| `Uint16Array`\<`ArrayBufferLike`\>
+
+Defined in: [src/asset/formats/gltf/gltf-geometry.ts:21](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-geometry.ts#L21)
+
+***
+
+### boneWeights
+
+> **boneWeights**: `Float32Array`
+
+Defined in: [src/asset/formats/gltf/gltf-geometry.ts:22](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-geometry.ts#L22)
+
+***
+
+### colors?
+
+> `optional` **colors?**: [`Nullable`](../../../../../util/nullable/type-aliases/Nullable.md)\<`Float32Array`\<`ArrayBufferLike`\>\>
+
+Defined in: [src/geometry/abstract-mesh-geometry.ts:19](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-mesh-geometry.ts#L19)
+
+每顶点颜色（可选，长度必须为 顶点数 × 4，RGBA 线性空间）。
+仅作为初始数据来源；glTF 构建器会在 `generateMeshData()` 中直接写入 `_colors`，
+此时构造函数传入的值不生效（数据优先）。
+
+#### Inherited from
+
+[`GltfMeshGeometryConfig`](GltfMeshGeometryConfig.md).[`colors`](GltfMeshGeometryConfig.md#colors)
+
+***
+
+### deferWebGPUInit?
+
+> `optional` **deferWebGPUInit?**: `boolean`
+
+Defined in: [src/geometry/abstract-geometry.ts:18](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L18)
+
+是否延迟创建 GPU 顶点/索引缓冲。
+批量资源导入时可先完成全部 CPU 数据准备，再统一调用 initWebGPUBuffers()。
+
+#### Inherited from
+
+[`GltfMeshGeometryConfig`](GltfMeshGeometryConfig.md).[`deferWebGPUInit`](GltfMeshGeometryConfig.md#deferwebgpuinit)
+
+***
+
+### generateTangents
+
+> **generateTangents**: `boolean`
+
+Defined in: [src/geometry/abstract-mesh-geometry.ts:13](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-mesh-geometry.ts#L13)
+
+#### Inherited from
+
+[`GltfMeshGeometryConfig`](GltfMeshGeometryConfig.md).[`generateTangents`](GltfMeshGeometryConfig.md#generatetangents)
+
+***
+
+### indices
+
+> **indices**: `Uint16Array`\<`ArrayBufferLike`\> \| `Uint32Array`\<`ArrayBufferLike`\>
+
+Defined in: [src/asset/formats/gltf/gltf-geometry.ts:14](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-geometry.ts#L14)
+
+#### Inherited from
+
+[`GltfMeshGeometryConfig`](GltfMeshGeometryConfig.md).[`indices`](GltfMeshGeometryConfig.md#indices)
+
+***
+
+### morphTargets?
+
+> `optional` **morphTargets?**: [`MorphTargetData`](../../../../../geometry/abstract-mesh-geometry/interfaces/MorphTargetData.md)[]
+
+Defined in: [src/asset/formats/gltf/gltf-geometry.ts:16](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-geometry.ts#L16)
+
+#### Inherited from
+
+[`GltfMeshGeometryConfig`](GltfMeshGeometryConfig.md).[`morphTargets`](GltfMeshGeometryConfig.md#morphtargets)
+
+***
+
+### name
+
+> **name**: `string`
+
+Defined in: [src/geometry/abstract-geometry.ts:13](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L13)
+
+#### Inherited from
+
+[`GltfMeshGeometryConfig`](GltfMeshGeometryConfig.md).[`name`](GltfMeshGeometryConfig.md#name)
+
+***
+
+### normals
+
+> **normals**: `Float32Array`
+
+Defined in: [src/asset/formats/gltf/gltf-geometry.ts:12](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-geometry.ts#L12)
+
+#### Inherited from
+
+[`GltfMeshGeometryConfig`](GltfMeshGeometryConfig.md).[`normals`](GltfMeshGeometryConfig.md#normals)
+
+***
+
+### positions
+
+> **positions**: `Float32Array`
+
+Defined in: [src/asset/formats/gltf/gltf-geometry.ts:11](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-geometry.ts#L11)
+
+#### Inherited from
+
+[`GltfMeshGeometryConfig`](GltfMeshGeometryConfig.md).[`positions`](GltfMeshGeometryConfig.md#positions)
+
+***
+
+### tangents?
+
+> `optional` **tangents?**: `Float32Array`\<`ArrayBufferLike`\> \| `null`
+
+Defined in: [src/asset/formats/gltf/gltf-geometry.ts:15](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-geometry.ts#L15)
+
+#### Inherited from
+
+[`GltfMeshGeometryConfig`](GltfMeshGeometryConfig.md).[`tangents`](GltfMeshGeometryConfig.md#tangents)
+
+***
+
+### uvs
+
+> **uvs**: `Float32Array`
+
+Defined in: [src/asset/formats/gltf/gltf-geometry.ts:13](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-geometry.ts#L13)
+
+#### Inherited from
+
+[`GltfMeshGeometryConfig`](GltfMeshGeometryConfig.md).[`uvs`](GltfMeshGeometryConfig.md#uvs)

@@ -12,6 +12,7 @@ import { PARTICLE_STATS_TYPE } from './particle-stats';
  * 交错存储让整批实例数据只需一次上传，且顶点布局只占 1 个槽位。
  */
 export const PARTICLE_INSTANCE_FLOATS = 16;
+/** 单个粒子实例的字节数。 */
 export const PARTICLE_INSTANCE_BYTES = PARTICLE_INSTANCE_FLOATS * 4;
 
 /** 交错缓冲内的 float 偏移 */
@@ -84,6 +85,7 @@ export function createParticleInstanceLayout(): VertexInputEntryDesc {
     };
 }
 
+/** 粒子缓冲配置。 */
 export interface ParticleBufferConfig {
     /** 初始容量（粒子数），按 2 倍增长；默认 512，最小 1 */
     capacity?: number;

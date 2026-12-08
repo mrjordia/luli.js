@@ -17,6 +17,10 @@ export interface ComputePipelineShaderSource {
     label?: string;
 }
 
+/**
+ * `GPUComputePipeline` 资源封装。
+ * @group 资源
+ */
 export class GPUComputePipelineResource extends AbstractResource {
     public readonly type = RESOURCE_TYPE.COMPUTE_PIPELINE;
     public destroyed = false;

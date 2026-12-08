@@ -5,6 +5,15 @@ import * as Algebra from '../math/algebra';
 import { Component } from './component';
 import { COMPONENT_TYPE } from '../constant';
 
+/**
+ * 变换组件：维护实体的本地 TRS（position / rotation / scale）与世界矩阵。
+ *
+ * @remarks
+ * - 本地矩阵由 TRS 合成（`Algebra.ComposeMat44`），世界矩阵 = 父世界矩阵 × 本地矩阵；
+ * - 每帧由 `TransformSystem` 调用 {@link TransformComponent.updateWorldMatrix} 更新；
+ * - `worldVersion` 每次真正重算世界矩阵时自增，供相机 / 挂点等跟随者做变更检测。
+ * @group 场景实体
+ */
 export class TransformComponent extends Component {
     private _position: Vector3 = new Vector3(0, 0, 0);
     private _rotation: Quaternion = new Quaternion(0, 0, 0, 1);

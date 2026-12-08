@@ -5,6 +5,7 @@ import type { AssetCreateContext } from '../asset-loader';
 import { JsonAsset } from '../assets/json-asset';
 import { AbstractAssetLoader, AbstractAssetLoaderConfig } from './abstract-asset-loader';
 
+/** JSON 加载器配置。 */
 export interface JsonLoaderConfig extends AbstractAssetLoaderConfig {
     /** TextDecoder 编码，默认 utf-8 */
     encoding?: string;

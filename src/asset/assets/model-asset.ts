@@ -6,10 +6,10 @@ import type { Asset } from '../asset-types';
 /**
  * 模型资产。
  * 设计决策：复用 GltfAssetResource 作为资产对象，保持 GltfLoader 现有返回值兼容。
- * Phase 4 会让 GltfAssetResource 实现 Asset 接口。
  */
 export type ModelAsset = GltfAssetResource & Asset;
 
+/** 模型实例化选项。 */
 export interface ModelInstanceOptions {
     /** 传入后 instantiate 自动把根实体加入场景 */
     scene?: Scene;

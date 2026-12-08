@@ -7,6 +7,7 @@ import { GPGPU_BUFFER_ALIGNMENT, defaultComputeBufferUsage } from './gpgpu-confi
 
 const ERROR_PREFIX = '[GpgpuBuffer]';
 
+/** GPGPU 缓冲配置。 */
 export interface GpgpuBufferConfig {
     /** 调试标签（会写入 GPUBuffer.label） */
     name?: string;

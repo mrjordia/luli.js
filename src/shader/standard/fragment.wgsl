@@ -71,7 +71,6 @@ fn fragmentMain(
     ao = textureSample(textureAO, textureSampler, input.uv).r;
 #endif
 
-    // lightmap（ADR-0003 Phase 5）：已烘焙的间接光，直接加到间接项；不乘 kD
     var lightmapTerm = vec3f(0.0);
 #ifdef HAS_LIGHTMAP
     var lightmapUv = input.uv;
@@ -223,7 +222,6 @@ fn fragmentMain(
 #endif
 
 #ifdef USE_IBL
-    // IBL（ADR-0003 Phase 3）：镜面 split-sum + 漫反射 SH9。
     // AO 只乘**间接光**（环境 + 常量 ambient）；直接光不再被 AO 压暗。
     // `environment.params.z`（flags）= 0 表示场景没有环境 → 整项贡献为 0。
     let envIntensity = ubo.envMapIntensity;

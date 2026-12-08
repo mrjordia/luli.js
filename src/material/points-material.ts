@@ -9,12 +9,20 @@ import { AbstractTexture } from "../texture/abstract-texture";
 import { PointsGeometry } from "../geometry/points-geometry";
 import type { MaterialShaderContext } from './material-shader-context';
 
+/**
+ * 点精灵材质配置。
+ * @group 材质
+ */
 export interface PointsMaterialConfig extends AbstractMaterialConfig {
     pointSize: number;
     sizeMode: POINT_SIZE_MODE;
     albedoTexture: Nullable<AbstractTexture>;
 }
 
+/**
+ * 点精灵材质（供 `PointsGeometry` 等点集几何使用）。
+ * @group 材质
+ */
 export class PointsMaterial extends AbstractMaterial {
     private _pointSize: number;
     private _sizeMode: POINT_SIZE_MODE;

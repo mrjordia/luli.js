@@ -13,6 +13,7 @@ import { isAbortError } from '../core/abort';
 import { normalizeAssetUrl } from '../core/asset-key';
 import { AbstractAssetLoader, AbstractAssetLoaderConfig } from './abstract-asset-loader';
 
+/** 图片加载器配置。 */
 export interface ImageLoaderConfig extends AbstractAssetLoaderConfig {
     /** 加载失败兜底，默认 'magenta'；descriptor.options.fallback 优先 */
     fallback?: 'magenta' | 'reject';

@@ -8,6 +8,10 @@ import type { Plane } from '../math/plane';
 import type { RenderableGeometry } from '../geometry/renderable-geometry';
 import { Nullable } from '../util/nullable';
 
+/**
+ * 网格材质基础配置（面朝向、顶点 / 实例色、裁剪平面等）。
+ * @group 材质
+ */
 export interface AbstractMeshMaterialConfig extends AbstractMaterialConfig {
     side: MESH_MATERIAL_SIDE;
     /** 是否把每实例颜色 alpha 乘进最终 alpha（默认 false，需配合 USE_INSTANCE_COLOR_ALPHA） */
@@ -57,6 +61,14 @@ export interface MaterialPassVariantOverrides {
     renderOrder?: number;
 }
 
+/**
+ * 网格材质抽象基类：在 {@link AbstractMaterial} 基础上处理顶点 / 实例 / 蒙皮 / 裁剪等网格专属逻辑。
+ *
+ * @remarks
+ * 负责创建法线/顶点属性布局、实例矩阵与实例颜色绑定、裁剪平面 UBO 打包，
+ * 并支持通过 `createPassVariant` 派生绘制趟变体（如模板 mask / 封口填充趟）。
+ * @group 材质
+ */
 export abstract class AbstractMeshMaterial extends AbstractMaterial {
 
     public static readonly BINDING_TEXTURE_ALBEDO = 2;

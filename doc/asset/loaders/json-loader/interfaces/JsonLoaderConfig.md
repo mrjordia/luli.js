@@ -1,0 +1,151 @@
+[**luli.js API文档**](../../../../README.md)
+
+***
+
+[luli.js API文档](../../../../modules.md) / [asset/loaders/json-loader](../README.md) / JsonLoaderConfig
+
+# Interface: JsonLoaderConfig
+
+Defined in: [src/asset/loaders/json-loader.ts:9](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/loaders/json-loader.ts#L9)
+
+JSON 加载器配置。
+
+## Extends
+
+- [`AbstractAssetLoaderConfig`](../../abstract-asset-loader/interfaces/AbstractAssetLoaderConfig.md)
+
+## Properties
+
+### baseUrl?
+
+> `optional` **baseUrl?**: `string`
+
+Defined in: [src/asset/loaders/abstract-asset-loader.ts:28](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/loaders/abstract-asset-loader.ts#L28)
+
+相对 URL 基准目录
+
+#### Inherited from
+
+[`AbstractAssetLoaderConfig`](../../abstract-asset-loader/interfaces/AbstractAssetLoaderConfig.md).[`baseUrl`](../../abstract-asset-loader/interfaces/AbstractAssetLoaderConfig.md#baseurl)
+
+***
+
+### encoding?
+
+> `optional` **encoding?**: `string`
+
+Defined in: [src/asset/loaders/json-loader.ts:11](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/loaders/json-loader.ts#L11)
+
+TextDecoder 编码，默认 utf-8
+
+***
+
+### fetch?
+
+> `optional` **fetch?**: [`AssetFetch`](../../../asset-types/type-aliases/AssetFetch.md)
+
+Defined in: [src/asset/loaders/abstract-asset-loader.ts:29](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/loaders/abstract-asset-loader.ts#L29)
+
+#### Inherited from
+
+[`AbstractAssetLoaderConfig`](../../abstract-asset-loader/interfaces/AbstractAssetLoaderConfig.md).[`fetch`](../../abstract-asset-loader/interfaces/AbstractAssetLoaderConfig.md#fetch)
+
+***
+
+### headers?
+
+> `optional` **headers?**: `HeadersInit`
+
+Defined in: [src/asset/loaders/abstract-asset-loader.ts:35](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/loaders/abstract-asset-loader.ts#L35)
+
+#### Inherited from
+
+[`AbstractAssetLoaderConfig`](../../abstract-asset-loader/interfaces/AbstractAssetLoaderConfig.md).[`headers`](../../abstract-asset-loader/interfaces/AbstractAssetLoaderConfig.md#headers)
+
+***
+
+### resolver?
+
+> `optional` **resolver?**: [`AssetResolver`](../../../asset-loader/interfaces/AssetResolver.md)
+
+Defined in: [src/asset/loaders/abstract-asset-loader.ts:32](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/loaders/abstract-asset-loader.ts#L32)
+
+依赖资产解析器（glTF 等需要）；普通 Loader 可省略
+
+#### Inherited from
+
+[`AbstractAssetLoaderConfig`](../../abstract-asset-loader/interfaces/AbstractAssetLoaderConfig.md).[`resolver`](../../abstract-asset-loader/interfaces/AbstractAssetLoaderConfig.md#resolver)
+
+***
+
+### retry?
+
+> `optional` **retry?**: [`RetryPolicy`](../../../asset-types/interfaces/RetryPolicy.md)
+
+Defined in: [src/asset/loaders/abstract-asset-loader.ts:33](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/loaders/abstract-asset-loader.ts#L33)
+
+#### Inherited from
+
+[`AbstractAssetLoaderConfig`](../../abstract-asset-loader/interfaces/AbstractAssetLoaderConfig.md).[`retry`](../../abstract-asset-loader/interfaces/AbstractAssetLoaderConfig.md#retry)
+
+***
+
+### reviver?
+
+> `optional` **reviver?**: (`key`, `value`) => `unknown`
+
+Defined in: [src/asset/loaders/json-loader.ts:13](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/loaders/json-loader.ts#L13)
+
+JSON.parse reviver，与 JsonAssetOptions.reviver 一致
+
+#### Parameters
+
+##### key
+
+`string`
+
+##### value
+
+`unknown`
+
+#### Returns
+
+`unknown`
+
+***
+
+### scheduler?
+
+> `optional` **scheduler?**: [`AssetScheduler`](../../../asset-loader/interfaces/AssetScheduler.md)
+
+Defined in: [src/asset/loaders/abstract-asset-loader.ts:30](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/loaders/abstract-asset-loader.ts#L30)
+
+#### Inherited from
+
+[`AbstractAssetLoaderConfig`](../../abstract-asset-loader/interfaces/AbstractAssetLoaderConfig.md).[`scheduler`](../../abstract-asset-loader/interfaces/AbstractAssetLoaderConfig.md#scheduler)
+
+***
+
+### store?
+
+> `optional` **store?**: [`AssetStore`](../../../core/asset-store-impl/classes/AssetStore.md)
+
+Defined in: [src/asset/loaders/abstract-asset-loader.ts:26](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/loaders/abstract-asset-loader.ts#L26)
+
+共享缓存；默认 AssetStore.global
+
+#### Inherited from
+
+[`AbstractAssetLoaderConfig`](../../abstract-asset-loader/interfaces/AbstractAssetLoaderConfig.md).[`store`](../../abstract-asset-loader/interfaces/AbstractAssetLoaderConfig.md#store)
+
+***
+
+### timeoutMs?
+
+> `optional` **timeoutMs?**: `number`
+
+Defined in: [src/asset/loaders/abstract-asset-loader.ts:34](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/loaders/abstract-asset-loader.ts#L34)
+
+#### Inherited from
+
+[`AbstractAssetLoaderConfig`](../../abstract-asset-loader/interfaces/AbstractAssetLoaderConfig.md).[`timeoutMs`](../../abstract-asset-loader/interfaces/AbstractAssetLoaderConfig.md#timeoutms)

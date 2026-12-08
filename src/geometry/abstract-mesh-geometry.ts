@@ -5,6 +5,10 @@ import { ComputeMeshTangents } from "./geometry-util";
 import { Vector3 } from "../math/vector3";
 import { VERTEX_ATTRIBUTE_LOCATION, VERTEX_FORMAT, VERTEX_STEP_MODE } from "../constant";
 
+/**
+ * 网格几何体配置（含法线 / UV / 可选切线等网格属性）。
+ * @group 几何
+ */
 export interface AbstractMeshGeometryConfig extends AbstractGeometryConfig {
     generateTangents: boolean;
     /**
@@ -25,6 +29,10 @@ export interface MorphTargetData {
     tangents?: Float32Array | null;
 }
 
+/**
+ * 网格几何体抽象基类（索引几何 + 网格顶点属性：位置 / 法线 / UV / 可选切线 / 顶点色）。
+ * @group 几何
+ */
 export abstract class AbstractMeshGeometry extends AbstractIndexedGeometry {
     public static readonly UV_LOCATION = VERTEX_ATTRIBUTE_LOCATION.UV;
     public static readonly UV_LOCATION_KEY = 'uvLocation';
@@ -35,7 +43,6 @@ export abstract class AbstractMeshGeometry extends AbstractIndexedGeometry {
     /** 每顶点颜色顶点输入标准 location（固定排在切线之后） */
     public static readonly COLOR_LOCATION = VERTEX_ATTRIBUTE_LOCATION.VERTEX_COLOR;
     public static readonly COLOR_LOCATION_KEY = 'vertexColorLocation';
-    /** 第二套 UV（ADR-0003 Phase 5）：占用预留区第一个 location */
     public static readonly UV2_LOCATION = VERTEX_ATTRIBUTE_LOCATION.UV2;
     public static readonly UV2_LOCATION_KEY = 'uv2Location';
 
@@ -44,7 +51,6 @@ export abstract class AbstractMeshGeometry extends AbstractIndexedGeometry {
     // 覆盖已生成的数据。初始值统一在 computeTangents() 内显式设置。
     protected _normals!: Float32Array;
     protected _uvs!: Float32Array;
-    /** 第二套 UV（可选，ADR-0003 Phase 5）；null = 不提供 */
     protected _uv2s: Nullable<Float32Array> = null;
     /** uv2 的顶点槽位索引（-1 = 未启用） */
     protected _uv2SlotIndex = -1;
@@ -256,7 +262,6 @@ export abstract class AbstractMeshGeometry extends AbstractIndexedGeometry {
     }
 
     /**
-     * 声明第二套 UV（ADR-0003 Phase 5）。**必须在 `generateData()` 内调用**：
      * 槽位在 `initWebGPUBuffers()` 里追加，位于顶点色之后（不影响 0/2/3 的既有槽位顺序）。
      *
      * 长度必须等于 `顶点数 × 2`。

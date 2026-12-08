@@ -5,10 +5,18 @@ import { TextureCreateOptions, calcMaxMipLevel, isPowerOfTwo } from "./texture-o
 import { TEXTURE_FILTER_MODE, TEXTURE_FORMAT, TEXTURE_WRAP_MODE } from "../constant";
 import { COLOR_SPACE } from '../color/color-space';
 
+/**
+ * 基础纹理选项。
+ * @group 纹理
+ */
 export interface BaseTextureOptions extends TextureCreateOptions {
     usage?: GPUTextureUsage | number
 }
 
+/**
+ * 基础纹理（渲染附件 / 普通 2D 纹理的通用实现）。
+ * @group 纹理
+ */
 export class BaseTexture extends AbstractTexture<BaseTextureOptions> {
 
     constructor(name: string, opt: BaseTextureOptions) {

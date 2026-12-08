@@ -11,6 +11,7 @@ import type { Entity } from '../entity';
  *
  * 包围体口径必须与 `RenderSystem` 的剔除**逐字一致**（ADR-0004 §6.3）：
  * `worldSphere = transformSphereByMat44(component.localBoundingSphere, transform.worldMatrix)`。
+ * @group 空间
  */
 export interface SpatialEntry {
     component: GraphicComponent;
@@ -33,7 +34,10 @@ export interface SpatialEntry {
     node: OctreeNode | null;
 }
 
-/** 射线查询结果（`distance` 为 AABB 粗命中距离） */
+/**
+ * 射线查询结果（`distance` 为 AABB 粗命中距离）。
+ * @group 空间
+ */
 export interface SpatialRayHit {
     entry: SpatialEntry;
     distance: number;
@@ -51,17 +55,32 @@ const _nodeSphere = new Sphere(0, 0, 0, 1);
  *  - `remove` 不折叠空节点：折叠会让"移动物体频繁进出"变成反复 split/merge，
  *    对每帧刷新的场景反而更慢；
  *  - 节点级测试用**外接球**（`size·√3/2`），比 AABB 测试更保守但更便宜。
+ * @group 空间
  */
 export class OctreeNode {
+    /** 立方体区域最小角 X。 */
     public readonly minX: number;
+    /** 立方体区域最小角 Y。 */
     public readonly minY: number;
+    /** 立方体区域最小角 Z。 */
     public readonly minZ: number;
+    /** 区域边长。 */
     public readonly size: number;
+    /** 节点深度（根为 0）。 */
     public readonly depth: number;
 
+    /** 子节点（8 个）；`null` 表示叶子。 */
     public children: OctreeNode[] | null = null;
+    /** 本节点持有的条目（仅叶子存条目）。 */
     public entries: SpatialEntry[] = [];
 
+    /**
+     * @param minX 区域最小角 X
+     * @param minY 区域最小角 Y
+     * @param minZ 区域最小角 Z
+     * @param size 区域边长
+     * @param depth 节点深度（根为 0）
+     */
     constructor(minX: number, minY: number, minZ: number, size: number, depth: number) {
         this.minX = minX;
         this.minY = minY;
@@ -70,10 +89,20 @@ export class OctreeNode {
         this.depth = depth;
     }
 
+    /** 区域中心 X。 */
     public get centerX(): number { return this.minX + this.size * 0.5; }
+    /** 区域中心 Y。 */
     public get centerY(): number { return this.minY + this.size * 0.5; }
+    /** 区域中心 Z。 */
     public get centerZ(): number { return this.minZ + this.size * 0.5; }
 
+    /**
+     * 插入条目：按包围球中心下沉到合适子节点；超容量且未达限制时分裂。
+     * @param entry 条目
+     * @param maxDepth 最大深度
+     * @param maxItems 叶子最大条目数（超过则尝试分裂）
+     * @param minNodeSize 最小节点边长（小于则不继续分裂）
+     */
     public insert(entry: SpatialEntry, maxDepth: number, maxItems: number, minNodeSize: number): void {
         if (this.children) {
             this.children[this._octant(entry.cx, entry.cy, entry.cz)]
@@ -91,6 +120,11 @@ export class OctreeNode {
         }
     }
 
+    /**
+     * 移除条目（借助 `entry.node` O(1) 定位，不折叠空节点）。
+     * @param entry 条目
+     * @returns 是否成功移除
+     */
     public remove(entry: SpatialEntry): boolean {
         const node = entry.node;
         if (!node) return false;
@@ -101,6 +135,7 @@ export class OctreeNode {
         return true;
     }
 
+    /** 按点相对中心计算八分体索引（位掩码 x=1 / y=2 / z=4）。 */
     private _octant(cx: number, cy: number, cz: number): number {
         let octant = 0;
         if (cx >= this.centerX) octant |= 1;
@@ -109,6 +144,7 @@ export class OctreeNode {
         return octant;
     }
 
+    /** 分裂为 8 个子节点并把现有条目重新分配下去。 */
     private _split(maxDepth: number, maxItems: number, minNodeSize: number): void {
         const half = this.size * 0.5;
         const children: OctreeNode[] = new Array(8);
@@ -135,6 +171,11 @@ export class OctreeNode {
 
     // ---------- 查询 ----------
 
+    /**
+     * 视锥查询：把可能可见的条目追加到 `out`（保守，不会漏）。
+     * @param frustum 视锥
+     * @param out 输出数组
+     */
     public queryFrustum(frustum: Frustum, out: SpatialEntry[]): void {
         if (!this._intersectsFrustum(frustum, this.size * SQRT3_HALF)) return;
 
@@ -150,6 +191,14 @@ export class OctreeNode {
         for (let i = 0; i < 8; i++) children[i].queryFrustum(frustum, out);
     }
 
+    /**
+     * 球范围查询：把与查询球相交的条目追加到 `out`。
+     * @param cx 查询球心 X
+     * @param cy 查询球心 Y
+     * @param cz 查询球心 Z
+     * @param radius 查询半径
+     * @param out 输出数组
+     */
     public querySphere(cx: number, cy: number, cz: number, radius: number, out: SpatialEntry[]): void {
         const dx = cx - this.centerX;
         const dy = cy - this.centerY;
@@ -172,6 +221,16 @@ export class OctreeNode {
         for (let i = 0; i < 8; i++) children[i].querySphere(cx, cy, cz, radius, out);
     }
 
+    /**
+     * AABB 范围查询：把与查询盒相交的条目追加到 `out`。
+     * @param minX 查询盒最小 X
+     * @param minY 查询盒最小 Y
+     * @param minZ 查询盒最小 Z
+     * @param maxX 查询盒最大 X
+     * @param maxY 查询盒最大 Y
+     * @param maxZ 查询盒最大 Z
+     * @param out 输出数组
+     */
     public queryAabb(
         minX: number, minY: number, minZ: number,
         maxX: number, maxY: number, maxZ: number,
@@ -197,6 +256,11 @@ export class OctreeNode {
         for (let i = 0; i < 8; i++) children[i].queryAabb(minX, minY, minZ, maxX, maxY, maxZ, out);
     }
 
+    /**
+     * 射线查询：把与 AABB 粗命中的条目（含距离）追加到 `out`。
+     * @param ray 射线
+     * @param out 输出数组
+     */
     public raycast(ray: Ray, out: SpatialRayHit[]): void {
         const nodeHit = rayAabbRange(
             ray,
@@ -221,6 +285,7 @@ export class OctreeNode {
         for (let i = 0; i < 8; i++) children[i].raycast(ray, out);
     }
 
+    /** 用外接球做节点级视锥相交测试。 */
     private _intersectsFrustum(frustum: Frustum, radius: number): boolean {
         Algebra.Set4(_nodeSphere, this.centerX, this.centerY, this.centerZ, radius);
         return Geometry.frustumContainsSphere(frustum, _nodeSphere);

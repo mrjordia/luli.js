@@ -1,12 +1,16 @@
 import { Nullable } from '../util/nullable';
 import { GPGPU_BUFFER_ALIGNMENT, GpgpuDispatchSize, resolveGpgpuDispatchSize } from './gpgpu-config';
 
-/** 统一错误前缀，便于在控制台检索由 GPGPU 能力校验抛出的错误 */
+/**
+ * 统一错误前缀，便于在控制台检索由 GPGPU 能力校验抛出的错误。
+ * @group GPGPU
+ */
 export const GPGPU_ERROR_PREFIX = '[GpgpuLimits]';
 
 /**
  * 首期需要校验的设备限额子集（全部来自运行时 `device.limits`）。
  * 只收录与"计算"直接相关的项；图形侧限额仍由各自的渲染路径负责。
+ * @group GPGPU
  */
 export interface GpgpuLimitsSnapshot {
     /** 单个 workgroup 的调用总数上限 */
@@ -41,7 +45,7 @@ export interface GpgpuLimitsSnapshot {
  * 作用：
  *  - `device.limits` 缺字段（旧实现 / 单测 mock）时回退；
  *  - 纯函数单测无需真实设备即可覆盖边界；
- *  - 数值与 `PHASE-0-BASELINE.md` §5.2 保持一致，修改时必须同步文档。
+ * @group GPGPU
  */
 export const GPGPU_DEFAULT_LIMITS: Readonly<GpgpuLimitsSnapshot> = Object.freeze({
     maxComputeInvocationsPerWorkgroup: 256,
@@ -66,6 +70,7 @@ const LIMIT_KEYS = Object.keys(GPGPU_DEFAULT_LIMITS) as Array<keyof GpgpuLimitsS
  *
  * `bgra8unorm` 需要 `bgra8unorm-storage` 特性，未列入；
  * 若业务确需，应在 `Engine.Create` 申请该特性后显式扩展本集合。
+ * @group GPGPU
  */
 export const GPGPU_STORAGE_TEXTURE_FORMATS: ReadonlySet<GPUTextureFormat> = new Set<GPUTextureFormat>([
     'rgba8unorm', 'rgba8snorm', 'rgba8uint', 'rgba8sint',
@@ -77,7 +82,12 @@ export const GPGPU_STORAGE_TEXTURE_FORMATS: ReadonlySet<GPUTextureFormat> = new 
 
 const STORAGE_TEXTURE_FORMAT_LIST = Array.from(GPGPU_STORAGE_TEXTURE_FORMATS).join(', ');
 
-/** 是否为可用的 storage 纹理格式（核心规范范围） */
+/**
+ * 判断是否为可用的 storage 纹理格式（核心规范范围）。
+ * @param format 纹理格式
+ * @returns 可用返回 `true`
+ * @group GPGPU
+ */
 export function isStorageTextureFormat(format: GPUTextureFormat): boolean {
     return GPGPU_STORAGE_TEXTURE_FORMATS.has(format);
 }
@@ -118,6 +128,7 @@ function assertNonNegativeInteger(value: number, label: string): void {
  *  - 纯逻辑、无设备依赖：`resolve()` 可脱离 WebGPU 运行（单测友好）；
  *  - 只做"创建前的快速失败"，把 WebGPU 的延迟校验错误提前成可读的中文异常；
  *  - 所有错误信息以 `[GpgpuLimits]` 开头，便于业务侧统一捕获与上报。
+ * @group GPGPU
  */
 export class GpgpuLimits {
     private readonly _values: GpgpuLimitsSnapshot;
@@ -126,12 +137,20 @@ export class GpgpuLimits {
         this._values = values;
     }
 
-    /** 以规范默认值为底，叠加显式覆盖（非法覆盖会被忽略） */
+    /**
+     * 以规范默认值为底，叠加显式覆盖（非法覆盖会被忽略）。
+     * @param overrides 覆盖项
+     * @returns 新的限额实例
+     */
     public static resolve(overrides?: Partial<GpgpuLimitsSnapshot>): GpgpuLimits {
         return new GpgpuLimits(normalizeLimits(overrides));
     }
 
-    /** 读取真实设备限额；设备缺失或字段缺失时回退规范默认值 */
+    /**
+     * 读取真实设备限额；设备缺失或字段缺失时回退规范默认值。
+     * @param device 设备（可空）
+     * @returns 限额实例
+     */
     public static fromDevice(device?: Nullable<Pick<GPUDevice, 'limits'>>): GpgpuLimits {
         const raw = device?.limits as unknown as
             Partial<Record<keyof GpgpuLimitsSnapshot, unknown>> | undefined;
@@ -145,8 +164,13 @@ export class GpgpuLimits {
 
     /**
      * 校验 workgroup 规模（三轴线程数）。
-     * 注意：workgroup 规模无法从 `GPUComputePipeline` 反查，调用方必须与
-     * 着色器中的 `@workgroup_size` 声明保持一致。
+     *
+     * @remarks
+     * workgroup 规模无法从 `GPUComputePipeline` 反查，调用方必须与着色器中的 `@workgroup_size` 声明保持一致。
+     * @param x X 轴线程数
+     * @param y Y 轴线程数，默认 1
+     * @param z Z 轴线程数，默认 1
+     * @throws 任一轴或总调用数超限时抛出
      */
     public validateWorkgroupSize(x: number, y: number = 1, z: number = 1): void {
         const limits = this._values;
@@ -172,7 +196,11 @@ export class GpgpuLimits {
         }
     }
 
-    /** 校验 workgroup 共享内存占用（字节） */
+    /**
+     * 校验 workgroup 共享内存占用（字节）。
+     * @param bytes 占用字节数
+     * @throws 超过上限时抛出
+     */
     public validateWorkgroupStorage(bytes: number): void {
         assertNonNegativeInteger(bytes, 'workgroup 共享内存（字节）');
         const limit = this._values.maxComputeWorkgroupStorageSize;
@@ -183,7 +211,11 @@ export class GpgpuLimits {
 
     /**
      * 校验 dispatch 的线程组数量。
+     *
+     * @remarks
      * 允许 0（等价于本帧跳过该作业）；缺省 y / z 视为 1。
+     * @param size dispatch 组数（固定或间接）
+     * @throws 任一轴超限时抛出
      */
     public validateDispatchSize(size: GpgpuDispatchSize): void {
         const { x, y, z } = resolveGpgpuDispatchSize(size);
@@ -238,7 +270,11 @@ export class GpgpuLimits {
         }
     }
 
-    /** 校验单个 ShaderStage 的 storage 缓冲绑定数量 */
+    /**
+     * 校验单个 ShaderStage 的 storage 缓冲绑定数量。
+     * @param count 绑定数量
+     * @throws 超过上限时抛出
+     */
     public validateStorageBufferCount(count: number): void {
         assertNonNegativeInteger(count, 'storage 缓冲绑定数量');
         const limit = this._values.maxStorageBuffersPerShaderStage;
@@ -247,7 +283,11 @@ export class GpgpuLimits {
         }
     }
 
-    /** 校验单个 ShaderStage 的 storage 纹理绑定数量 */
+    /**
+     * 校验单个 ShaderStage 的 storage 纹理绑定数量。
+     * @param count 绑定数量
+     * @throws 超过上限时抛出
+     */
     public validateStorageTextureCount(count: number): void {
         assertNonNegativeInteger(count, 'storage 纹理绑定数量');
         const limit = this._values.maxStorageTexturesPerShaderStage;
@@ -256,7 +296,11 @@ export class GpgpuLimits {
         }
     }
 
-    /** 校验 uniform 缓冲绑定大小（> 0、4 字节对齐、≤ 单绑定上限） */
+    /**
+     * 校验 uniform 缓冲绑定大小（> 0、4 字节对齐、≤ 单绑定上限）。
+     * @param byteSize 绑定字节数
+     * @throws 非法或超限时抛出
+     */
     public validateUniformBufferBinding(byteSize: number): void {
         if (!Number.isInteger(byteSize) || byteSize <= 0) {
             throw new Error(`${GPGPU_ERROR_PREFIX} uniform 缓冲绑定大小必须是 > 0 的整数（字节），收到 ${byteSize}`);
@@ -272,7 +316,11 @@ export class GpgpuLimits {
         }
     }
 
-    /** 校验 storage 纹理格式（核心规范白名单） */
+    /**
+     * 校验 storage 纹理格式（核心规范白名单）。
+     * @param format 纹理格式
+     * @throws 不在白名单时抛出
+     */
     public validateStorageTextureFormat(format: GPUTextureFormat): void {
         if (!isStorageTextureFormat(format)) {
             throw new Error(
@@ -281,7 +329,10 @@ export class GpgpuLimits {
         }
     }
 
-    /** 导出可序列化快照（用于日志与设备基线采集） */
+    /**
+     * 导出可序列化快照（用于日志与设备基线采集）。
+     * @returns 限额快照副本
+     */
     public toJSON(): GpgpuLimitsSnapshot {
         return { ...this._values };
     }

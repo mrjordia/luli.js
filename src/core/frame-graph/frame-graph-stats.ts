@@ -2,14 +2,16 @@ import { RGAliasPlan } from './frame-graph-memory';
 import { RGCompileResult, RGPassPlan, RGResourceInfo } from './frame-graph-types';
 
 /**
- * Frame Graph 统计（ADR-0002 Phase 4）。
- *
  * 纯数据汇总：把「编译结果 + 别名规划 + 每 Pass 的 GPU/CPU 时间」整理成快照，
  * 供 `engine.frameGraphStats` 与调试面板消费。不依赖 WebGPU。
  */
 
-/** 单个 Pass 的统计。 */
+/**
+ * 单个 Pass 的统计。
+ * @group 帧图
+ */
 export interface FrameGraphPassStats {
+    /** Pass 名称。 */
     name: string;
     /** GPU 毫秒；无 `timestamp-query` 时为 `null`。 */
     gpuMs: number | null;
@@ -23,12 +25,16 @@ export interface FrameGraphPassStats {
     writes: string[];
 }
 
-/** 快照。 */
+/**
+ * 帧图统计快照。
+ * @group 帧图
+ */
 export interface FrameGraphStatsSnapshot {
     /** 采集时的帧号（由调用方提供）。 */
     frameId: number;
     /** 本次是否拿到了 GPU 计时。 */
     gpuTiming: boolean;
+    /** 各 Pass 的统计（按执行顺序）。 */
     passes: FrameGraphPassStats[];
     executedPasses: number;
     skippedPasses: number;
@@ -50,7 +56,12 @@ export interface FrameGraphStatsSnapshot {
     uniformOverflowFallbacks: number;
 }
 
-/** 空快照。 */
+/**
+ * 构建空快照（所有计数为 0）。
+ * @param frameId 帧号，默认 0
+ * @returns 空的统计快照
+ * @group 帧图
+ */
 export function emptyFrameGraphStats(frameId = 0): FrameGraphStatsSnapshot {
     return {
         frameId,
@@ -72,8 +83,13 @@ export function emptyFrameGraphStats(frameId = 0): FrameGraphStatsSnapshot {
 /**
  * 估算单 Pass 的带宽（字节/帧）。
  *
- * 口径：**读 + 写** 各自按资源全尺寸计一次（不含混合/压缩，也不扣除缓存命中），
+ * @remarks
+ * 口径：**读 + 写** 各自按资源全尺寸计一次（不含混合 / 压缩，也不扣除缓存命中），
  * 用途是横向比较各 Pass 的相对开销，而不是精确带宽测量。
+ * @param pass 目标 Pass（取其 reads / writes）
+ * @param resources 资源信息表（按名索引）
+ * @returns 估算带宽（字节/帧）
+ * @group 帧图
  */
 export function estimatePassBandwidth(
     pass: Pick<RGPassPlan, 'reads' | 'writes'>,
@@ -89,7 +105,10 @@ export function estimatePassBandwidth(
     return total;
 }
 
-/** 采集输入。 */
+/**
+ * 采集统计的输入。
+ * @group 帧图
+ */
 export interface FrameGraphStatsInput {
     frameId: number;
     result: RGCompileResult;
@@ -113,8 +132,12 @@ export interface FrameGraphStatsInput {
 /**
  * 构建统计快照。
  *
+ * @remarks
  * - `gpuMs` 缺省或某 Pass 没有值时，该 Pass 的 `gpuMs` 为 `null`；
  * - `gpuTiming` 为 true 仅当至少一个 Pass 拿到了 GPU 毫秒。
+ * @param input 采集输入
+ * @returns 统计快照
+ * @group 帧图
  */
 export function buildFrameGraphStats(input: FrameGraphStatsInput): FrameGraphStatsSnapshot {
     const resources = new Map(input.result.resources.map(r => [r.name, r] as const));
@@ -159,7 +182,12 @@ export function buildFrameGraphStats(input: FrameGraphStatsInput): FrameGraphSta
     };
 }
 
-/** 合并多份快照（多视口用）。 */
+/**
+ * 合并多份快照（多视口用：各计数字段求和、取最大帧号）。
+ * @param snapshots 快照数组
+ * @returns 合并后的快照
+ * @group 帧图
+ */
 export function mergeFrameGraphStats(
     snapshots: readonly FrameGraphStatsSnapshot[]
 ): FrameGraphStatsSnapshot {

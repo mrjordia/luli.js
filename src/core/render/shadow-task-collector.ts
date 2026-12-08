@@ -6,6 +6,10 @@ import {
     ATTACHMENT_LOAD_OP, ATTACHMENT_STORE_OP, DEPTH_COMPARE_MODE, 
 } from "../../constant";
 
+/**
+ * 阴影投射项（一个投射体及其几何 / 变换）。
+ * @group 渲染管
+ */
 export interface ShadowCasterItem {
     vertexBuffer: GPUBuffer;
     indexBuffer: GPUBuffer;
@@ -22,6 +26,10 @@ export interface ShadowCasterItem {
     instanceCount?: number;
 }
 
+/**
+ * 阴影任务（单个投射灯光的一次阴影渲染任务）。
+ * @group 渲染管
+ */
 export interface ShadowTask {
     light: AbstractLightComponent;
     arraySliceIndex: number;
@@ -40,6 +48,10 @@ export interface ShadowTask {
     viewportId?: string;
 }
 
+/**
+ * 阴影任务收集器：跨视口收集、编译与去重阴影任务（按视口隔离，避免重复渲染）。
+ * @group 渲染管
+ */
 export class ShadowTaskCollector {
     private static _tasks: ShadowTask[] = [];
 

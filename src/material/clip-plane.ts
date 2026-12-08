@@ -44,6 +44,10 @@ export const MATERIAL_UBO_FLOATS = UNIFORM_BUFFER_SIZE / 4; // 128
 /** 视为"无效法线"的长度阈值（避免除零产生 NaN 污染整个 UBO） */
 export const CLIP_PLANE_NORMAL_EPSILON = 1e-8;
 
+/**
+ * 裁剪平面打包（写入材质 UBO）选项。
+ * @group 材质
+ */
 export interface ClipPlanePackOptions {
     /** 平面组合语义：false=并集（任一平面外即丢弃），true=交集（全部平面外才丢弃） */
     intersection?: boolean;
@@ -53,6 +57,10 @@ export interface ClipPlanePackOptions {
     floatOffset?: number;
 }
 
+/**
+ * 裁剪平面打包结果（实际写入的世界 / 本地空间平面数量）。
+ * @group 材质
+ */
 export interface ClipPlanePackResult {
     /** 实际写入的世界空间平面数（≤ {@link MAX_WORLD_CLIP_PLANES}） */
     worldCount: number;

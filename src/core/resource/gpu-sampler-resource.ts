@@ -3,6 +3,10 @@ import { AbstractResource } from "./abstract-resource";
 import { RESOURCE_TYPE } from '../../constant';
 import { getGPUDevice } from '../gpu-device-provider';
 
+/**
+ * `GPUSampler` 资源封装。
+ * @group 资源
+ */
 export class GPUSamplerResource extends AbstractResource {
   public readonly type = RESOURCE_TYPE.SAMPLER;
   public destroyed = false;

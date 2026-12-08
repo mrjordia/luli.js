@@ -17,8 +17,6 @@ import {
 } from './frame-graph-types';
 
 /**
- * Frame Graph 执行器（ADR-0002 Phase 2）。
- *
  * 职责边界（与 ADR §七 / §八 一致）：
  * - **只录制**：把每个 Pass 的全屏绘制写入调用方传入的 `RenderCommandQueue`，
  *   **不 `submit`**，从而不改变 `GroupPresenter` 的输出时机与清屏令牌；
@@ -27,7 +25,10 @@ import {
  * - 瞬态资源由 `RGTransientResources` 按别名规划提供。
  */
 
-/** 单个 Pass 的执行上下文。 */
+/**
+ * 单个 Pass 的执行上下文（由执行器在录制时提供）。
+ * @group 帧图
+ */
 export interface RGPassIO {
     readonly passName: string;
     /**
@@ -62,7 +63,6 @@ export interface RGPassIO {
      *
      * 复用现有 `POST_BLIT` 编码路径；`loadOp` 取自编译结果，
      * `clearValue` 默认全透明黑；`dynamicOffsets` 透传给 `setBindGroup`
-     * （Phase C2：由 `UniformArena` 的槽位提供）。
      */
     draw(
         target: string,
@@ -72,12 +72,18 @@ export interface RGPassIO {
     ): void;
 }
 
-/** Pass 实现（声明式 Pass 的运行时部分）。 */
+/**
+ * Pass 实现（声明式 Pass 的运行时部分）。
+ * @group 帧图
+ */
 export interface RGPassExecutor {
     execute(io: RGPassIO): void;
 }
 
-/** 执行选项。 */
+/**
+ * 帧图执行选项。
+ * @group 帧图
+ */
 export interface RGExecuteOptions {
     /** 目标命令队列（必须是当前视口的队列）。 */
     queue: RenderCommandQueue;
@@ -114,7 +120,10 @@ export interface RGExecuteOptions {
     camera?: RGPostCamera;
 }
 
-/** 执行结果（诊断）。 */
+/**
+ * 执行结果（诊断）。
+ * @group 帧图
+ */
 export interface RGExecuteResult {
     /** 实际录制的 Pass（按执行顺序）。 */
     executed: string[];
@@ -122,7 +131,10 @@ export interface RGExecuteResult {
     skipped: string[];
 }
 
-/** 每个槽位对应的物理纹理提供者。 */
+/**
+ * 每个槽位对应的物理纹理提供者。
+ * @group 帧图
+ */
 export interface RGTransientTexture {
     readonly slot: RGAliasSlot;
     /** 纹理视图（作为渲染附件写入 / 作为纹理读取）。 */
@@ -132,6 +144,7 @@ export interface RGTransientTexture {
 
 /**
  * 瞬态资源集合：按别名规划持有物理纹理，并按逻辑名解析视图。
+ * @group 帧图
  */
 export class RGTransientResources {
     private readonly _plan: RGAliasPlan;
@@ -184,7 +197,13 @@ export class RGTransientResources {
     }
 }
 
-/** 用 `RenderTarget` 创建瞬态物理纹理（单采样、无深度）。 */
+/**
+ * 用 {@link RenderTarget} 创建瞬态物理纹理（单采样、无深度）。
+ * @param renderer 渲染器（用于创建离屏 RenderTarget）
+ * @param plan 别名规划
+ * @returns 瞬态资源集合
+ * @group 帧图
+ */
 export function createRenderTargetTransients(
     renderer: Renderer,
     plan: RGAliasPlan
@@ -212,7 +231,12 @@ const DEFAULT_CLEAR_VALUE: GPUColor = { r: 0, g: 0, b: 0, a: 0 };
 /**
  * 按编译结果执行 Frame Graph。
  *
- * 纯录制：所有命令进入 `options.queue`，由调用方（视口循环）统一 `submit`。
+ * @remarks
+ * 纯录制：所有命令进入 `options.queue`，由调用方（视口循环）统一 `submit`；
+ * 缺失实现的 Pass 会被跳过并记录。
+ * @param options 执行选项（队列 / 视口 / 编译结果 / 外部视图 / 瞬态 / arena 等）
+ * @returns 实际录制与跳过的 Pass 名单
+ * @group 帧图
  */
 export function executeFrameGraph(options: RGExecuteOptions): RGExecuteResult {
     const { queue, viewport, result, externalViews, transients, passes, onPassRecorded, timer } = options;

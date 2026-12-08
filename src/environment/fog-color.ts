@@ -9,6 +9,9 @@ import type { Environment } from './environment';
  *
  * `Environment.averageColor` 是线性值，这里转回 sRGB 再打包成 hex
  * （`packFog` 会再按 `colorSpace` 转回线性，所以往返是自洽的）。
+ * @param environment 环境实例
+ * @returns `0xRRGGBB` 形式的雾色（sRGB 输入约定）
+ * @group 环境
  */
 export function environmentFogColor(environment: Environment): number {
     const [lr, lg, lb] = environment.averageColor;

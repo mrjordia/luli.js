@@ -1,0 +1,45 @@
+[**luli.js API文档**](../../../../../README.md)
+
+***
+
+[luli.js API文档](../../../../../modules.md) / [asset/formats/gltf/gltf-parser](../README.md) / GltfParser
+
+# Class: GltfParser
+
+Defined in: [src/asset/formats/gltf/gltf-parser.ts:51](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-parser.ts#L51)
+
+glTF/GLB 纯解析器。
+
+不包含缓存、引用计数、AssetStore 逻辑；GltfLoader / GltfModelLoader 负责编排。
+
+## Constructors
+
+### Constructor
+
+> **new GltfParser**(): `GltfParser`
+
+#### Returns
+
+`GltfParser`
+
+## Methods
+
+### parse()
+
+> **parse**(`url`, `options?`): `Promise`\<[`GltfAssetResource`](../../gltf-asset/classes/GltfAssetResource.md)\>
+
+Defined in: [src/asset/formats/gltf/gltf-parser.ts:52](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-parser.ts#L52)
+
+#### Parameters
+
+##### url
+
+`string`
+
+##### options?
+
+[`GltfParserOptions`](../interfaces/GltfParserOptions.md) = `{}`
+
+#### Returns
+
+`Promise`\<[`GltfAssetResource`](../../gltf-asset/classes/GltfAssetResource.md)\>

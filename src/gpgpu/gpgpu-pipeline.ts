@@ -12,6 +12,7 @@ const ERROR_PREFIX = '[GpgpuPipelineCache]';
 /** workgroup 三轴规模（必须与着色器 `@workgroup_size` 一致） */
 export type GpgpuWorkgroupSize = readonly [number, number, number];
 
+/** GPGPU 计算管线描述。 */
 export interface GpgpuPipelineDesc {
     /** 调试标签 */
     name?: string;
@@ -29,6 +30,7 @@ export interface GpgpuPipelineDesc {
     constants?: Record<string, number>;
 }
 
+/** GPGPU 计算管线缓存配置。 */
 export interface GpgpuPipelineCacheConfig {
     name?: string;
     limits?: GpgpuLimits;

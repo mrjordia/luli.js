@@ -17,7 +17,6 @@ struct VertexOutMeshStandard {
     @location(7) vertexColor: vec4f,
 #endif
 #ifdef USE_UV2
-    /* 第二套 UV（lightmap，ADR-0003 Phase 5） */
     @location(8) uv2: vec2f,
 #endif
 }

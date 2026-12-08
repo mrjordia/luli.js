@@ -9,13 +9,14 @@ import { normalizeAssetUrl } from '../core/asset-key';
 import { TEXTURE_FORMAT } from '../../constant';
 import { AbstractAssetLoader, AbstractAssetLoaderConfig } from './abstract-asset-loader';
 
+/** HDR 图片加载器配置。 */
 export interface HdrImageLoaderConfig extends AbstractAssetLoaderConfig {
     /** 失败兜底：'reject'（默认，失败即抛出）/ 'black'（1×1 黑环境，保证链路不断） */
     fallback?: 'reject' | 'black';
 }
 
 /**
- * HDR 环境贴图 Loader（ADR-0003 Phase 1）。
+ * HDR 环境贴图 Loader。
  *
  * 与 `ImageLoader` 并列而不是合并：`AssetSystem` 按 `ASSET_TYPE` 路由，
  * `.hdr` 走 RGBE 解码 + `queue.writeTexture`，与 `createImageBitmap` 路径完全不同。

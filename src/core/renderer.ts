@@ -16,14 +16,27 @@ import {
     resolveColorManagement,
 } from '../color/color-management';
 
+/**
+ * WebGPU 画布上下文快照（context + 交换链格式 + 尺寸）。
+ * @group 引擎
+ */
 export interface WebGPUDeviceContext {
+    /** Canvas 的 WebGPU 上下文。 */
     context: GPUCanvasContext;
+    /** 交换链纹理格式。 */
     format: GPUTextureFormat;
+    /** 逻辑尺寸（宽 / 高）。 */
     size: { width: number; height: number };
 }
 
+/**
+ * 渲染器配置。
+ * @group 引擎
+ */
 export interface RendererConfig {
+    /** 目标 Canvas。 */
     canvas: HTMLCanvasElement;
+    /** 是否开启 MSAA 抗锯齿，默认 true。 */
     antialias?: boolean;
     /**
      * Canvas alpha mode。
@@ -32,22 +45,35 @@ export interface RendererConfig {
      * 直接 `new Renderer` 时仍使用 `PREMULTIPLIED` 默认值。
      */
     alphaMode?: ALPHA_MODE;
+    /** 是否启用深度缓冲，默认 true。 */
     depth?: boolean;
+    /** 是否启用模板缓冲，默认 false。 */
     stencil?: boolean;
+    /** GPU 功耗偏好，默认 HIGH_PERFORMANCE。 */
     powerPreference?: GPU_POWER_PREFERENCE;
+    /** 设备像素比，默认 1。 */
     pixelRatio?: number;
+    /** 逻辑宽度，默认 800。 */
     width?: number;
+    /** 逻辑高度，默认 600。 */
     height?: number;
     /**
      * 颜色管理配置。
      * `Engine.Create` 会传入已解析值；直接 `new Renderer` 时使用默认 `AUTO`。
-     * Phase 3 起参与 HDR 目标与输出变换。
      */
     colorManagement?: Partial<ColorManagementConfig>;
     /** HDR（rgba16float）可用采样数；0 表示不支持。由 Engine 探测后注入。 */
     hdrSampleCount?: number;
 }
 
+/**
+ * 渲染器：封装 Canvas / WebGPU 上下文、交换链、渲染附件、管线与 Pass 控制器。
+ *
+ * @remarks
+ * 通常由 `Engine` 创建与管理，承载每帧的附件重建、后处理 uniform arena、
+ * 颜色清屏令牌等基础设施；一般无需直接实例化。
+ * @group 引擎
+ */
 export class Renderer {
     private _config: Required<RendererConfig>;
     private _colorManagement: ResolvedColorManagementConfig;
@@ -57,7 +83,6 @@ export class Renderer {
     /**
      * 当前帧共享 HDR 场景目标是否已经被清屏。
      *
-     * Multiview Phase 4：与 `_canvasCleared` **相互独立**。
      * 之前两者共用同一个令牌，导致「共享场景清屏」会顺带消耗 Canvas 令牌，
      * 组级 Present 只能依赖「整屏覆盖」才正确。
      */
@@ -97,7 +122,6 @@ export class Renderer {
             ...config
         };
 
-        // Phase 0：仅解析并保存；渲染路径仍使用原有格式/alphaMode/着色器。
         this._colorManagement = resolveColorManagement(this._config.colorManagement);
         this._hdrSampleCount = Math.max(0, Math.floor(this._config.hdrSampleCount ?? 0));
 
@@ -235,7 +259,6 @@ export class Renderer {
      * 申请本帧第一次共享 HDR 场景目标的颜色清屏。
      *
      * 与 `claimCanvasClear()` 使用**独立令牌**：
-     * 清共享场景目标不会影响 Canvas 的清屏归属（Multiview Phase 4 契约 C3）。
      */
     public claimSharedSceneClear(): boolean {
         if (this._sharedSceneCleared) return false;

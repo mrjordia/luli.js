@@ -3,6 +3,10 @@ import { AbstractResource } from "./abstract-resource";
 import { RESOURCE_TYPE } from '../../constant';
 import { getGPUDevice } from '../gpu-device-provider';
 
+/**
+ * `GPUTexture` 资源封装（含纹理视图缓存）。
+ * @group 资源
+ */
 export class GPUTextureResource extends AbstractResource {
   public readonly type = RESOURCE_TYPE.TEXTURE;
   public destroyed = false;

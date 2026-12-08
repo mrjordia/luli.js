@@ -20,7 +20,7 @@ export interface AssetLoadOptions {
     scheduler?: AssetScheduler | null;
 }
 
-/** 并发调度器最小契约；Phase 1 实现见 asset/core/asset-scheduler.ts。 */
+/** 资产加载调度器接口（并发 / 重试 / 取消）。 */
 export interface AssetScheduler {
     schedule<T>(task: () => Promise<T>, signal?: AbortSignal): Promise<T>;
 }

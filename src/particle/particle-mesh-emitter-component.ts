@@ -10,6 +10,7 @@ import { DEFAULT_PARTICLE_CAPACITY, ParticleEmitterConfig } from './particle-con
 import { ParticleMeshEmitter } from './particle-mesh-emitter';
 import { PARTICLE_STATS_TYPE } from './particle-stats';
 
+/** 网格粒子发射器组件的图形配置。 */
 export interface ParticleMeshGraphicConfig extends InstancedMeshComponentConfig {
     /**
      * 是否把每实例颜色 alpha 乘进最终 alpha（默认 true）。

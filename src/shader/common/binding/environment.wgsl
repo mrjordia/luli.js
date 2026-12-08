@@ -1,5 +1,4 @@
-// 环境 / IBL 绑定（ADR-0003 Phase 3）
-//
+
 // 位置：与灯光同组（`bindGroupLight` = group 1）。`maxBindGroups = 4` 已满，
 // 所以环境复用「scene 组」而不是新开第 5 组（见 ADR-0003 §3）。
 //
@@ -7,7 +6,6 @@
 //   x = intensity（环境整体强度；材质侧再乘 `ubo.reflectionIntensity`）
 //   y = specularMipCount（roughness → mip 的映射范围）
 //   z = flags（bit0 = 有 specular cube，bit1 = 有 SH9；0 表示无环境 → 全部返回 0）
-//   w = rotation（环境绕 +Y 的旋转弧度；Phase 6）
 //
 // 数据来源：`EnvironmentRegistry` 生成的 PMREM cube + SH9 + 全局 BRDF LUT。
 
@@ -33,7 +31,6 @@ const SH_A0: f32 = 3.14159265;
 const SH_A1: f32 = 2.09439510;
 const SH_A2: f32 = 0.78539816;
 
-/// 世界方向 → 环境空间（环境绕 +Y 旋转了 `params.w` 弧度；Phase 6）
 /// 与 `environment/rotation.ts` 的 `rotateEnvironmentDirection` 逐字对应。
 fn rotateEnvDir(d: vec3f) -> vec3f {
     let a = environment.params.w;

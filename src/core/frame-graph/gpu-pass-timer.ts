@@ -1,7 +1,6 @@
 import { Nullable } from '../../util/nullable';
 
 /**
- * Pass 级 GPU 计时（ADR-0002 Phase 4，`timestamp-query`）。
  *
  * 设计要点：
  * - **可选能力**：设备未启用 `timestamp-query` 时 `available === false`，所有方法退化为 no-op；
@@ -15,6 +14,7 @@ import { Nullable } from '../../util/nullable';
  * timer.resolve(encoder, usedSlots);             // 提交前 resolve + copy
  * const ms = timer.poll();                       // 下一帧读取
  * ```
+ * @group 帧图
  */
 export class GpuPassTimer {
     private readonly _device: Nullable<GPUDevice>;
@@ -29,6 +29,10 @@ export class GpuPassTimer {
     private _latest: Float32Array | null = null;
     private _destroyed = false;
 
+    /**
+     * @param device GPU 设备（可为 `null`，此时计时器不可用）
+     * @param maxPasses 预留的最大 Pass 数（决定 query 槽位容量），默认 32
+     */
     constructor(device: Nullable<GPUDevice>, maxPasses = 32) {
         this._device = device;
         this._maxPasses = Math.max(1, Math.floor(maxPasses));
@@ -59,13 +63,18 @@ export class GpuPassTimer {
         }
     }
 
-    /** 设备是否支持并已成功创建计时资源。 */
+    /**
+     * 判断设备是否支持 `timestamp-query` 计时。
+     * @param device GPU 设备（可为 `null`）
+     * @returns 支持返回 `true`
+     */
     public static isSupported(device: Nullable<GPUDevice>): boolean {
         return !!device
             && typeof device.createQuerySet === 'function'
             && device.features?.has?.('timestamp-query') === true;
     }
 
+    /** 计时器当前是否可用（已成功创建 query 与回读缓冲）。 */
     public get available(): boolean {
         return this._available
             && !!this._querySet
@@ -73,16 +82,24 @@ export class GpuPassTimer {
             && !!this._stagingBuffer;
     }
 
+    /** 预留的最大 Pass 数。 */
     public get maxPasses(): number {
         return this._maxPasses;
     }
 
-    /** 最近一次成功回读的每 Pass 毫秒（按槽位顺序；可能为 null）。 */
+    /**
+     * 最近一次成功回读的每 Pass 毫秒。
+     * @returns 按槽位顺序的毫秒数组；尚无结果时为 `null`
+     */
     public get latest(): Float32Array | null {
         return this._latest;
     }
 
-    /** 某个槽位的 `timestampWrites`；不可用时返回 undefined。 */
+    /**
+     * 取某个槽位对应的 `timestampWrites`。
+     * @param slot 槽位序号（`[0, maxPasses)`）
+     * @returns 可传给 `beginRenderPass` 的时间戳写入；不可用 / 越界时为 `undefined`
+     */
     public writesFor(slot: number): GPURenderPassTimestampWrites | undefined {
         if (!this.available) return undefined;
         const index = Math.floor(slot);
@@ -100,6 +117,7 @@ export class GpuPassTimer {
      * 自己创建并提交一个微型编码器（`resolveQuerySet` + `copyBufferToBuffer`），
      * 因此不依赖 `RenderCommandQueue` 内部编码器；上一帧的 query 值此时仍有效
      * （本帧的 Pass 尚未写入）。
+     * @param usedSlots 上一帧实际使用的槽位数
      */
     public resolvePrevious(usedSlots: number): void {
         if (!this.available || this._pending || !this._device) return;
@@ -190,11 +208,15 @@ export class GpuPassTimer {
             });
     }
 
-    /** 读取最近一次完成的时间戳（不阻塞）。 */
+    /**
+     * 读取最近一次完成的时间戳（不阻塞）。
+     * @returns 每 Pass 毫秒数组；尚无结果时为 `null`
+     */
     public poll(): Float32Array | null {
         return this._latest;
     }
 
+    /** 销毁计时资源并清空结果。 */
     public destroy(): void {
         if (this._destroyed) return;
         this._destroyed = true;

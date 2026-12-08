@@ -1,3 +1,7 @@
+/**
+ * 音频系统配置。
+ * @group 音频
+ */
 export interface AudioSystemConfig {
     /** AudioContext latencyHint，默认 interactive */
     latencyHint?: AudioContextLatencyCategory;

@@ -8,6 +8,7 @@ import { createAbortError } from '../core/abort';
 import { normalizeAssetUrl } from '../core/asset-key';
 import { AbstractAssetLoader, AbstractAssetLoaderConfig } from './abstract-asset-loader';
 
+/** 音频加载器配置。 */
 export interface AudioLoaderConfig extends AbstractAssetLoaderConfig {
     /** 默认是否使用流式模式，默认 false */
     streaming?: boolean;

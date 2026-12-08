@@ -2,6 +2,10 @@ import { Renderer } from "../renderer";
 import { Viewport } from "../viewport";
 import { isRenderTarget } from "../render-target";
 
+/**
+ * Pass 控制器：管理 `GPURenderPassEncoder` 的开启 / 结束与深度清屏。
+ * @group 渲染管
+ */
 export class PassController {
     public currentPass: GPURenderPassEncoder | null = null;
     public currentViewport: Viewport | null = null;

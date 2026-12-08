@@ -2,10 +2,23 @@ import { COMPONENT_TYPE } from "../constant";
 import { UUIDGenerator } from "../util/uuid";
 import { Entity } from "./entity";
 
+/**
+ * 组件基础配置。
+ * @group 场景实体
+ */
 export interface ComponentConfig {
+    /** 组件名称（可选，便于调试与日志）。 */
     name?: string;
 }
 
+/**
+ * 组件抽象基类（Ecs 组件）。
+ *
+ * @remarks
+ * 组件通过 {@link COMPONENT_TYPE} 标识类型，挂载到 {@link Entity} 上并参与系统更新。
+ * 生命周期：`onAttach`（挂载）→ 每帧由系统读取 → `onDetach`（卸载）→ `destroy`（释放资源）。
+ * @group 场景实体
+ */
 export abstract class Component {
     public readonly id = UUIDGenerator.generate();
     public readonly name: string;

@@ -10,6 +10,7 @@ export enum ASSET_ERROR_PHASE {
     UNKNOWN = 'unknown',
 }
 
+/** 资产加载错误配置。 */
 export interface AssetLoadErrorConfig {
     key: string;
     assetType: ASSET_TYPE;

@@ -1,6 +1,6 @@
 {
   "entryPoints": [
-    "src/**/*"
+    "src/**/*.ts"
   ],
   "out": "./doc",
   "name": "luli.js API文档",

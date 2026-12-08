@@ -3,9 +3,9 @@ import { COLOR_SCOPE, MULTIVIEW_RESOURCE_MODE } from './multiview-plan';
 /**
  * 多视口资源策略（组级配置）。
  *
- * 对应 `MULTIVIEW-CONTRACT.md` 契约 C1 / Phase 3：
  * 把「颜色/深度是否共享」从隐式推导提升为**显式策略**，
  * 同时为后续「部分共享（颜色独立 + 深度共享）」预留字段。
+ * @group 渲染管
  */
 export interface MultiviewConfig {
     /**
@@ -40,14 +40,15 @@ export interface MultiviewConfig {
     colorScope: COLOR_SCOPE;
 }
 
-/** 解析后的只读配置；所有字段均有确定值。 */
+/**
+ * 解析后的只读配置（所有字段均有确定值）。
+ * @group 渲染管
+ */
 export type ResolvedMultiviewConfig = Readonly<MultiviewConfig>;
 
 /**
- * 默认值：
- * - `AUTO`：与 Phase F 行为一致（按条件推导）；
- * - 颜色 / 深度均参与共享；
- * - 回退时告警一次。
+ * 默认值（颜色 / 深度均参与共享；回退时告警一次）。
+ * @group 渲染管
  */
 export const DEFAULT_MULTIVIEW_CONFIG: ResolvedMultiviewConfig = Object.freeze({
     resourceMode: MULTIVIEW_RESOURCE_MODE.AUTO,
@@ -57,7 +58,12 @@ export const DEFAULT_MULTIVIEW_CONFIG: ResolvedMultiviewConfig = Object.freeze({
     colorScope: COLOR_SCOPE.AUTO,
 });
 
-/** 是否为合法的颜色作用域。 */
+/**
+ * 判断值是否为合法的颜色作用域。
+ * @param value 待判定值
+ * @returns 合法返回 `true`
+ * @group 渲染管
+ */
 export function isColorScope(value: unknown): value is COLOR_SCOPE {
     switch (value) {
         case COLOR_SCOPE.AUTO:
@@ -69,7 +75,12 @@ export function isColorScope(value: unknown): value is COLOR_SCOPE {
     }
 }
 
-/** 是否为合法的资源策略。 */
+/**
+ * 判断值是否为合法的多视口资源策略。
+ * @param value 待判定值
+ * @returns 合法返回 `true`
+ * @group 渲染管
+ */
 export function isMultiviewResourceMode(value: unknown): value is MULTIVIEW_RESOURCE_MODE {
     switch (value) {
         case MULTIVIEW_RESOURCE_MODE.AUTO:
@@ -97,8 +108,12 @@ function withoutUndefined<T extends object>(source?: Partial<T>): Partial<T> {
 /**
  * 解析多视口策略配置。
  *
+ * @remarks
  * - 非法值回退默认值，不抛异常；
  * - `undefined` 视为未覆盖，保证设备恢复等场景能继承上游配置。
+ * @param base 部分配置覆盖（可含 `undefined`）
+ * @returns 冻结的完整配置
+ * @group 渲染管
  */
 export function resolveMultiviewConfig(
     base?: Partial<MultiviewConfig>
@@ -130,20 +145,27 @@ export function resolveMultiviewConfig(
 }
 
 /**
- * 是否请求了「颜色/深度分离」的部分共享。
+ * 是否请求了「颜色 / 深度分离」的部分共享。
  *
+ * @remarks
  * 首期不支持 → 计划器会给出 `PARTIAL_SHARE_UNSUPPORTED` 并回退全私有。
+ * @param config 已解析的配置
+ * @returns 请求了部分共享返回 `true`
+ * @group 渲染管
  */
 export function isPartialShareRequested(config: ResolvedMultiviewConfig): boolean {
     return !config.sharedColor || !config.sharedDepth;
 }
 
 /**
- * 导出**可序列化**的策略快照（Phase 6）。
+ * 序列化为纯数据配置（只含已知字段，可写入 JSON / 配置存储）。
  *
- * 只包含已知字段的纯数据副本，可直接写入 JSON / 配置存储；
- * 反向用 `resolveMultiviewConfig()` 还原（它接受 `Partial<MultiviewConfig>`），
+ * @remarks
+ * 反向用 `resolveMultiviewConfig()` 还原（接受 `Partial<MultiviewConfig>`），
  * 因此 `resolveMultiviewConfig(serializeMultiviewConfig(cfg))` 与 `cfg` 等价。
+ * @param config 已解析的配置
+ * @returns 纯数据配置副本
+ * @group 渲染管
  */
 export function serializeMultiviewConfig(config: ResolvedMultiviewConfig): MultiviewConfig {
     return {

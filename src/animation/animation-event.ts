@@ -20,6 +20,7 @@ export interface AnimationEvent {
     keyframeEvent: AnimationKeyframeEvent | null;
 }
 
+/** 动画事件监听函数。 */
 export type AnimationEventListener = (event: AnimationEvent) => void;
 
 /** 由 AnimationComponent 注入到 AnimationState 的事件派发器 */

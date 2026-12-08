@@ -16,6 +16,7 @@ export interface GpgpuBufferBindingLayout {
     minBindingSize?: number;
 }
 
+/** GPGPU 纹理绑定布局。 */
 export interface GpgpuTextureBindingLayout {
     binding: number;
     kind: 'texture';
@@ -24,6 +25,7 @@ export interface GpgpuTextureBindingLayout {
     multisampled?: boolean;
 }
 
+/** GPGPU 存储纹理绑定布局。 */
 export interface GpgpuStorageTextureBindingLayout {
     binding: number;
     kind: 'storage-texture';
@@ -33,12 +35,14 @@ export interface GpgpuStorageTextureBindingLayout {
     viewDimension?: GPUTextureViewDimension;
 }
 
+/** GPGPU 采样器绑定布局。 */
 export interface GpgpuSamplerBindingLayout {
     binding: number;
     kind: 'sampler';
     type?: GPUSamplerBindingType;
 }
 
+/** GPGPU 绑定布局条目联合类型。 */
 export type GpgpuBindingLayoutEntry =
     | GpgpuBufferBindingLayout
     | GpgpuTextureBindingLayout
@@ -57,6 +61,7 @@ export interface GpgpuBindGroupLayoutDesc {
     entries: GpgpuBindingLayoutEntry[];
 }
 
+/** GPGPU 绑定组布局描述数组。 */
 export type GpgpuBindGroupLayoutDescs = ReadonlyArray<GpgpuBindGroupLayoutDesc>;
 
 /** 单条绑定的稳定键（与 entries 顺序无关） */

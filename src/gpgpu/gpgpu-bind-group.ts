@@ -5,6 +5,7 @@ import { GpgpuTexture } from './gpgpu-texture';
 
 const ERROR_PREFIX = '[GpgpuBindGroup]';
 
+/** GPGPU 缓冲绑定值。 */
 export interface GpgpuBufferBindingValue {
     kind: 'buffer';
     buffer: GpgpuBuffer;
@@ -14,6 +15,7 @@ export interface GpgpuBufferBindingValue {
     size?: number;
 }
 
+/** GPGPU 纹理绑定值。 */
 export interface GpgpuTextureBindingValue {
     kind: 'texture';
     texture: GpgpuTexture;
@@ -21,28 +23,33 @@ export interface GpgpuTextureBindingValue {
     view?: GPUTextureViewDescriptor;
 }
 
+/** GPGPU 纹理视图绑定值。 */
 export interface GpgpuViewBindingValue {
     kind: 'view';
     /** 外部持有的纹理视图（生命周期由调用方管理） */
     view: GPUTextureView;
 }
 
+/** GPGPU 采样器绑定值。 */
 export interface GpgpuSamplerBindingValue {
     kind: 'sampler';
     sampler: GPUSampler;
 }
 
+/** GPGPU 绑定值联合类型（缓冲 / 纹理 / 视图 / 采样器）。 */
 export type GpgpuBindingValue =
     | GpgpuBufferBindingValue
     | GpgpuTextureBindingValue
     | GpgpuViewBindingValue
     | GpgpuSamplerBindingValue;
 
+/** GPGPU 绑定组条目（binding + 资源值）。 */
 export interface GpgpuBindGroupEntry {
     binding: number;
     value: GpgpuBindingValue;
 }
 
+/** GPGPU 绑定组描述。 */
 export interface GpgpuBindGroupDesc {
     /** 目标布局（取自 `GpgpuComputePipeline.bindGroupLayout()` 或 `GpgpuBindingLayout`） */
     layout: GPUBindGroupLayout;

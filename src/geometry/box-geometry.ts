@@ -23,6 +23,10 @@ interface FaceConfig {
     reverseWinding: boolean;
 }
 
+/**
+ * 立方体几何体配置。
+ * @group 几何
+ */
 export interface BoxGeometryConfig extends AbstractMeshGeometryConfig {
     width: number;
     height: number;
@@ -32,6 +36,10 @@ export interface BoxGeometryConfig extends AbstractMeshGeometryConfig {
     depthSegments: number;
 }
 
+/**
+ * 立方体（Box）几何体。
+ * @group 几何
+ */
 export class BoxGeometry extends AbstractMeshGeometry {
 
     constructor(config: Partial<BoxGeometryConfig> = {}) {

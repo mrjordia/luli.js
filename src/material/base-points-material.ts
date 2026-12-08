@@ -7,9 +7,17 @@ import type { MaterialShaderContext } from './material-shader-context';
 import { ResourceManager } from "../core/resource/resource-manager";
 import { GPUBufferResource } from "../core/resource/gpu-buffer-resource";
 
+/**
+ * 点材质配置（基础）。
+ * @group 材质
+ */
 export interface BasePointsMaterialConfig extends AbstractMaterialConfig {
 }
 
+/**
+ * 点材质（供 `BasePointsGeometry` 等点集几何使用）。
+ * @group 材质
+ */
 export class BasePointsMaterial extends AbstractMaterial {
 
     public static readonly BINDING_TEXTURE_ALBEDO = 2;

@@ -19,8 +19,10 @@ import {
     GltfRoot,
 } from './gltf-types';
 
+/** glTF 蒙皮模式（true / false / 'auto'）。 */
 export type GltfSkinnedMode = boolean | 'auto';
 
+/** glTF 几何构建选项。 */
 export interface GltfGeometryBuildOptions {
     /**
      * 是否构建蒙皮几何体。
@@ -38,6 +40,7 @@ export interface GltfGeometryBuildOptions {
     deferWebGPUInit?: boolean;
 }
 
+/** glTF 几何构建结果。 */
 export interface GltfGeometryBuildResult {
     geometry: AbstractGeometry;
     meshIndex: number;

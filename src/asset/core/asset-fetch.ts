@@ -7,6 +7,7 @@ import type {
 import { abortableSleep, isAbortError } from './abort';
 import { normalizeAssetUrl } from './asset-key';
 
+/** AssetFetch 配置（baseUrl / 重试 / 超时等）。 */
 export interface AssetFetchConfig {
     /** 相对 URL 的基准目录 */
     baseUrl?: string;

@@ -4,6 +4,7 @@ import { AudioSystem } from '../../audio/audio-system';
 import { AudioBufferPlayback, MediaElementPlayback } from '../../audio/audio-playback';
 import { AbstractValueAsset } from './abstract-value-asset';
 
+/** 音频播放选项。 */
 export interface AudioPlayOptions {
     loop?: boolean;
     /** 0~1 */
@@ -16,6 +17,7 @@ export interface AudioPlayOptions {
     destination?: AudioNode;
 }
 
+/** 音频播放句柄（用于暂停 / 停止 / 调节音量等）。 */
 export interface AudioPlayback {
     /** 播放自然结束或 stop() 后 resolve */
     readonly ended: Promise<void>;
@@ -39,6 +41,7 @@ export interface AudioAsset extends Asset {
     play(options?: AudioPlayOptions): AudioPlayback;
 }
 
+/** 音频资产初始化选项。 */
 export interface AudioAssetInitOptions {
     loop?: boolean;
     /** 0~1 */

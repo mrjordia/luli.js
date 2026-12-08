@@ -15,6 +15,10 @@ import {
 } from '../constant';
 import { DestroyableResource } from '../util/destroyable';
 
+/**
+ * 着色器公共资源：提供模板替换所需的公共绑定 / 键（实现 {@link DestroyableResource}）。
+ * @group 着色器
+ */
 export class ShaderPublic implements DestroyableResource {
 
     protected _map: Record<string, string | number> = {};

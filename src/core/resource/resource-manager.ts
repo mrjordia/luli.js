@@ -1,6 +1,10 @@
 import { RESOURCE_TYPE } from '../../constant';
 import { AbstractResource } from './abstract-resource';
 
+/**
+ * 资源管理器（单例）：登记 / 释放 / 重建所有 GPU 资源，支撑设备丢失后的恢复。
+ * @group 资源
+ */
 export class ResourceManager {
     private static _instance: ResourceManager;
 

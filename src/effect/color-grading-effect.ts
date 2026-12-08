@@ -3,7 +3,6 @@ import { RGPassIO } from '../core/frame-graph/frame-graph-executor';
 import { PostPassUniforms } from './post-pass-uniforms';
 
 /**
- * Color Grading（ADR-0002 Phase 3）。
  *
  * 参数化调色：曝光 / 对比度 / gamma / 饱和度 / 色调 / 提亮。
  *

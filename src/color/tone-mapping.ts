@@ -1,8 +1,7 @@
 /**
- * 色调映射算子（Phase 0）。
+ * 色调映射算子。
  *
  * 默认 `ACES_FILMIC`。
- * 具体 WGSL 实现与 CPU 参考实现在 Phase 2 加入。
  */
 export enum TONE_MAPPING {
     /** 不映射，仅做 sRGB 编码与钳制（UI / 调试用）。 */
@@ -17,6 +16,7 @@ export enum TONE_MAPPING {
     FILMIC = 'filmic',
 }
 
+/** 默认色调映射（ACES Filmic）。 */
 export const DEFAULT_TONE_MAPPING = TONE_MAPPING.ACES_FILMIC;
 
 /** 写入 GPU uniform 的稳定数值 ID（不要重排）。 */
@@ -28,6 +28,12 @@ export enum TONE_MAPPING_ID {
     FILMIC = 4,
 }
 
+/**
+ * 把色调映射枚举转换为着色器使用的数值 ID。
+ * @param value 色调映射枚举
+ * @returns 对应的数值 ID
+ * @group 颜色
+ */
 export function toToneMappingId(value: TONE_MAPPING): TONE_MAPPING_ID {
     switch (value) {
         case TONE_MAPPING.NONE: return TONE_MAPPING_ID.NONE;

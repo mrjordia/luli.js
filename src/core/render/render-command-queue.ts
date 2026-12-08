@@ -12,10 +12,18 @@ type RenderCommandBlock = {
     isOfflinePass?: boolean;
 };
 
+/**
+ * RenderPass 元信息（名称 / 优先级 / 附件加载存储策略等）。
+ * @group 渲染管
+ */
 export interface PassMeta {
     isOfflinePass?: boolean
 }
 
+/**
+ * 渲染组切换（开启新 RenderPass）时的附件加载 / 存储操作。
+ * @group 渲染管
+ */
 export interface GroupTransitionLoadOps {
     depthLoadOp: ATTACHMENT_LOAD_OP;
     stencilLoadOp: ATTACHMENT_LOAD_OP;
@@ -59,6 +67,10 @@ export function resolveGroupTransitionLoadOps(
     };
 }
 
+/**
+ * 渲染命令队列：收集、排序、优化并一次性提交一帧的渲染命令。
+ * @group 渲染管
+ */
 export class RenderCommandQueue {
     private _commands: RenderCommand[] = [];
     public readonly stats = new RenderFrameStats();
@@ -149,7 +161,6 @@ export class RenderCommandQueue {
     }
 
     /**
-     * 入队「在当前 pass 内画全屏三角形」（ADR-0003 Phase 6）。
      *
      * 用于天空盒这类**必须插在 Clear 与 Geometry 之间**的全屏绘制：
      * 不复用 `POST_BLIT`，因为它会结束当前 pass。

@@ -5,6 +5,7 @@ import { PARTICLE_ATTRIBUTE_LOCATION, PARTICLE_SHADER_KEYS } from './particle-bu
 import type { MaterialShaderContext } from '../material/material-shader-context';
 import { COLOR_SPACE } from '../color/color-space';
 
+/** 粒子材质配置。 */
 export interface ParticleMaterialConfig extends PointsMaterialConfig {
     /** 是否启用逐粒子旋转（决定 USE_ROTATION，并进入管线特征签名） */
     rotationEnabled?: boolean;

@@ -17,8 +17,10 @@ export interface GltfFetchResponse {
     arrayBuffer(): Promise<ArrayBuffer>;
 }
 
+/** glTF 资源抓取函数 `(url) => Promise<GltfFetchResponse>`。 */
 export type GltfFetch = (url: string) => Promise<GltfFetchResponse>;
 
+/** glTF 容器选项。 */
 export interface GltfContainerOptions {
     /** 相对资源（.bin / 图片）的基准目录，默认从 glTF 文件 URL 推导 */
     baseUrl?: string;
@@ -28,6 +30,7 @@ export interface GltfContainerOptions {
     extractImages?: boolean;
 }
 
+/** glTF 解析选项。 */
 export interface GltfParseOptions extends GltfContainerOptions {
     /** 原始 glTF / GLB 文件 URL */
     sourceUri?: string;
@@ -46,6 +49,7 @@ export interface GltfImageSource {
     data: Uint8Array | null;
 }
 
+/** glTF 容器（解析后的 buffer / 访问器 / 图片等数据）。 */
 export interface GltfContainer {
     json: GltfRoot;
     /** 按 glTF buffers 索引对齐的二进制数据 */
@@ -61,6 +65,7 @@ export interface GltfContainer {
     binChunk: ArrayBuffer | null;
 }
 
+/** 解析后的 data URI（mime + 二进制数据）。 */
 export interface ParsedDataUri {
     mimeType: string | null;
     data: Uint8Array;
@@ -79,6 +84,13 @@ function getDocumentBase(): string {
     return 'http://localhost/';
 }
 
+/**
+ * 把相对 URI 解析为绝对地址（基于 baseUrl）。
+ * @param uri 相对或绝对 URI
+ * @param baseUrl 基准地址
+ * @returns 解析后的绝对地址
+ * @group 资产
+ */
 export function resolveUri(uri: string, baseUrl: string): string {
     try {
         return new URL(uri, baseUrl).href;

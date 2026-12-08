@@ -11,6 +11,10 @@ import { getGPUDevice } from '../gpu-device-provider';
  */
 export type PipelineLayoutDescProvider = () => GPUPipelineLayoutDescriptor;
 
+/**
+ * `GPUPipelineLayout` 资源封装。
+ * @group 资源
+ */
 export class GPUPipelineLayoutResource extends AbstractResource {
     public readonly type = RESOURCE_TYPE.PIPELINE_LAYOUT;
     public destroyed = false;

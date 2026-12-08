@@ -16,13 +16,19 @@ import {
 } from './frame-graph-types';
 
 /**
- * Frame Graph 编译器（ADR-0002 / Phase 1）。
  *
  * 纯函数：输入资源与 Pass 声明，输出**确定的执行顺序 + 裁剪结果 + 生命周期 + ops**。
  * 不创建任何 GPU 资源，也不关心 Pass 内部如何绘制。
  */
 
-/** 计算资源尺寸（`fixedSize` 优先，其次按 `scale` 缩放视口）。 */
+/**
+ * 计算资源尺寸（`fixedSize` 优先，其次按 `scale` 缩放视口）。
+ * @param desc 资源描述
+ * @param viewWidth 视口宽度（像素）
+ * @param viewHeight 视口高度（像素）
+ * @returns 计算后的宽高与采样数
+ * @group 帧图
+ */
 export function resolveResourceSize(
     desc: RGTextureDesc,
     viewWidth: number,
@@ -266,7 +272,18 @@ function sortPasses(
     return order.map(index => keptPasses[index]);
 }
 
-/** 推导单个附件的 `loadOp` / `storeOp`（ADR-0002 §5.4）。 */
+/**
+ * 推导单个附件的 `loadOp` / `storeOp`（ADR-0002 §5.4）。
+ *
+ * @remarks
+ * 外部 / 持久资源保持 load/store（清屏交由既有令牌决定）；
+ * 瞬态资源首次写入清屏、最后一次使用后丢弃。
+ * @param lifetime 资源生命周期
+ * @param isFirstWrite 是否为该资源的首次写入
+ * @param isLastUse 是否为该资源的最后一次使用
+ * @returns 附件的加载 / 存储操作，以及是否为推导值（`derived`）
+ * @group 帧图
+ */
 export function deriveAttachmentOps(
     lifetime: RG_RESOURCE_LIFETIME,
     isFirstWrite: boolean,
@@ -316,8 +333,12 @@ function collectTerminalOutputs(
 /**
  * 编译 Frame Graph。
  *
+ * @remarks
  * 纯函数：相同输入必然得到相同输出（顺序、裁剪、ops 全部确定）。
  * 只做「声明 → 计划」，不创建 GPU 资源、不录制命令。
+ * @param input 编译输入（资源 / Pass 声明、尺寸、输出根等）
+ * @returns 排序后的 Pass 计划、资源信息与诊断
+ * @group 帧图
  */
 export function compileFrameGraph(input: RGCompileInput): RGCompileResult {
     const viewWidth = Math.max(0, Math.floor(input.width));

@@ -8,7 +8,6 @@ import type {
 
 /**
  * AssetStore 配置。
- * Phase 1 实现读取这些配置；所有字段都有默认值。
  */
 export interface AssetStoreConfig {
     /** 引用归零后延迟销毁；0 表示立即销毁 */

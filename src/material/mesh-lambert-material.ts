@@ -11,10 +11,18 @@ import { AbstractTexture } from "../texture/abstract-texture";
 import { RenderableGeometry } from "../geometry/renderable-geometry";
 import type { MaterialShaderContext } from './material-shader-context';
 
+/**
+ * 兰伯特材质配置。
+ * @group 材质
+ */
 export interface MeshLambertMaterialConfig extends AbstractMeshMaterialConfig {
     albedoTexture: AbstractTexture;
 }
 
+/**
+ * 兰伯特材质：低成本漫反射光照（无镜面高光 / IBL）。
+ * @group 材质
+ */
 export class MeshLambertMaterial extends AbstractMeshMaterial {
 
     protected readonly MATERIAL_PARAMS_OFFSET = 0;

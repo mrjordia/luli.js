@@ -7,6 +7,10 @@ import { animationValueIsQuaternion } from './animation-target';
 /** 四元数误差评估复用缓冲，避免逐关键帧分配 */
 const QUATERNION_SCRATCH = new Float32Array(4);
 
+/**
+ * 关键帧精简（reduce）选项。
+ * @group 动画
+ */
 export interface ReduceKeyframesOptions {
     /** 允许的最大误差；位置/缩放为分量误差，四元数为弧度 */
     tolerance?: number;
@@ -16,6 +20,10 @@ export interface ReduceKeyframesOptions {
     nameSuffix?: string;
 }
 
+/**
+ * 动画烘焙选项（按固定步长采样关键帧）。
+ * @group 动画
+ */
 export interface BakeAnimationOptions {
     /** 采样帧率，默认 30 */
     fps?: number;

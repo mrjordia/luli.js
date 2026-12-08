@@ -6,10 +6,18 @@ import { TEXTURE_FILTER_MODE, TEXTURE_FORMAT, TEXTURE_WRAP_MODE } from "../const
 import { COLOR_SPACE } from '../color/color-space';
 import { getGPUDevice } from '../core/gpu-device-provider';
 
+/**
+ * 画布纹理选项。
+ * @group 纹理
+ */
 export interface CanvasTextureOptions extends TextureCreateOptions {
     canvas: HTMLCanvasElement | OffscreenCanvas,
 }
 
+/**
+ * 画布纹理（以 `HTMLCanvasElement` 为源，按需重新上传内容）。
+ * @group 纹理
+ */
 export class CanvasTexture extends AbstractTexture<CanvasTextureOptions> {
     private readonly _canvas: HTMLCanvasElement | OffscreenCanvas;
 

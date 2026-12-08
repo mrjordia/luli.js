@@ -1,5 +1,17 @@
 import { UUID_MODE } from "../constant";
 
+/**
+ * 唯一 ID 生成器（静态工具类）。
+ *
+ * @remarks
+ * 引擎为实体、组件、资源等生成稳定标识。提供两种模式（{@link UUID_MODE}）：
+ * - `PERFORMANCE`（默认）：时间戳 + 自增序号 + 随机数的 Base62 短串，开销低、可读性好，
+ *   但同一毫秒内理论上存在极小概率碰撞；
+ * - `BALANCED`：基于 `crypto.getRandomValues` 的加密级随机并按终端信息加盐，碰撞概率极低，
+ *   适合需要跨会话/跨端唯一性的场景。
+ * 全局模式通过静态 `mode` 属性设置。
+ * @group 工具
+ */
 class UUIDGenerator {
     private static readonly CHARSET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz';
     private static readonly CHARSET_LENGTH = UUIDGenerator.CHARSET.length;
@@ -8,14 +20,20 @@ class UUIDGenerator {
     private static globalSeed: string | null = null;
     private static _mode: UUID_MODE = UUID_MODE.PERFORMANCE;
 
+    /** 设置全局 ID 生成模式（`PERFORMANCE` / `BALANCED`）。 */
     public static set mode(value: UUID_MODE) {
         this._mode = value;
     }
 
+    /**
+     * 生成一个新的唯一 ID（按当前 {@link UUID_MODE} 模式）。
+     * @returns 生成的 ID 字符串
+     */
     public static generate(): string {
         return this._mode === UUID_MODE.PERFORMANCE ? this.generatePerformanceUUID() : this.generateBalancedUUID();
     }
 
+    /** 重置自增序列号（主要用于测试或会话隔离，避免序号无限增长）。 */
     public static resetSequence(): void {
         this.sequence = 0;
     }

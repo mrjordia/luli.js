@@ -5,15 +5,16 @@ import {
 } from './frame-graph-types';
 
 /**
- * 瞬态资源别名规划（ADR-0002 Phase 2，纯函数）。
- *
  * 目标：把「生命周期不重叠、且形状一致」的 transient 资源映射到同一块物理纹理，
  * 从而把显存从「一 effect 一 RT」降到按峰值占用。
  *
  * 只做规划，不创建 GPU 资源；物理纹理创建工作在 `frame-graph-executor.ts`。
  */
 
-/** 一个物理槽位（= 一块真实纹理）。 */
+/**
+ * 一个物理槽位（= 一块真实纹理）。
+ * @group 帧图
+ */
 export interface RGAliasSlot {
     /** 槽位序号（0 起，确定性分配）。 */
     id: number;
@@ -29,7 +30,10 @@ export interface RGAliasSlot {
     resources: string[];
 }
 
-/** 别名规划结果。 */
+/**
+ * 别名规划结果。
+ * @group 帧图
+ */
 export interface RGAliasPlan {
     /** 逻辑资源 → 槽位 id（仅参与别名的 transient 资源）。 */
     slotOf: Map<string, number>;
@@ -44,7 +48,12 @@ export interface RGAliasPlan {
     savedBytes: number;
 }
 
-/** 形状键：只有形状完全一致的资源才能共用物理纹理。 */
+/**
+ * 生成资源形状键（`format|宽x高|采样数`）：只有形状完全一致的资源才能共用物理纹理。
+ * @param resource 资源信息
+ * @returns 形状键字符串
+ * @group 帧图
+ */
 export function resourceShapeKey(resource: RGResourceInfo): string {
     return `${resource.desc.format}|${resource.width}x${resource.height}|${resource.sampleCount}`;
 }
@@ -59,11 +68,15 @@ interface Candidate {
 /**
  * 规划瞬态资源别名。
  *
+ * @remarks
  * 规则：
  * 1. 只有 `TRANSIENT` 且未被裁剪、且区间有效的资源参与；
  * 2. 形状键（format / 尺寸 / 采样数）相同的资源才可共用；
  * 3. 区间 `[firstWrite, lastUse]` 不重叠才可复用（`slotEnd < start`）；
  * 4. 复用选择「最早结束的空闲槽位」，保证确定性。
+ * @param result 帧图编译结果
+ * @returns 别名规划（逻辑 / 物理字节、槽位映射与排除原因）
+ * @group 帧图
  */
 export function planAliases(result: RGCompileResult): RGAliasPlan {
     const excluded: RGAliasPlan['excluded'] = [];

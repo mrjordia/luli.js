@@ -2,6 +2,14 @@ import { UUIDGenerator } from "../../util/uuid";
 import { RESOURCE_TYPE } from "../../constant";
 import { DestroyableResource } from "../../util/destroyable";
 
+/**
+ * 资源抽象基类（实现 {@link DestroyableResource}）：统一 revision 管理与销毁接口。
+ *
+ * @remarks
+ * 所有 GPU 资源（缓冲 / 纹理 / 采样器 / 管线 / 绑定组布局等）均继承本类，
+ * 由 `ResourceManager` 统一登记并在设备丢失时重建、在销毁时释放。
+ * @group 资源
+ */
 export abstract class AbstractResource implements DestroyableResource {
     public abstract readonly type: RESOURCE_TYPE;
     public readonly id: string = UUIDGenerator.generate();

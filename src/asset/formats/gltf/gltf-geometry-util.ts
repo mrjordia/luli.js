@@ -138,6 +138,7 @@ export function convertToTriangleList(
     }
 }
 
+/** 归一化后的关节权重结果。 */
 export interface NormalizedJointWeightsResult {
     boneIndices: Uint8Array | Uint16Array;
     boneWeights: Float32Array;

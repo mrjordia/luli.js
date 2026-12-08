@@ -5,6 +5,10 @@ import { GPUBufferResource } from '../resource/gpu-buffer-resource';
 import { getGPUDevice } from '../gpu-device-provider';
 import { Nullable } from '../../util/nullable';
 
+/**
+ * 对象数据：单个可渲染对象在渲染期中使用的绑定数据（变换 UBO / BindGroup / 骨骼等）。
+ * @group 系统
+ */
 export class ObjectData {
   public worldMatrix = new Matrix44();
   public normalMatrix = new Matrix44();

@@ -8,6 +8,10 @@ import { TextureCreateOptions, isPowerOfTwo } from "./texture-options";
 import { COLOR_SPACE, resolveColorSpace } from '../color/color-space';
 import { TextureManager } from "./texture-manager";
 
+/**
+ * 纹理抽象基类：管理 `GPUTexture`、纹理视图、采样器与销毁（继承 {@link AbstractResource}）。
+ * @group 纹理
+ */
 export abstract class AbstractTexture<T extends TextureCreateOptions = TextureCreateOptions> extends AbstractResource {
     public readonly type = RESOURCE_TYPE.TEXTURE;
     public readonly name: string;

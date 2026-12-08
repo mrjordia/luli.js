@@ -10,6 +10,10 @@ import { RENDER_STATS_TYPE } from '../render/render-stats';
 import type { Scene } from '../scene';
 import { OctreeNode, SpatialEntry, SpatialRayHit } from './octree';
 
+/**
+ * 空间索引创建选项（单元格尺寸、最大深度等）。
+ * @group 空间
+ */
 export interface SpatialIndexOptions {
     /** 最大深度（默认 6） */
     maxDepth?: number;
@@ -26,6 +30,10 @@ export interface SpatialIndexOptions {
     componentTypes?: COMPONENT_TYPE[];
 }
 
+/**
+ * 空间索引统计（节点数 / 条目数 / 重建与查询次数等）。
+ * @group 空间
+ */
 export interface SpatialIndexStats {
     nodes: number;
     entries: number;

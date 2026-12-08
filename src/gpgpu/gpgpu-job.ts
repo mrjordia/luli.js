@@ -9,6 +9,7 @@ import {
 } from './gpgpu-config';
 import type { GpgpuComputePipeline } from './gpgpu-pipeline';
 
+/** GPGPU 作业绑定。 */
 export interface GpgpuJobBinding {
     /** `@group` 索引，默认 0 */
     group?: number;
@@ -17,6 +18,7 @@ export interface GpgpuJobBinding {
     dynamicOffsets?: readonly number[];
 }
 
+/** GPGPU 作业配置。 */
 export interface GpgpuJobConfig {
     /** 调试标签 */
     name?: string;

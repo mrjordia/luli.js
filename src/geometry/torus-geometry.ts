@@ -1,6 +1,10 @@
 import { AbstractMeshGeometry, AbstractMeshGeometryConfig } from "./abstract-mesh-geometry";
 import * as Algebra from "../math/algebra";
 
+/**
+ * 圆环几何体配置。
+ * @group 几何
+ */
 export interface TorusGeometryConfig extends AbstractMeshGeometryConfig {
     radius: number;
     tube: number;
@@ -9,6 +13,10 @@ export interface TorusGeometryConfig extends AbstractMeshGeometryConfig {
     arc: number;
 }
 
+/**
+ * 圆环（Torus）几何体。
+ * @group 几何
+ */
 export class TorusGeometry extends AbstractMeshGeometry {
 
     constructor(config: Partial<TorusGeometryConfig> = {}) {

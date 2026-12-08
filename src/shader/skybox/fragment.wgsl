@@ -1,5 +1,4 @@
-// 天空盒（ADR-0003 Phase 4）
-//
+
 // 全屏三角形 + 逆 viewProjection 求方向 → 采样 cube（mip 由 uniform 指定，默认 0）。
 //
 // 输出约定与材质**完全一致**（否则天空会比物体亮一大截）：
@@ -16,7 +15,6 @@ struct SkyboxUniform {
     inverseViewProjection: mat4x4f,
     /// x = exposureScale, y = toneMapping id, z = flags(bit0 = sRGB encode), w = mip
     output: vec4f,
-    /// x = rotation（环境绕 +Y 的弧度，Phase 6）
     extra: vec4f,
 }
 
@@ -46,7 +44,6 @@ struct SkyboxOut {
     let near4 = sky.inverseViewProjection * vec4f(ndc, 0.0, 1.0);
     var dir = normalize(far4.xyz / far4.w - near4.xyz / near4.w);
 
-    // 环境旋转（Phase 6）：世界方向 → 环境空间（与 environment.wgsl 的 rotateEnvDir 同式）
     let a = sky.extra.x;
     let c = cos(a);
     let s = sin(a);

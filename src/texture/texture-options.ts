@@ -24,10 +24,23 @@ export interface TextureCreateOptions {
     uvRotation: number;
 }
 
+/**
+ * 判断是否为 2 的幂（用于 mip / 尺寸合法化）。
+ * @param n 待判定值
+ * @returns 是 2 的幂返回 `true`
+ * @group 纹理
+ */
 export function isPowerOfTwo(n: number): boolean {
     return n > 0 && (n & (n - 1)) === 0;
 }
 
+/**
+ * 根据宽高计算最大 mip 层级数（`floor(log2(max(width, height))) + 1`）。
+ * @param width 宽度（像素）
+ * @param height 高度（像素）
+ * @returns 最大 mip 层级数
+ * @group 纹理
+ */
 export function calcMaxMipLevel(width: number, height: number): number {
     const maxDim = Math.max(width, height);
     return Math.floor(Math.log2(maxDim)) + 1;

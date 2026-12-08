@@ -3,6 +3,10 @@ import { AbstractResource } from "./abstract-resource";
 import { RESOURCE_TYPE } from '../../constant';
 import { getGPUDevice } from '../gpu-device-provider';
 
+/**
+ * `GPURenderPipeline` 资源封装。
+ * @group 资源
+ */
 export class GPURenderPipelineResource extends AbstractResource {
     public readonly type = RESOURCE_TYPE.RENDER_PIPELINE;
     public destroyed = false;
