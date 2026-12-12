@@ -46,7 +46,7 @@ fn fragmentMain(
   let positionWorld = input.positionWorld;
   var diffuse = vec3f(0.0);
   for (var i = 0; i < MAX_LIGHTS; i++) {
-    // 本帧实际灯数（ADR-0004 §5.4）：保留静态上界以利于驱动展开，用 break 提前退出
+    // 本帧实际灯数：保留静态上界以利于驱动展开，用 break 提前退出
     if (f32(i) >= lightParams.count) { break; }
     let light = lights[i];
     let lightType = u32(light.lightType);
@@ -82,7 +82,7 @@ fn fragmentMain(
       diffuse += contribution;
     }
     else if (lightType == LIGHT_TYPE_SPOT) {
-      // 聚光灯（ADR-0004 §5.5）：位置 dirOrPosAndW.xyz / 方向 spotDirAndCos.xyz
+      // 聚光灯：位置 dirOrPosAndW.xyz / 方向 spotDirAndCos.xyz
       let lightPosWS = light.dirOrPosAndW.xyz;
       let lightRange = light.range;
 

@@ -8,7 +8,7 @@
 
 > **Zero**\<`T`\>(`out`): `T`
 
-Defined in: [src/math/algebra.ts:1447](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/math/algebra.ts#L1447)
+Defined in: [src/math/algebra.ts:1447](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/math/algebra.ts#L1447)
 
 将图元所有分量置零。
 

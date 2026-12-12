@@ -6,7 +6,7 @@
 
 # Interface: GpgpuSamplerBindingValue
 
-Defined in: [src/gpgpu/gpgpu-bind-group.ts:34](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/gpgpu/gpgpu-bind-group.ts#L34)
+Defined in: [src/gpgpu/gpgpu-bind-group.ts:34](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/gpgpu/gpgpu-bind-group.ts#L34)
 
 GPGPU 采样器绑定值。
 
@@ -16,7 +16,7 @@ GPGPU 采样器绑定值。
 
 > **kind**: `"sampler"`
 
-Defined in: [src/gpgpu/gpgpu-bind-group.ts:35](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/gpgpu/gpgpu-bind-group.ts#L35)
+Defined in: [src/gpgpu/gpgpu-bind-group.ts:35](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/gpgpu/gpgpu-bind-group.ts#L35)
 
 ***
 
@@ -24,4 +24,4 @@ Defined in: [src/gpgpu/gpgpu-bind-group.ts:35](https://github.com/mrjordia/luli.
 
 > **sampler**: `GPUSampler`
 
-Defined in: [src/gpgpu/gpgpu-bind-group.ts:36](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/gpgpu/gpgpu-bind-group.ts#L36)
+Defined in: [src/gpgpu/gpgpu-bind-group.ts:36](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/gpgpu/gpgpu-bind-group.ts#L36)

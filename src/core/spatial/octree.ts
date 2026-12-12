@@ -2,14 +2,15 @@ import type { GraphicComponent } from '../../graphic/graphic-component';
 import { Frustum } from '../../math/frustum';
 import { Geometry } from '../../math/geometry';
 import * as Algebra from '../../math/algebra';
-import { Ray, rayAabbRange } from '../../math/ray';
+import { Ray } from '../../math/ray';
+import { rayAabbRange } from '../../math/ray-intersect';
 import { Sphere } from '../../math/sphere';
 import type { Entity } from '../entity';
 
 /**
  * 空间索引条目：一个可渲染组件 + 它的**世界空间**包围体。
  *
- * 包围体口径必须与 `RenderSystem` 的剔除**逐字一致**（ADR-0004 §6.3）：
+ * 包围体口径必须与 `RenderSystem` 的剔除**逐字一致**：
  * `worldSphere = transformSphereByMat44(component.localBoundingSphere, transform.worldMatrix)`。
  * @group 空间
  */

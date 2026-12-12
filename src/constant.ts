@@ -50,7 +50,7 @@ export enum COMPONENT_TYPE {
     CLIP_CAP,
     /**
      * LOD 网格：同一实体持有多个（几何体 + 材质 + 距离上界）级别，
-     * 渲染时按视图空间 Z 自动选级（ADR-0004 §4）。
+     * 渲染时按视图空间 Z 自动选级。
      *
      * 级别是**每视口派生值**：`selectLOD(viewZ)` 与随后的 getter 读取必须成对发生。
      */
@@ -415,7 +415,7 @@ export enum LIGHT_BINDING_INDEX {
     /** 环境采样器（LINEAR + CLAMP_TO_EDGE，cube 需要） */
     ENV_SAMPLER = 7,
     /**
-     * 本帧实际灯数（16B UBO：`count` + 3 个保留；ADR-0004 §5.3）。
+     * 本帧实际灯数（16B UBO：`count` + 3 个保留）。
      * 片元循环用它提前 `break`，避免灯少时也付满 `MAX_LIGHTS` 次代价。
      */
     LIGHT_PARAMS = 8,
@@ -550,7 +550,7 @@ export enum SHADER_PUBLIC_RESERVE_KEY {
     BINDING_LIGHT_ENV_SPECULAR = 'bindingLightEnvSpecular',
     BINDING_LIGHT_ENV_BRDF_LUT = 'bindingLightEnvBrdfLut',
     BINDING_LIGHT_ENV_SAMPLER = 'bindingLightEnvSampler',
-    /** 本帧灯数 UBO（ADR-0004 §5.3，binding 8） */
+    /** 本帧灯数 UBO（binding 8） */
     BINDING_LIGHT_LIGHT_PARAMS = 'bindingLightParams',
     /** 裁剪平面数组长度占位符（世界空间 / 对象本地空间） */
     MAX_WORLD_CLIP_PLANE_COUNT = 'maxWorldClipPlaneCount',
@@ -657,7 +657,7 @@ export enum TEXTURE_FORMAT {
     RGBA_16_FLOAT = 'rgba16float',
     /** 32 位浮点单通道（S4：MSAA 深度解析目标，也用于需要「原样深度」的后处理） */
     R32_FLOAT = 'r32float',
-    /** 32 位浮点 RGBA（ADR-0003：HDR 环境贴图的最高保真选项；默认仍用 rgba16float） */
+    /** 32 位浮点 RGBA（HDR 环境贴图的最高保真选项；默认仍用 rgba16float） */
     RGBA_32_FLOAT = 'rgba32float',
 }
 

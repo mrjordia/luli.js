@@ -14,6 +14,12 @@ Re-exports [DestroyableResource](destroyable/interfaces/DestroyableResource.md)
 
 ***
 
+### FrameDedupe
+
+Re-exports [FrameDedupe](frame-dedupe/classes/FrameDedupe.md)
+
+***
+
 ### isDestroyable
 
 Re-exports [isDestroyable](destroyable/functions/isDestroyable.md)

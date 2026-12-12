@@ -8,7 +8,7 @@
 
 > **SceneBackground** = \{ `type`: `"environment"`; \} \| \{ `texture`: [`AbstractTexture`](../../../texture/abstract-texture/classes/AbstractTexture.md); `type`: `"cube"`; \}
 
-Defined in: [src/core/scene.ts:35](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/scene.ts#L35)
+Defined in: [src/core/scene.ts:37](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L37)
 
 - `environment`：用 `scene.config.environment.specularCube`（mip0 = 原始 equirect→cube）；
 - `cube`：直接用给定的立方体贴图。

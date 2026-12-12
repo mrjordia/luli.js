@@ -8,6 +8,6 @@
 
 > `const` **PARTICLE\_GPU\_STATE\_BYTES**: `48` = `48`
 
-Defined in: [src/particle/particle-gpu-simulator.ts:19](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-gpu-simulator.ts#L19)
+Defined in: [src/particle/particle-gpu-simulator.ts:19](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-gpu-simulator.ts#L19)
 
 每粒子状态字节数（pos(3) + vel(3) + age + life + rotation + angularSpeed + rand = 12 floats）。

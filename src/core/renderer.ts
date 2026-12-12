@@ -89,7 +89,7 @@ export class Renderer {
     private _sharedSceneCleared = false;
     /** 共享 HDR 场景目标新建/重建 → 首帧需要强制清深度 */
     private _sharedSceneNeedsInit = false;
-    /** 后处理每 Pass 参数 arena（ADR-0002 §22） */
+    /** 后处理每 Pass 参数 arena */
     private _uniformArena: UniformArena | null = null;
     /** arena 的底层 uniform buffer */
     private _uniformBufferRes: GPUBufferResource | null = null;

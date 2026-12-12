@@ -7,10 +7,9 @@ import { Vector3 } from '../../math/vector3';
 import * as Algebra from '../../math/algebra';
 
 /**
- * 灯预算选择（ADR-0004 §5.2）。
+ * 灯预算选择。
  *
  * 纯函数 + 模块级 scratch：不接触 GPU、不依赖 `LightSystem` 实例，
- * 因此可以在无设备环境单测（见 `__tests__/light-selection.test.ts`）。
  *
  * 规则：
  *  1. `AMBIENT` / `DIRECTIONAL` **永远入选**（保持收集顺序），但同样占用 `budget` 槽位；

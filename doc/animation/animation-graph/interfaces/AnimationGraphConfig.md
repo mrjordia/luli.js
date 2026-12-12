@@ -6,7 +6,7 @@
 
 # Interface: AnimationGraphConfig
 
-Defined in: [src/animation/animation-graph.ts:59](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-graph.ts#L59)
+Defined in: [src/animation/animation-graph.ts:59](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-graph.ts#L59)
 
 动画状态图配置。
 
@@ -16,7 +16,7 @@ Defined in: [src/animation/animation-graph.ts:59](https://github.com/mrjordia/lu
 
 > `optional` **initialState?**: `string`
 
-Defined in: [src/animation/animation-graph.ts:60](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-graph.ts#L60)
+Defined in: [src/animation/animation-graph.ts:60](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-graph.ts#L60)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [src/animation/animation-graph.ts:60](https://github.com/mrjordia/lu
 
 > `optional` **parameters?**: `Record`\<`string`, [`AnimationGraphParameterConfig`](AnimationGraphParameterConfig.md)\>
 
-Defined in: [src/animation/animation-graph.ts:63](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-graph.ts#L63)
+Defined in: [src/animation/animation-graph.ts:63](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-graph.ts#L63)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [src/animation/animation-graph.ts:63](https://github.com/mrjordia/lu
 
 > `optional` **states?**: [`AnimationStateNodeConfig`](../../animation-state-node/interfaces/AnimationStateNodeConfig.md)[]
 
-Defined in: [src/animation/animation-graph.ts:61](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-graph.ts#L61)
+Defined in: [src/animation/animation-graph.ts:61](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-graph.ts#L61)
 
 ***
 
@@ -40,4 +40,4 @@ Defined in: [src/animation/animation-graph.ts:61](https://github.com/mrjordia/lu
 
 > `optional` **transitions?**: [`AnimationTransitionRuleConfig`](AnimationTransitionRuleConfig.md)[]
 
-Defined in: [src/animation/animation-graph.ts:62](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-graph.ts#L62)
+Defined in: [src/animation/animation-graph.ts:62](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-graph.ts#L62)

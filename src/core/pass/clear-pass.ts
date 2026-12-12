@@ -69,7 +69,7 @@ export class ClearPass extends RenderPass {
     );
 
     // 共享场景目标新建/重建后的首帧必须清深度：
-    // 此前若配置 depthLoadOp = LOAD，会读取未定义内容（ADR §4.3 / 契约 C4）。
+    // 此前若配置 depthLoadOp = LOAD，会读取未定义内容。
     const forceSharedDepthInit = viewport.usesSharedSceneTarget
       && renderer.consumeSharedSceneInit();
 

@@ -1,4 +1,4 @@
-// sRGB ↔ 线性转换（Phase 1）。
+// sRGB ↔ 线性转换。
 // 仅用于颜色类输入/输出；Alpha 永远不参与转换。
 
 fn srgbToLinearComponent(c: f32) -> f32 {

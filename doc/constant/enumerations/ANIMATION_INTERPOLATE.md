@@ -6,7 +6,7 @@
 
 # Enumeration: ANIMATION\_INTERPOLATE
 
-Defined in: [src/constant.ts:729](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L729)
+Defined in: [src/constant.ts:729](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L729)
 
 动画关键帧插值方式（线性 / 步进 / 三次样条）。
 
@@ -16,7 +16,7 @@ Defined in: [src/constant.ts:729](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **CUBIC\_SPLINE**: `2`
 
-Defined in: [src/constant.ts:730](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L730)
+Defined in: [src/constant.ts:730](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L730)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [src/constant.ts:730](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **LINEAR**: `0`
 
-Defined in: [src/constant.ts:730](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L730)
+Defined in: [src/constant.ts:730](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L730)
 
 ***
 
@@ -32,4 +32,4 @@ Defined in: [src/constant.ts:730](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **STEP**: `1`
 
-Defined in: [src/constant.ts:730](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L730)
+Defined in: [src/constant.ts:730](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L730)

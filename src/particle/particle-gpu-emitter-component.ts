@@ -109,6 +109,8 @@ export class ParticleGpuEmitterComponent extends GraphicComponent {
             castShadow: false,
             ownsGeometry: graphicConfig.ownsGeometry ?? true,
             ownsMaterial: graphicConfig.ownsMaterial ?? providedMaterial === null,
+            // 实例矩阵在 GPU 上，CPU 侧无法精确拾取；默认关闭（开启后只能命中聚合包围球）
+            pickable: graphicConfig.pickable ?? false,
         });
 
         this.simulator = simulator;

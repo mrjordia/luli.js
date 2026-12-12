@@ -6,9 +6,9 @@
 
 # Enumeration: SSAO\_QUALITY
 
-Defined in: [src/effect/ssao-effect.ts:9](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/effect/ssao-effect.ts#L9)
+Defined in: [src/effect/ssao-effect.ts:9](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/effect/ssao-effect.ts#L9)
 
-SSAO 质量档位（ADR-0002 §24 / S0）。
+SSAO 质量档位。
 
 ## Enumeration Members
 
@@ -16,7 +16,7 @@ SSAO 质量档位（ADR-0002 §24 / S0）。
 
 > **HIGH**: `"high"`
 
-Defined in: [src/effect/ssao-effect.ts:12](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/effect/ssao-effect.ts#L12)
+Defined in: [src/effect/ssao-effect.ts:12](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/effect/ssao-effect.ts#L12)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [src/effect/ssao-effect.ts:12](https://github.com/mrjordia/luli.js/b
 
 > **LOW**: `"low"`
 
-Defined in: [src/effect/ssao-effect.ts:10](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/effect/ssao-effect.ts#L10)
+Defined in: [src/effect/ssao-effect.ts:10](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/effect/ssao-effect.ts#L10)
 
 ***
 
@@ -32,4 +32,4 @@ Defined in: [src/effect/ssao-effect.ts:10](https://github.com/mrjordia/luli.js/b
 
 > **MEDIUM**: `"medium"`
 
-Defined in: [src/effect/ssao-effect.ts:11](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/effect/ssao-effect.ts#L11)
+Defined in: [src/effect/ssao-effect.ts:11](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/effect/ssao-effect.ts#L11)

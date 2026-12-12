@@ -9,9 +9,3 @@
 ## 数学
 
 - [Ray](classes/Ray.md)
-- [rayAabb](functions/rayAabb.md)
-- [rayAabbRange](functions/rayAabbRange.md)
-- [raySphere](functions/raySphere.md)
-- [raySphereAt](functions/raySphereAt.md)
-- [rayTriangle](functions/rayTriangle.md)
-- [rayTriangleAt](functions/rayTriangleAt.md)

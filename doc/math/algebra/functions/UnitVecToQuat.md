@@ -8,7 +8,7 @@
 
 > **UnitVecToQuat**(`from`, `to`, `out`): [`Quaternion`](../../quaternion/classes/Quaternion.md)
 
-Defined in: [src/math/algebra.ts:1366](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/math/algebra.ts#L1366)
+Defined in: [src/math/algebra.ts:1366](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/math/algebra.ts#L1366)
 
 由两个单位向量构造「把 `from` 旋转到 `to`」的四元数。
 

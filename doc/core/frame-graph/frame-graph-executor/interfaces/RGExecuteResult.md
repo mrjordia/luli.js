@@ -6,7 +6,7 @@
 
 # Interface: RGExecuteResult
 
-Defined in: [src/core/frame-graph/frame-graph-executor.ts:127](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/frame-graph/frame-graph-executor.ts#L127)
+Defined in: [src/core/frame-graph/frame-graph-executor.ts:127](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/frame-graph/frame-graph-executor.ts#L127)
 
 执行结果（诊断）。
 
@@ -16,7 +16,7 @@ Defined in: [src/core/frame-graph/frame-graph-executor.ts:127](https://github.co
 
 > **executed**: `string`[]
 
-Defined in: [src/core/frame-graph/frame-graph-executor.ts:129](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/frame-graph/frame-graph-executor.ts#L129)
+Defined in: [src/core/frame-graph/frame-graph-executor.ts:129](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/frame-graph/frame-graph-executor.ts#L129)
 
 实际录制的 Pass（按执行顺序）。
 
@@ -26,6 +26,6 @@ Defined in: [src/core/frame-graph/frame-graph-executor.ts:129](https://github.co
 
 > **skipped**: `string`[]
 
-Defined in: [src/core/frame-graph/frame-graph-executor.ts:131](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/frame-graph/frame-graph-executor.ts#L131)
+Defined in: [src/core/frame-graph/frame-graph-executor.ts:131](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/frame-graph/frame-graph-executor.ts#L131)
 
 因缺少实现而跳过的 Pass。

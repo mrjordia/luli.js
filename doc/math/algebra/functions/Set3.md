@@ -8,7 +8,7 @@
 
 > **Set3**\<`T`\>(`out`, `v0`, `v1`, `v2`): `T`
 
-Defined in: [src/math/algebra.ts:1057](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/math/algebra.ts#L1057)
+Defined in: [src/math/algebra.ts:1057](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/math/algebra.ts#L1057)
 
 一次性设置三分量图元（Vector3 / Color3 等）。
 

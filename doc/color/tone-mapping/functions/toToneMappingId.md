@@ -8,7 +8,7 @@
 
 > **toToneMappingId**(`value`): [`TONE_MAPPING_ID`](../enumerations/TONE_MAPPING_ID.md)
 
-Defined in: [src/color/tone-mapping.ts:37](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/color/tone-mapping.ts#L37)
+Defined in: [src/color/tone-mapping.ts:37](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/color/tone-mapping.ts#L37)
 
 把色调映射枚举转换为着色器使用的数值 ID。
 

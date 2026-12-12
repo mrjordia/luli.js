@@ -8,6 +8,6 @@
 
 > `const` **DEFAULT\_PARTICLE\_CAPACITY**: `512` = `512`
 
-Defined in: [src/particle/particle-config.ts:132](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-config.ts#L132)
+Defined in: [src/particle/particle-config.ts:132](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-config.ts#L132)
 
 默认粒子缓冲容量。

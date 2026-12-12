@@ -6,7 +6,7 @@
 
 # Class: UUIDGenerator
 
-Defined in: [src/util/uuid.ts:15](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/util/uuid.ts#L15)
+Defined in: [src/util/uuid.ts:15](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/util/uuid.ts#L15)
 
 唯一 ID 生成器（静态工具类）。
 
@@ -37,7 +37,7 @@ Defined in: [src/util/uuid.ts:15](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **set** `static` **mode**(`value`): `void`
 
-Defined in: [src/util/uuid.ts:24](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/util/uuid.ts#L24)
+Defined in: [src/util/uuid.ts:24](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/util/uuid.ts#L24)
 
 设置全局 ID 生成模式（`PERFORMANCE` / `BALANCED`）。
 
@@ -57,7 +57,7 @@ Defined in: [src/util/uuid.ts:24](https://github.com/mrjordia/luli.js/blob/f2766
 
 > `static` **generate**(): `string`
 
-Defined in: [src/util/uuid.ts:32](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/util/uuid.ts#L32)
+Defined in: [src/util/uuid.ts:32](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/util/uuid.ts#L32)
 
 生成一个新的唯一 ID（按当前 [UUID\_MODE](../../../constant/enumerations/UUID_MODE.md) 模式）。
 
@@ -73,7 +73,7 @@ Defined in: [src/util/uuid.ts:32](https://github.com/mrjordia/luli.js/blob/f2766
 
 > `static` **resetSequence**(): `void`
 
-Defined in: [src/util/uuid.ts:37](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/util/uuid.ts#L37)
+Defined in: [src/util/uuid.ts:37](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/util/uuid.ts#L37)
 
 重置自增序列号（主要用于测试或会话隔离，避免序号无限增长）。
 

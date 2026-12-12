@@ -8,7 +8,7 @@
 
 > **resolveClearColor**(`clear`, `mode`, `targetColorSpace?`): \[`number`, `number`, `number`, `number`\]
 
-Defined in: [src/core/pass/clear-pass.ts:23](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/pass/clear-pass.ts#L23)
+Defined in: [src/core/pass/clear-pass.ts:23](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/pass/clear-pass.ts#L23)
 
 解析清屏色（纯函数，便于单测）。
 

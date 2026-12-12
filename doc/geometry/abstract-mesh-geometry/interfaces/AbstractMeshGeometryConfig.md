@@ -6,7 +6,7 @@
 
 # Interface: AbstractMeshGeometryConfig
 
-Defined in: [src/geometry/abstract-mesh-geometry.ts:12](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-mesh-geometry.ts#L12)
+Defined in: [src/geometry/abstract-mesh-geometry.ts:12](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-mesh-geometry.ts#L12)
 
 网格几何体配置（含法线 / UV / 可选切线等网格属性）。
 
@@ -32,7 +32,7 @@ Defined in: [src/geometry/abstract-mesh-geometry.ts:12](https://github.com/mrjor
 
 > `optional` **colors?**: [`Nullable`](../../../util/nullable/type-aliases/Nullable.md)\<`Float32Array`\<`ArrayBufferLike`\>\>
 
-Defined in: [src/geometry/abstract-mesh-geometry.ts:19](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-mesh-geometry.ts#L19)
+Defined in: [src/geometry/abstract-mesh-geometry.ts:19](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-mesh-geometry.ts#L19)
 
 每顶点颜色（可选，长度必须为 顶点数 × 4，RGBA 线性空间）。
 仅作为初始数据来源；glTF 构建器会在 `generateMeshData()` 中直接写入 `_colors`，
@@ -44,7 +44,7 @@ Defined in: [src/geometry/abstract-mesh-geometry.ts:19](https://github.com/mrjor
 
 > `optional` **deferWebGPUInit?**: `boolean`
 
-Defined in: [src/geometry/abstract-geometry.ts:18](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L18)
+Defined in: [src/geometry/abstract-geometry.ts:18](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L18)
 
 是否延迟创建 GPU 顶点/索引缓冲。
 批量资源导入时可先完成全部 CPU 数据准备，再统一调用 initWebGPUBuffers()。
@@ -59,7 +59,7 @@ Defined in: [src/geometry/abstract-geometry.ts:18](https://github.com/mrjordia/l
 
 > **generateTangents**: `boolean`
 
-Defined in: [src/geometry/abstract-mesh-geometry.ts:13](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-mesh-geometry.ts#L13)
+Defined in: [src/geometry/abstract-mesh-geometry.ts:13](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-mesh-geometry.ts#L13)
 
 ***
 
@@ -67,7 +67,7 @@ Defined in: [src/geometry/abstract-mesh-geometry.ts:13](https://github.com/mrjor
 
 > **name**: `string`
 
-Defined in: [src/geometry/abstract-geometry.ts:13](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L13)
+Defined in: [src/geometry/abstract-geometry.ts:13](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L13)
 
 #### Inherited from
 

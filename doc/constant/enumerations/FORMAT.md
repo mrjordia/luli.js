@@ -6,7 +6,7 @@
 
 # Enumeration: FORMAT
 
-Defined in: [src/constant.ts:13](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L13)
+Defined in: [src/constant.ts:13](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L13)
 
 渲染/纹理格式常量（当前仅深度 32 位浮点）。
 
@@ -16,4 +16,4 @@ Defined in: [src/constant.ts:13](https://github.com/mrjordia/luli.js/blob/f27663
 
 > **DEPTH\_32\_FLOAT**: `"depth32float"`
 
-Defined in: [src/constant.ts:14](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L14)
+Defined in: [src/constant.ts:14](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L14)

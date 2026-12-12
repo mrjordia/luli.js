@@ -1,9 +1,3 @@
-// FXAA锛圠ottes 3.11 鎺у埗鍙板彉浣撶殑绱у噾瀹炵幇锛?
-//
-// 娉ㄦ剰锛氳繖閲?*蹇呴』**鐢?`textureSampleLevel(..., 0.0)` 鑰屼笉鏄?`textureSample`锛?
-// 涓嬫柟銆屽钩鍧﹀尯鍩熸彁鍓?return銆嶆槸**闈炲潎鍖€鎺у埗娴?*锛岃€?`textureSample` 渚濊禆闅愬紡瀵兼暟锛?
-// WGSL 瑙勫畾瀹冨彧鑳藉湪 uniform control flow 涓皟鐢紙鍚﹀垯 createShaderModule 鎶ラ敊锛夈€?
-// 鍚庡鐞嗛摼鐨勬簮绾圭悊娌℃湁 mipmap锛宭evel 0 涓庨殣寮忛噰鏍风瓑浠枫€?
 #include "post/source-texture"
 #include "post/frame-params"
 #include "post/vertex"

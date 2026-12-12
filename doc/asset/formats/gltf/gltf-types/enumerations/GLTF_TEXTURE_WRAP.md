@@ -6,7 +6,7 @@
 
 # Enumeration: GLTF\_TEXTURE\_WRAP
 
-Defined in: [src/asset/formats/gltf/gltf-types.ts:60](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-types.ts#L60)
+Defined in: [src/asset/formats/gltf/gltf-types.ts:60](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-types.ts#L60)
 
 glTF sampler 环绕模式
 
@@ -16,7 +16,7 @@ glTF sampler 环绕模式
 
 > **CLAMP\_TO\_EDGE**: `33071`
 
-Defined in: [src/asset/formats/gltf/gltf-types.ts:61](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-types.ts#L61)
+Defined in: [src/asset/formats/gltf/gltf-types.ts:61](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-types.ts#L61)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [src/asset/formats/gltf/gltf-types.ts:61](https://github.com/mrjordi
 
 > **MIRRORED\_REPEAT**: `33648`
 
-Defined in: [src/asset/formats/gltf/gltf-types.ts:62](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-types.ts#L62)
+Defined in: [src/asset/formats/gltf/gltf-types.ts:62](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-types.ts#L62)
 
 ***
 
@@ -32,4 +32,4 @@ Defined in: [src/asset/formats/gltf/gltf-types.ts:62](https://github.com/mrjordi
 
 > **REPEAT**: `10497`
 
-Defined in: [src/asset/formats/gltf/gltf-types.ts:63](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-types.ts#L63)
+Defined in: [src/asset/formats/gltf/gltf-types.ts:63](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-types.ts#L63)

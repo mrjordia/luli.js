@@ -6,7 +6,7 @@
 
 # Interface: ShadowDrawCommand
 
-Defined in: [src/core/render/render-command.ts:200](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/render-command.ts#L200)
+Defined in: [src/core/render/render-command.ts:200](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/render-command.ts#L200)
 
 阴影绘制命令（阴影 Pass 使用，绑定阴影管线与骨骼调色板）。
 
@@ -16,7 +16,7 @@ Defined in: [src/core/render/render-command.ts:200](https://github.com/mrjordia/
 
 > **bindGroup**: `GPUBindGroup`
 
-Defined in: [src/core/render/render-command.ts:203](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/render-command.ts#L203)
+Defined in: [src/core/render/render-command.ts:203](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/render-command.ts#L203)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [src/core/render/render-command.ts:203](https://github.com/mrjordia/
 
 > **dynamicOffset**: `number`
 
-Defined in: [src/core/render/render-command.ts:204](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/render-command.ts#L204)
+Defined in: [src/core/render/render-command.ts:204](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/render-command.ts#L204)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [src/core/render/render-command.ts:204](https://github.com/mrjordia/
 
 > **indexBuffer**: `GPUBuffer`
 
-Defined in: [src/core/render/render-command.ts:206](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/render-command.ts#L206)
+Defined in: [src/core/render/render-command.ts:206](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/render-command.ts#L206)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [src/core/render/render-command.ts:206](https://github.com/mrjordia/
 
 > **indexCount**: `number`
 
-Defined in: [src/core/render/render-command.ts:208](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/render-command.ts#L208)
+Defined in: [src/core/render/render-command.ts:208](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/render-command.ts#L208)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: [src/core/render/render-command.ts:208](https://github.com/mrjordia/
 
 > **indexFormat**: `GPUIndexFormat`
 
-Defined in: [src/core/render/render-command.ts:207](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/render-command.ts#L207)
+Defined in: [src/core/render/render-command.ts:207](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/render-command.ts#L207)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [src/core/render/render-command.ts:207](https://github.com/mrjordia/
 
 > `optional` **instanceCount?**: `number`
 
-Defined in: [src/core/render/render-command.ts:212](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/render-command.ts#L212)
+Defined in: [src/core/render/render-command.ts:212](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/render-command.ts#L212)
 
 实例数量；未设置时按 1 处理
 
@@ -66,7 +66,7 @@ Defined in: [src/core/render/render-command.ts:212](https://github.com/mrjordia/
 
 > **pipeline**: `GPURenderPipeline`
 
-Defined in: [src/core/render/render-command.ts:202](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/render-command.ts#L202)
+Defined in: [src/core/render/render-command.ts:202](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/render-command.ts#L202)
 
 ***
 
@@ -74,7 +74,7 @@ Defined in: [src/core/render/render-command.ts:202](https://github.com/mrjordia/
 
 > `optional` **skeletonBindGroup?**: `GPUBindGroup`
 
-Defined in: [src/core/render/render-command.ts:209](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/render-command.ts#L209)
+Defined in: [src/core/render/render-command.ts:209](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/render-command.ts#L209)
 
 ***
 
@@ -82,7 +82,7 @@ Defined in: [src/core/render/render-command.ts:209](https://github.com/mrjordia/
 
 > **type**: [`SHADOW_DRAW`](../../../../constant/enumerations/RENDER_COMMAND_TYPE.md#shadow_draw)
 
-Defined in: [src/core/render/render-command.ts:201](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/render-command.ts#L201)
+Defined in: [src/core/render/render-command.ts:201](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/render-command.ts#L201)
 
 ***
 
@@ -90,7 +90,7 @@ Defined in: [src/core/render/render-command.ts:201](https://github.com/mrjordia/
 
 > **vertexBuffer**: `GPUBuffer`
 
-Defined in: [src/core/render/render-command.ts:205](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/render-command.ts#L205)
+Defined in: [src/core/render/render-command.ts:205](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/render-command.ts#L205)
 
 ***
 
@@ -98,4 +98,4 @@ Defined in: [src/core/render/render-command.ts:205](https://github.com/mrjordia/
 
 > `optional` **vertexBuffers?**: `GPUBuffer`[]
 
-Defined in: [src/core/render/render-command.ts:210](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/render-command.ts#L210)
+Defined in: [src/core/render/render-command.ts:210](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/render-command.ts#L210)

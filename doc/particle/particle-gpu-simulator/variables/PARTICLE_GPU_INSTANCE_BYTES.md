@@ -8,6 +8,6 @@
 
 > `const` **PARTICLE\_GPU\_INSTANCE\_BYTES**: `64` = `64`
 
-Defined in: [src/particle/particle-gpu-simulator.ts:24](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-gpu-simulator.ts#L24)
+Defined in: [src/particle/particle-gpu-simulator.ts:24](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-gpu-simulator.ts#L24)
 
 每粒子渲染实例字节数（与 ParticleGeometry 布局一致）。

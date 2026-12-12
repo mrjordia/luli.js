@@ -8,6 +8,6 @@
 
 > `const` **DEFAULT\_UNIFORM\_STRUCT\_BYTES**: `48` = `48`
 
-Defined in: [src/core/render/uniform-arena.ts:16](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/uniform-arena.ts#L16)
+Defined in: [src/core/render/uniform-arena.ts:16](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/uniform-arena.ts#L16)
 
 默认 struct 大小：`resolution`(vec2f) + pad + `p0`(vec4f) + `p1`(vec4f) = 48B。

@@ -8,7 +8,7 @@
 
 > **packFog**(`fog`, `out?`, `linearize?`): `Float32Array`
 
-Defined in: [src/core/system/fog-uniform.ts:49](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/fog-uniform.ts#L49)
+Defined in: [src/core/system/fog-uniform.ts:49](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/fog-uniform.ts#L49)
 
 把雾配置规范化并打包为 fog UBO 数据（8 个 float）。
 

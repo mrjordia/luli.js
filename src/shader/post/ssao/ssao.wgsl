@@ -1,4 +1,4 @@
-// SSAO / SAO（ADR-0002 §25 / S1：正确化）
+// SSAO / SAO
 //
 // 算法：Scalable Ambient Obscurance（McGuire 2012）的**视空间**变体。
 //
@@ -15,12 +15,12 @@
 //   真正的遮挡（转角、物体接触）会让几何沿法线方向靠近 → `vn > 0` → 产生遮蔽。
 //
 // 本文件含非均匀控制流（`continue` / 提前返回），因此**只能**使用
-// `textureSampleLevel`（不依赖隐式导数），满足 WGSL 的 uniform control flow 限制（ADR §21）。
+// `textureSampleLevel`（不依赖隐式导数），满足 WGSL 的 uniform control flow 限制。
 //
 // 参数（`post/frame-params`）：
 //   resolution : AO 目标分辨率
 //   extra.x    : 采样数（1..MAX_SAMPLES）
-//   extra.y    : resolutionScale（法线用整数 texel 采样，§33）
+//   extra.y    : resolutionScale（法线用整数 texel 采样）
 
 //   p0         : near, far, tanHalfFov, aspect
 //   p1         : radius, bias, intensity, power
@@ -67,7 +67,7 @@ fn linearDepthAt(uv: vec2f, near: f32, far: f32) -> f32 {
     return linearizeDepth(textureSampleLevel(depthTexture, depthSampler, uv, 0).r, near, far);
 }
 
-// 由**整数 texel 坐标**还原视空间位置（§33）。
+// 由**整数 texel 坐标**还原视空间位置。
 //
 // 与 `viewPosition(uv, …)` 的区别：这里直接用 `textureLoad` 按整数索引取值，
 // 不存在「UV 落在全分辨率 texel 边界上、NEAREST 任选一侧」的歧义。
@@ -118,7 +118,7 @@ fn reconstructNormal(
     let len = length(crossed);
     var n = select(vec3f(0.0, 0.0, 1.0), crossed / max(len, 1e-8), len > 1e-8);
 
-    // 二重兜底（§33）：一阶差分退化时改用中心差分。
+    // 二重兜底：一阶差分退化时改用中心差分。
     // 四个 texel 的**索引互不相同**，所以 (pR-pL) 与 (pU-pD) 不会同时为零；
     // 只有极端 clamp 才回退到 (0,0,1)。这样「法线退化 → 该列 AO 退回视线半球 →
     // 掠射面整列变暗成条纹」的病态路径不会再出现。
@@ -171,8 +171,8 @@ fn sampleRadiusScale(i: i32) -> f32 {
     let position = viewPosition(uv, linearDepth, tanHalf, aspect);
     // 法线用**全分辨率** texel 采样（`extra.y` = resolutionScale）。
     // AO 目标半分辨率时，这等于 ±1 个全分辨率像素而不是 ±2 —— 法线细节翻倍，
-    // 少了一半的「2px 块」粗颗粒（P2，ADR-0002 §32）。
-    // 法线重建改用**整数 texel 坐标**（§33）：
+    // 少了一半的「2px 块」粗颗粒。
+    // 法线重建改用**整数 texel 坐标**：
     //   invScale   = 全分辨率 / AO 分辨率（通常 2）
     //   texelCoord = 当前 AO 像素对应的全分辨率 texel 索引
     //   stepTexels = 1 个 AO 像素 = invScale 个全分辨率 texel（深度差够大，信噪比好）

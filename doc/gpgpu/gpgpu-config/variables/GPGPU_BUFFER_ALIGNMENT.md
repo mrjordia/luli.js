@@ -8,6 +8,6 @@
 
 > `const` **GPGPU\_BUFFER\_ALIGNMENT**: `4` = `4`
 
-Defined in: [src/gpgpu/gpgpu-config.ts:55](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/gpgpu/gpgpu-config.ts#L55)
+Defined in: [src/gpgpu/gpgpu-config.ts:55](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/gpgpu/gpgpu-config.ts#L55)
 
 WebGPU 对缓冲偏移/大小的最基础对齐（字节）

@@ -49,7 +49,7 @@ export const POST_CHAIN_DEPTH_SINGLE = 'scene.depth.single';
 export const POST_CHAIN_DEPTH_FORMAT = 'r32float';
 
 /**
- * 从视口解析后处理所需的相机参数（ADR-0002 §24 / S0）。
+ * 从视口解析后处理所需的相机参数。
  *
  * - 只支持透视相机：正交相机的 NDC→视空间映射不同，交给 effect 自行降级；
  * - 相机实体缺少 `CAMERA` 组件、或 `aspect` 非法时返回 `undefined`。
@@ -83,7 +83,7 @@ export function resolvePostCamera(
  *   因此 `OutputPass` 能通过 `getResultView()` 取到结果，且 `addPass` 同优先级可替换；
  * - 内部改为「声明 → 编译 → 别名 → 执行」，不再手写每个 Pass 的 RT/绑定。
  *
- * 契约遵守：只录制（不 `submit`）、不接管 external 清屏（ADR §七）。
+ * 契约遵守：只录制（不 `submit`）、不接管 external 清屏。
  */
 export class PostChainPass extends RenderPass {
     public readonly name = PASS_NAME.POST_PROCESS;
@@ -114,7 +114,7 @@ export class PostChainPass extends RenderPass {
     /** MSAA 深度视图（`texture_depth_multisampled_2d`）。 */
     private _depthMsaaView: GPUTextureView | null = null;
 
-    /** 上一帧执行诊断（Phase 4 统计消费）。 */
+    /** 上一帧执行诊断（统计消费）。 */
     public lastExecuted: string[] = [];
     public lastSkipped: string[] = [];
 
@@ -282,7 +282,7 @@ export class PostChainPass extends RenderPass {
         //
         // 采样必须用 `depthTextureView`（`aspect: 'depth-only'`）：
         // 组合格式的 `aspect: 'all'` 视图含 Depth+Stencil 两个平面，
-        // 绑到 `sampleType: 'depth'` 会被 WebGPU 拒绝（ADR §21）。
+        // 绑到 `sampleType: 'depth'` 会被 WebGPU 拒绝。
         const samplable = colorTarget.depthEnabled
             && colorTarget.depthSampleable;
 

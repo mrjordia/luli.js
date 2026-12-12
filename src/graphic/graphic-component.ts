@@ -17,6 +17,13 @@ export interface GraphicComponentConfig extends ComponentConfig {
     /** 是否由组件负责销毁 material（默认 false） */
     ownsMaterial?: boolean,
     /**
+     * 是否参与射线 / 交互查询（默认 `true`）。
+     *
+     * 与 `visible` / `enabled` 正交：关掉它不影响渲染与剔除，
+     * 只让该组件"看得见但点不到"（gizmo、辅助线、背景板等）。
+     */
+    pickable?: boolean,
+    /**
      * 额外的绘制趟材质：同一几何体 / 同一世界变换再画 N 次。
      *
      * 典型用途：stencil 遮罩写入、X-ray 高亮、描边外壳、CSG 多趟。
@@ -52,6 +59,8 @@ export class GraphicComponent extends Component {
 
     protected _receiveShadow: boolean = false;
     protected _castShadow: boolean = false;
+    /** 是否参与射线 / 交互查询（与可见性正交） */
+    protected _pickable: boolean = true;
     /** 额外绘制趟材质（同一几何体 / 同一世界变换重复绘制） */
     private _passMaterials: AbstractMaterial[] = [];
 
@@ -63,6 +72,7 @@ export class GraphicComponent extends Component {
         this.renderingGroupId = config.renderingGroupId ?? 0;
         this._receiveShadow = config.receiveShadow ?? false;
         this._castShadow = config.castShadow ?? false;
+        this._pickable = config.pickable ?? true;
         this.ownsGeometry = config.ownsGeometry ?? false;
         this.ownsMaterial = config.ownsMaterial ?? false;
         this._passMaterials = config.passMaterials ? Array.from(config.passMaterials) : [];
@@ -106,9 +116,29 @@ export class GraphicComponent extends Component {
     }
 
     /**
+     * 是否参与射线 / 交互查询（默认 `true`）。
+     *
+     * @remarks
+     * 与 {@link visible} 正交，是本库三个独立开关中的一个：
+     *  - `entity.enabled`：整棵子树不渲染、不更新、不可拾取；
+     *  - `component.visible`（= `enabled`）：该组件不渲染、不可拾取；
+     *  - `pickable`：**照常渲染 / 投影 / 剔除，但射线打不到**。
+     *
+     * 由 `core/raycast` 的候选过滤读取（`RaycastOptions.pickableOnly`，默认 `true`）；
+     * 该字段是纯状态读写，**不会**触发场景版本号或空间索引重建。
+     */
+    public get pickable(): boolean {
+        return this._pickable;
+    }
+
+    public set pickable(value: boolean) {
+        this._pickable = value;
+    }
+
+    /**
      * 可见性开关（与 three.js `Object3D.visible` / Babylon `isVisible` 同名）。
      *
-     * **它是 `Component.enabled` 的访问器别名，不是独立状态**（ADR-0004 D1）：
+     * **它是 `Component.enabled` 的访问器别名，不是独立状态**：
      *  - `visible = false` ⇒ 不产生渲染项、不投射也不接收阴影（与对标引擎一致）；
      *  - 不进入管线特征签名（`abstract-material.ts` 的 `featureKey`），不触发管线重建；
      *  - 动画 / 变换等其它组件继续工作 —— 需要"只停某一个组件"时直接用组件级 `enabled`。

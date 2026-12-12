@@ -4,16 +4,9 @@ import { Scene, FogConfig } from './scene';
 import { RenderTarget } from './render-target';
 import { ATTACHMENT_LOAD_OP, ATTACHMENT_STORE_OP, COMPONENT_TYPE, DEPTH_COMPARE_MODE, PASS_NAME } from '../constant';
 import { AbstractCameraComponent } from '../camera/abstract-camera-component';
-import { GraphicComponent } from '../graphic/graphic-component';
-import type { InstancedMeshComponent } from '../graphic/instanced-mesh-component';
-import type { RenderableGeometry } from '../geometry/renderable-geometry';
-import * as Algebra from '../math/algebra';
-import { Matrix44 } from '../math/matrix44';
-import { Ray, raySphereAt, rayTriangleAt } from '../math/ray';
-import { Sphere } from '../math/sphere';
-import { Vector3 } from '../math/vector3';
-import { Stats } from '../util/stats';
-import { RENDER_STATS_TYPE } from './render/render-stats';
+import { Ray } from '../math/ray';
+import type { RayHit } from './raycast/ray-hit';
+import type { RaycastOptions } from './raycast/raycast-options';
 import { Color4 } from '../math/color4';
 import { RenderPass } from './pass/render-pass';
 import { Entity } from './entity';
@@ -30,6 +23,13 @@ import { ParticleSystem } from './system/particle-system';
 import { GpgpuSystem } from './system/gpgpu-system';
 import { ClipCapSystem } from './system/clip-cap-system';
 import { resolveFog } from './system/fog-uniform';
+import { HookRegistry } from './hook/hook-registry';
+import { HOOK_PHASE, isEngineHookPhase } from './hook/hook-phase';
+import { buildUpdateDispatch } from './hook/update-dispatch';
+import type { HookDefinition, HookHandle, HookOptions } from './hook/hook-registry';
+import type { HookContext } from './hook/hook-context';
+import type { HookStatsSnapshot } from './hook/hook-stats';
+import type { UpdateDispatchUnit } from './hook/update-dispatch';
 import { COLOR_SPACE } from '../color/color-space';
 import {
     COLOR_PIPELINE_MODE,
@@ -138,63 +138,15 @@ export interface ViewportConfig {
      * `AUTO` 按设备能力解析为 HDR 或 LDR_SRGB。
      */
     colorManagement?: Partial<ColorManagementConfig>;
+    /**
+     * 随视口创建即注册的生命周期钩子。
+     *
+     * @remarks
+     * 与 `viewport.addHook` 等价，只是声明式写法；设备丢失恢复时视口会按此配置重建并自动重放。
+     * 引擎级相位（`FRAME_BEGIN` / `FRAME_END`）会抛错，请改用 `Engine.addHook`。
+     */
+    hooks?: HookDefinition[];
 }
-
-/**
- * 拾取（射线拾取）选项。
- * @group 引擎
- */
-export interface PickOptions {
-    /** 默认 `false`：包围球判定。`true`：三角级精确（仅 `AbstractIndexedGeometry`） */
-    precise?: boolean;
-    /** 默认 `true`：实例批内逐实例判定并返回 `instanceIndex` */
-    includeInstances?: boolean;
-    /** 默认 `MESH / INSTANCED_MESH / LOD_MESH` */
-    componentTypes?: COMPONENT_TYPE[];
-    /** 保留字段（当前只返回最近的一个命中） */
-    maxResults?: number;
-}
-
-/**
- * 拾取结果。
- * @group 引擎
- */
-export interface PickResult {
-    /** 命中的实体 */
-    entity: Entity;
-    /** 命中的图形组件 */
-    component: GraphicComponent;
-    /** 世界空间沿射线距离 */
-    distance: number;
-    /** 世界空间命中点 */
-    point: Vector3;
-    /** 命中实例批时的实例下标（可直接用于 `setMatrixAt` / `setColorAt`） */
-    instanceIndex?: number;
-}
-
-const DEFAULT_PICK_TYPES: COMPONENT_TYPE[] = [
-    COMPONENT_TYPE.MESH,
-    COMPONENT_TYPE.INSTANCED_MESH,
-    COMPONENT_TYPE.LOD_MESH,
-];
-
-// 拾取用的模块级 scratch（单线程、同步调用；避免每次点击分配一堆向量）
-const _pickRay = new Ray();
-const _pickOrigin = new Vector3();
-const _pickDirection = new Vector3();
-const _pickNearView = new Vector3();
-const _pickFarView = new Vector3();
-const _pickNearWorld = new Vector3();
-const _pickFarWorld = new Vector3();
-const _pickSphere = new Sphere(0, 0, 0, 1);
-const _pickHitPoint = new Vector3();
-const _pickInstanceMatrix = new Matrix44();
-const _pickInstanceWorld = new Matrix44();
-const _pickVertexA = new Vector3();
-const _pickVertexB = new Vector3();
-const _pickVertexC = new Vector3();
-const _pickCandidates: GraphicComponent[] = [];
-const _pickRayHits: { component: GraphicComponent; distance: number }[] = [];
 
 /**
  * 视口：一个「场景 + 相机 + 渲染区域」的渲染单元。
@@ -262,12 +214,30 @@ export class Viewport {
     private _pWidth = 1;
     private _pHeight = 1;
 
+    /** `pick` 系列复用的射线 scratch（每视口一份，跨视口查询不会互相踩） */
+    private readonly _ray = new Ray();
+
     private _passes: RenderPass[] = [];
+
+    /** 视口级生命周期钩子；随视口一起创建与销毁 */
+    private readonly _hooks = new HookRegistry();
+    /** 创建该视口的渲染器；由 `Engine` 注入，用于构建钩子上下文 */
+    private readonly _renderer: Nullable<Renderer>;
+    /** `UPDATE` 相位合并派发序列缓存（钩子结构或系统数量变化时重建） */
+    private _updateDispatch: UpdateDispatchUnit[] | null = null;
+    private _updateDispatchRevision = -1;
+    private _updateDispatchSystemCount = -1;
 
     public readonly commandQueue: RenderCommandQueue;
 
-    constructor(config: ViewportConfig, renderSystem: RenderSystem) {
+    /**
+     * @param config 视口配置
+     * @param renderSystem 渲染系统；由 `Engine` 创建并注入
+     * @param renderer 渲染器；`UPDATE` 相位合并派发与钩子上下文依赖它，省略时视口级钩子不派发
+     */
+    constructor(config: ViewportConfig, renderSystem: RenderSystem, renderer?: Renderer) {
         this._x = config.x;
+        this._renderer = renderer ?? null;
         this._y = config.y;
         this._width = config.width;
         this._height = config.height;
@@ -317,6 +287,12 @@ export class Viewport {
         };
 
         this.commandQueue = new RenderCommandQueue(this);
+
+        if (config.hooks) {
+            for (const definition of config.hooks) {
+                this.addHook(definition);
+            }
+        }
 
         if (!Engine.instance) {
             throw new Error('Engine instance not found');
@@ -725,214 +701,210 @@ export class Viewport {
 
     public get passes(): ReadonlyArray<RenderPass> { return [...this._passes]; }
 
-    public update(delta: number, frameId?: number): void {
-        this._systems.forEach(system => {
-            if (system.update) {
-                system.update(delta, this.scene.rootEntities, frameId);
-            }
-        });
+    /**
+     * 注册视口级生命周期钩子。
+     *
+     * @remarks
+     * 钩子由 `Engine` 在每帧固定相位派发：`BEFORE_UPDATE` / `AFTER_UPDATE` / `BEFORE_RENDER` /
+     * `AFTER_RECORD` / `AFTER_SUBMIT` 由 {@link Viewport.dispatchHooks} 直接派发；
+     * `UPDATE` 相位与系统合并，由 {@link Viewport.update} 派发。
+     *
+     * 钩子只提供插入点，不提供替换系统或 Pass 的能力；随视口一起销毁。
+     * 设备丢失恢复时视口会重建，钩子定义由 `Engine` 自动重放；回调应通过 `HookContext`
+     * 访问引擎与视口，不要捕获注册时的实例引用。
+     * @param options 相位、相位内顺序、名称、启用状态与回调
+     * @returns 钩子句柄；可运行时切换 `enabled`，或调用 `dispose()` 注销
+     * @throws 传入引擎级相位（`FRAME_BEGIN` / `FRAME_END`）时抛出
+     */
+    public addHook(options: HookOptions): HookHandle {
+        if (isEngineHookPhase(options.phase)) {
+            throw new Error(
+                `[Viewport] 钩子相位 ${options.phase} 属于引擎级，请使用 Engine.addHook 注册`
+            );
+        }
+        return this._hooks.add(options);
     }
 
-    // ---------- 拾取（ADR-0004 §7） ----------
+    /**
+     * 导出当前视口仍有效的钩子定义。
+     *
+     * @remarks
+     * 设备丢失恢复时由 `Engine` 自动导出并重放到新视口；也可用于把整套钩子复制到另一个视口。
+     * @returns 钩子定义列表；已注销的钩子不在其中
+     */
+    public exportHooks(): HookDefinition[] {
+        return this._hooks.definitions();
+    }
 
     /**
-     * 由 NDC 构造世界空间射线。
+     * 派发指定相位的钩子。
      *
-     * NDC 约定：`x/y ∈ [-1, 1]`，原点在视口中心，**+y 向上**（与 three.js 一致）；
-     * 深度域 `[0, 1]`（WebGPU）。近/远平面分别经 `inverseProjection` 与 `inverseView`
-     * 变换 —— `Algebra.TransformVecByMat44` 内含透视除法，正好用于 NDC→view。
+     * @remarks
+     * 由 `Engine` 在每帧的固定阶段调用，应用层无需手动调用；
+     * `UPDATE` 相位由 {@link Viewport.update} 合并派发，不经过本方法。
+     * 上下文中的引用只在本次派发内有效。
+     * @param phase 相位
+     * @param delta 帧间隔（秒）
+     * @param frameId 引擎帧号
      */
-    public createRay(ndcX: number, ndcY: number, outOrigin: Vector3, outDirection: Vector3): void {
-        const camera = this.camera.getComponent<AbstractCameraComponent>(COMPONENT_TYPE.CAMERA);
-        if (!camera) {
-            console.warn('[Viewport] createRay 需要相机组件');
-            outOrigin.x = 0; outOrigin.y = 0; outOrigin.z = 0;
-            outDirection.x = 0; outDirection.y = 0; outDirection.z = -1;
+    public dispatchHooks(phase: HOOK_PHASE, delta: number, frameId: number): void {
+        if (!this._renderer) return;
+        this._hooks.dispatch(phase, () => this._createHookContext(delta, frameId));
+    }
+
+    /**
+     * 视口级钩子运行统计快照。
+     *
+     * @remarks
+     * 计数始终维护；耗时字段仅在 `Stats` 开启或对应钩子设置了慢钩子阈值时更新。
+     * @returns 注册项总数、启用数、累计执行 / 抛错 / 跳过次数与逐项明细
+     */
+    public get hookStats(): HookStatsSnapshot {
+        return this._hooks.snapshot();
+    }
+
+    /** 构建视口级钩子上下文；调用方需保证渲染器已注入。 */
+    private _createHookContext(delta: number, frameId: number): HookContext {
+        return {
+            frameId,
+            delta,
+            engine: Engine.instance,
+            viewport: this,
+            scene: this.scene,
+            renderer: this._renderer!,
+            camera: this.camera.getComponent<AbstractCameraComponent>(COMPONENT_TYPE.CAMERA),
+            queue: this.commandQueue,
+        };
+    }
+
+    /**
+     * 每帧更新：按优先级派发系统。
+     *
+     * @remarks
+     * 注册了 `UPDATE` 相位钩子时，钩子与系统合并为同一有序序列派发
+     * （优先级升序、同优先级系统先于钩子），可使用 `HOOK_ORDER` 锚点落在指定系统之间。
+     * @param delta 帧间隔（秒）
+     * @param frameId 引擎帧号；省略时按 `0` 传入钩子上下文
+     */
+    public update(delta: number, frameId?: number): void {
+        const updateHooks = this._hooks.entries(HOOK_PHASE.UPDATE);
+        if (updateHooks.length === 0) {
+            this._systems.forEach(system => {
+                if (system.update) {
+                    system.update(delta, this.scene.rootEntities, frameId);
+                }
+            });
             return;
         }
-        // 幂等：矩阵已是最新时直接返回，这里只保证"用户点击那一刻"矩阵可用
-        camera.updateMatrices();
 
-        _pickNearView.x = ndcX; _pickNearView.y = ndcY; _pickNearView.z = 0;
-        _pickFarView.x = ndcX; _pickFarView.y = ndcY; _pickFarView.z = 1;
+        if (!this._updateDispatch
+            || this._updateDispatchRevision !== this._hooks.revision
+            || this._updateDispatchSystemCount !== this._systems.length) {
+            this._updateDispatch = buildUpdateDispatch(this._systems, updateHooks);
+            this._updateDispatchRevision = this._hooks.revision;
+            this._updateDispatchSystemCount = this._systems.length;
+        }
 
-        Algebra.TransformVecByMat44(_pickNearView, camera.inverseProjectionMatrix, _pickNearView);
-        Algebra.TransformVecByMat44(_pickFarView, camera.inverseProjectionMatrix, _pickFarView);
-        Algebra.TransformVecByMat44(_pickNearView, camera.inverseViewMatrix, _pickNearWorld);
-        Algebra.TransformVecByMat44(_pickFarView, camera.inverseViewMatrix, _pickFarWorld);
+        const entities = this.scene.rootEntities;
+        let context: HookContext | null = null;
+        for (let i = 0; i < this._updateDispatch.length; i++) {
+            const unit = this._updateDispatch[i];
+            if (unit.system) {
+                unit.system.update!(delta, entities, frameId);
+                continue;
+            }
+            if (!unit.hook || !this._renderer) continue;
+            if (!context) context = this._createHookContext(delta, frameId ?? 0);
+            this._hooks.invoke(unit.hook, context);
+        }
+    }
 
-        outOrigin.x = _pickNearWorld.x;
-        outOrigin.y = _pickNearWorld.y;
-        outOrigin.z = _pickNearWorld.z;
+    // ---------- 拾取（门面） ----------
 
-        outDirection.x = _pickFarWorld.x - _pickNearWorld.x;
-        outDirection.y = _pickFarWorld.y - _pickNearWorld.y;
-        outDirection.z = _pickFarWorld.z - _pickNearWorld.z;
-        Algebra.Normalized(outDirection, outDirection);
+    /**
+     * 射线拾取（NDC 输入）：返回最近命中。
+     *
+     * @remarks
+     * 门面方法：相机负责把 NDC 变成世界射线，`scene.raycaster` 负责查询，
+     * 视口只补上点 / 线需要的屏幕上下文（画布像素高度）。
+     * 判定逻辑（拓扑分发、实例枚举、精确 / 近似标记）全部位于 `core/raycast`。
+     *
+     * NDC 约定见 `AbstractCameraComponent.createRay`（`x/y ∈ [-1, 1]`，**+y 向上**）。
+     * @param ndcX NDC 横坐标（-1 = 视口左边缘）
+     * @param ndcY NDC 纵坐标（-1 = 视口下边缘）
+     * @param options 查询选项
+     * @returns 最近命中；缺少相机组件或未命中时返回 `null`
+     */
+    public pick(ndcX: number, ndcY: number, options?: RaycastOptions): RayHit | null {
+        const camera = this._cameraComponent();
+        if (!camera) {
+            console.warn('[Viewport] pick 需要相机组件');
+            return null;
+        }
+
+        camera.createRay(ndcX, ndcY, this._ray);
+        return this.scene.raycaster.pick(this._ray, this._resolvePickOptions(options, camera));
     }
 
     /**
-     * 射线拾取（ADR-0004 §7）。
-     *
-     * - **不依赖**空间索引：有索引时用 `raycast` 粗筛，无索引时遍历场景，两条路径结果一致；
-     * - 默认包围球判定；`precise` 走三角级（仅 `AbstractIndexedGeometry`）；
-     * - 实例批逐实例判定并返回 `instanceIndex`；
-     * - `visible = false`（= `enabled = false`）的组件与 `entity.enabled = false` 的子树不参与拾取；
-     * - 视锥外的物体**可以**被拾取（射线本来就会打到背后），与 three.js 一致。
+     * 射线拾取（NDC 输入）：返回全部命中（默认按距离升序）。
+     * @param ndcX NDC 横坐标
+     * @param ndcY NDC 纵坐标
+     * @param options 查询选项（`maxResults` / `sortByDistance` 在此生效）
+     * @param out 结果数组；省略时新建
+     * @returns 命中数组（即 `out`）
      */
-    public pick(ndcX: number, ndcY: number, options: PickOptions = {}): PickResult | null {
-        Stats.frameAccumulate(RENDER_STATS_TYPE.PICK_RAYS);
-        this.createRay(ndcX, ndcY, _pickOrigin, _pickDirection);
-        _pickRay.set(_pickOrigin, _pickDirection, 0, Infinity);
-
-        const types = options.componentTypes ?? DEFAULT_PICK_TYPES;
-        const precise = options.precise === true;
-        const includeInstances = options.includeInstances !== false;
-
-        // ---- 1) 候选集：有索引走索引，无索引线性遍历（结果必须一致）----
-        _pickCandidates.length = 0;
-        const index = this.scene.spatialIndex;
-        if (index) {
-            index.refresh();
-            _pickRayHits.length = 0;
-            index.raycast(_pickRay, _pickRayHits);
-            for (let i = 0; i < _pickRayHits.length; i++) {
-                const component = _pickRayHits[i].component;
-                if (types.indexOf(component.type) !== -1) _pickCandidates.push(component);
-            }
-        } else {
-            this._collectPickCandidates(this.scene.rootEntities, types);
+    public pickAll(ndcX: number, ndcY: number, options?: RaycastOptions, out: RayHit[] = []): RayHit[] {
+        const camera = this._cameraComponent();
+        if (!camera) {
+            console.warn('[Viewport] pickAll 需要相机组件');
+            return out;
         }
 
-        // ---- 2) 窄相位 ----
-        let bestDistance = Infinity;
-        let bestComponent: GraphicComponent | null = null;
-        let bestInstance = -1;
-
-        for (let c = 0; c < _pickCandidates.length; c++) {
-            const component = _pickCandidates[c];
-            const entity = component.entity;
-            if (!entity || !entity.enabled || !component.enabled) continue;
-
-            const transform = entity.transformComponent;
-            const renderable = component.renderable;
-
-            // 批整体粗筛（聚合包围球，与剔除口径一致）
-            Algebra.TransformSphereByMat44(component.localBoundingSphere, transform.worldMatrix, _pickSphere);
-            let elements = _pickSphere.elements;
-            const batchT = raySphereAt(_pickRay, elements[0], elements[1], elements[2], elements[3]);
-            if (batchT < 0) continue;
-
-            let candidateDistance = -1;
-            let candidateInstance = -1;
-
-            if (includeInstances && renderable.isInstanced) {
-                const buffer = (component as unknown as InstancedMeshComponent).instanceBuffer;
-                const instanceCount = buffer ? buffer.count : 0;
-                const localSphere = renderable.boundingSphere;
-                for (let i = 0; i < instanceCount; i++) {
-                    buffer.getMatrixAt(i, _pickInstanceMatrix);
-                    Algebra.MultiplyMat44(transform.worldMatrix, _pickInstanceMatrix, _pickInstanceWorld);
-                    Algebra.TransformSphereByMat44(localSphere, _pickInstanceWorld, _pickSphere);
-                    elements = _pickSphere.elements;
-                    const t = raySphereAt(_pickRay, elements[0], elements[1], elements[2], elements[3]);
-                    if (t >= 0 && (candidateDistance < 0 || t < candidateDistance)) {
-                        candidateDistance = t;
-                        candidateInstance = i;
-                    }
-                }
-                if (candidateDistance < 0) continue;
-            } else {
-                candidateDistance = batchT;
-            }
-
-            // 三角级精确（仅非实例化；蒙皮 / morph 是 CPU bind-pose 位置，结果近似）
-            if (precise && !renderable.isInstanced) {
-                const triangleT = this._pickTriangles(renderable, transform.worldMatrix);
-                if (triangleT < 0) continue;
-                candidateDistance = triangleT;
-            }
-
-            if (candidateDistance < bestDistance) {
-                bestDistance = candidateDistance;
-                bestComponent = component;
-                bestInstance = candidateInstance;
-            }
-        }
-
-        if (!bestComponent) return null;
-
-        _pickRay.getPointAt(bestDistance, _pickHitPoint);
-        const result: PickResult = {
-            entity: bestComponent.entity!,
-            component: bestComponent,
-            distance: bestDistance,
-            point: new Vector3(_pickHitPoint.x, _pickHitPoint.y, _pickHitPoint.z),
-        };
-        if (bestInstance >= 0) result.instanceIndex = bestInstance;
-        return result;
-    }
-
-    /** 遍历场景收集候选（无空间索引时的兜底路径；结果必须与索引路径一致） */
-    private _collectPickCandidates(entities: Entity[], types: COMPONENT_TYPE[]): void {
-        for (let i = 0; i < entities.length; i++) {
-            const entity = entities[i];
-            if (!entity.enabled) continue;
-            for (let t = 0; t < types.length; t++) {
-                const component = entity.getComponent<GraphicComponent>(types[t]);
-                if (component && component.enabled) _pickCandidates.push(component);
-            }
-            this._collectPickCandidates(entity.children, types);
-        }
+        camera.createRay(ndcX, ndcY, this._ray);
+        return this.scene.raycaster.pickAll(this._ray, this._resolvePickOptions(options, camera), out);
     }
 
     /**
-     * 三角级拾取：把顶点逐个变换到世界空间后做 Möller–Trumbore。
+     * 射线拾取（画布像素输入）。
      *
-     * 不用"把射线变换到局部空间"是为了对实例批/非均匀缩放都保持正确；
-     * 代价是每个三角形 3 次矩阵变换 —— 因此 `precise` 只适合用户点击这类低频调用。
+     * @remarks
+     * 画布像素原点在左上、`+y` 向下；NDC 的 `+y` 向上，这里做一次轴向翻转。
+     * 矩形取 `canvasPixelX/Y/Width/Height`（最终输出坐标，而非场景目标的局部坐标）。
+     * @param canvasX 画布像素 X
+     * @param canvasY 画布像素 Y
+     * @param options 查询选项
+     * @returns 最近命中；视口尺寸无效 / 缺少相机 / 未命中时返回 `null`
      */
-    private _pickTriangles(renderable: RenderableGeometry, worldMatrix: Matrix44): number {
-        const positions = (renderable as unknown as { positions?: Float32Array }).positions;
-        if (!positions) return -1;
-        const indices = (renderable as unknown as { indices?: Uint16Array | Uint32Array }).indices;
+    public pickAtPixel(canvasX: number, canvasY: number, options?: RaycastOptions): RayHit | null {
+        const width = this.canvasPixelWidth;
+        const height = this.canvasPixelHeight;
+        if (!(width > 0) || !(height > 0)) return null;
 
-        const vertexCount = Math.floor(positions.length / 3);
-        const indexCount = indices ? indices.length : vertexCount;
-        let best = -1;
-
-        for (let i = 0; i + 2 < indexCount; i += 3) {
-            const ia = indices ? indices[i] : i;
-            const ib = indices ? indices[i + 1] : i + 1;
-            const ic = indices ? indices[i + 2] : i + 2;
-
-            this._readVertex(positions, ia, _pickVertexA);
-            this._readVertex(positions, ib, _pickVertexB);
-            this._readVertex(positions, ic, _pickVertexC);
-            Algebra.TransformVecByMat44(_pickVertexA, worldMatrix, _pickVertexA);
-            Algebra.TransformVecByMat44(_pickVertexB, worldMatrix, _pickVertexB);
-            Algebra.TransformVecByMat44(_pickVertexC, worldMatrix, _pickVertexC);
-
-            Stats.frameAccumulate(RENDER_STATS_TYPE.PICK_TRIANGLE_TESTS);
-            const t = rayTriangleAt(
-                _pickRay,
-                _pickVertexA.x, _pickVertexA.y, _pickVertexA.z,
-                _pickVertexB.x, _pickVertexB.y, _pickVertexB.z,
-                _pickVertexC.x, _pickVertexC.y, _pickVertexC.z
-            );
-            if (t >= 0 && (best < 0 || t < best)) best = t;
-        }
-        return best;
+        const ndcX = ((canvasX - this.canvasPixelX) / width) * 2 - 1;
+        const ndcY = 1 - ((canvasY - this.canvasPixelY) / height) * 2;
+        return this.pick(ndcX, ndcY, options);
     }
 
-    private _readVertex(positions: Float32Array, index: number, out: Vector3): void {
-        const offset = index * 3;
-        out.x = positions[offset];
-        out.y = positions[offset + 1];
-        out.z = positions[offset + 2];
+    /** 取相机组件（每个视口绑定一个相机实体） */
+    private _cameraComponent(): AbstractCameraComponent | null {
+        return this.camera.getComponent<AbstractCameraComponent>(COMPONENT_TYPE.CAMERA);
+    }
+
+    /** 合并调用方选项并补上屏幕上下文（点 / 线的像素半径换算需要） */
+    private _resolvePickOptions(
+        options: RaycastOptions | undefined,
+        camera: AbstractCameraComponent
+    ): RaycastOptions {
+        const pixelHeight = this.canvasPixelHeight;
+        if (pixelHeight <= 0) return options ?? {};
+
+        const screen = { camera, pixelHeight };
+        return options ? { ...options, screen: options.screen ?? screen } : { screen };
     }
 
     public destroy(): void {
+        this._hooks.destroy();
         this._systems.forEach(sys => sys.destroy());
         this._passes.forEach(p => p.destroy?.());
         this._passes = [];

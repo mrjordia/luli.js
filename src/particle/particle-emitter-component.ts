@@ -114,6 +114,8 @@ export class ParticleEmitterComponent extends GraphicComponent {
             castShadow: false,
             ownsGeometry: graphicConfig.ownsGeometry ?? true,
             ownsMaterial: graphicConfig.ownsMaterial ?? providedMaterial === null,
+            // 粒子默认不参与射线检测（透明 billboard 的拾取语义模糊）；需要时显式开启
+            pickable: graphicConfig.pickable ?? false,
         });
 
         this.particleGeometry = geometry;

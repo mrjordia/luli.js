@@ -6,7 +6,7 @@
 
 # Class: RenderSystem
 
-Defined in: [src/core/system/render-system.ts:33](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/render-system.ts#L33)
+Defined in: [src/core/system/render-system.ts:33](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/render-system.ts#L33)
 
 渲染系统：遍历场景、按材质 / 排序键收集绘制命令（供 `GeometryPass` 提交）。
 
@@ -20,7 +20,7 @@ Defined in: [src/core/system/render-system.ts:33](https://github.com/mrjordia/lu
 
 > **new RenderSystem**(`renderer`): `RenderSystem`
 
-Defined in: [src/core/system/render-system.ts:41](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/render-system.ts#L41)
+Defined in: [src/core/system/render-system.ts:41](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/render-system.ts#L41)
 
 #### Parameters
 
@@ -42,7 +42,7 @@ Defined in: [src/core/system/render-system.ts:41](https://github.com/mrjordia/lu
 
 > `readonly` **id**: `string`
 
-Defined in: [src/core/system/abstract-system.ts:12](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/abstract-system.ts#L12)
+Defined in: [src/core/system/abstract-system.ts:12](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/abstract-system.ts#L12)
 
 #### Inherited from
 
@@ -54,7 +54,7 @@ Defined in: [src/core/system/abstract-system.ts:12](https://github.com/mrjordia/
 
 > `readonly` **priority**: `number` = `SYSTEM_PRIORITY.RENDER`
 
-Defined in: [src/core/system/render-system.ts:35](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/render-system.ts#L35)
+Defined in: [src/core/system/render-system.ts:35](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/render-system.ts#L35)
 
 #### Overrides
 
@@ -66,7 +66,7 @@ Defined in: [src/core/system/render-system.ts:35](https://github.com/mrjordia/lu
 
 > `readonly` **type**: [`RENDER`](../../../../constant/enumerations/SYSTEM_TYPE.md#render) = `SYSTEM_TYPE.RENDER`
 
-Defined in: [src/core/system/render-system.ts:34](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/render-system.ts#L34)
+Defined in: [src/core/system/render-system.ts:34](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/render-system.ts#L34)
 
 #### Overrides
 
@@ -78,7 +78,7 @@ Defined in: [src/core/system/render-system.ts:34](https://github.com/mrjordia/lu
 
 > **collectDrawCommands**(`renderer`, `entities`, `viewport`): `void`
 
-Defined in: [src/core/system/render-system.ts:46](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/render-system.ts#L46)
+Defined in: [src/core/system/render-system.ts:46](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/render-system.ts#L46)
 
 #### Parameters
 
@@ -104,7 +104,7 @@ Defined in: [src/core/system/render-system.ts:46](https://github.com/mrjordia/lu
 
 > **destroy**(): `void`
 
-Defined in: [src/core/system/render-system.ts:214](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/render-system.ts#L214)
+Defined in: [src/core/system/render-system.ts:214](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/render-system.ts#L214)
 
 #### Returns
 
@@ -120,7 +120,7 @@ Defined in: [src/core/system/render-system.ts:214](https://github.com/mrjordia/l
 
 > **render**(): `void`
 
-Defined in: [src/core/system/render-system.ts:203](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/render-system.ts#L203)
+Defined in: [src/core/system/render-system.ts:203](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/render-system.ts#L203)
 
 #### Returns
 
@@ -136,7 +136,7 @@ Defined in: [src/core/system/render-system.ts:203](https://github.com/mrjordia/l
 
 > `optional` **update**(`delta`, `entities`, `frameId?`): `void`
 
-Defined in: [src/core/system/abstract-system.ts:27](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/abstract-system.ts#L27)
+Defined in: [src/core/system/abstract-system.ts:27](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/abstract-system.ts#L27)
 
 #### Parameters
 

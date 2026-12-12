@@ -8,7 +8,7 @@
 
 > **GpgpuTimestampReader** = (`buffer`, `byteLength`) => `BigUint64Array` \| `Promise`\<`BigUint64Array`\>
 
-Defined in: [src/gpgpu/gpgpu-timer.ts:12](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/gpgpu/gpgpu-timer.ts#L12)
+Defined in: [src/gpgpu/gpgpu-timer.ts:12](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/gpgpu/gpgpu-timer.ts#L12)
 
 GPGPU 时间戳读取函数。
 

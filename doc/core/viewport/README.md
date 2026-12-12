@@ -13,8 +13,6 @@
 ## 引擎
 
 - [Viewport](classes/Viewport.md)
-- [PickOptions](interfaces/PickOptions.md)
-- [PickResult](interfaces/PickResult.md)
 - [ViewportClearOptions](interfaces/ViewportClearOptions.md)
 - [ViewportConfig](interfaces/ViewportConfig.md)
 - [ViewportDepthOptions](interfaces/ViewportDepthOptions.md)

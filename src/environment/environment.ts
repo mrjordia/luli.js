@@ -44,7 +44,7 @@ const DEFAULT_LUT_SIZE = 64;
 const DEFAULT_LUT_SAMPLES = 128;
 
 /**
- * 一个全局环境（ADR-0003）：预过滤镜面 cube + SH9 漫反射 + 平均色。
+ * 一个全局环境：预过滤镜面 cube + SH9 漫反射 + 平均色。
  *
  * 生命周期：由 `EnvironmentRegistry` 持有，材质/场景只持引用；
  * `release()` 销毁 GPU 资源，`rebuild()` 用保留的源数据重建。

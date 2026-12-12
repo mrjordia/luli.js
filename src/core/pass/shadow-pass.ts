@@ -58,7 +58,7 @@ interface ShadowUniformRingItem {
 }
 
 /**
- * 选出本帧的投影灯（ADR-0004 §5.6）。
+ * 选出本帧的投影灯。
  *
  * 必须从 `selectedLights`（主渲染已选中的灯）里挑，保证 **投影灯 ⊆ 选中灯**，
  * 否则会出现"某盏灯没参与着色、却投出了阴影"。
@@ -729,7 +729,7 @@ export class ShadowPass extends RenderPass {
      * 采集白名单固定为 MESH + LOD_MESH + INSTANCED_MESH + PARTICLE_MESH：
      *  - Points / BasePoints / BaseLine 不参与阴影，避免被误收集后缺少阴影管线；
      *  - 实例批 / CPU 网格粒子与普通网格使用同一套收集逻辑，包围体由组件侧 `localAabb` 提供；
-     *  - LOD 网格与 `RenderSystem` 的收集白名单**必须成对**（ADR-0004 §4.5），
+     *  - LOD 网格与 `RenderSystem` 的收集白名单**必须成对**，
      *    漏加会导致 LOD 物体不投影；其包围体取全级别并集，故不随切级抖动。
      */
     private collectShadowEntities(rootEntities: Entity[]): { receivers: GraphicComponent[]; casters: GraphicComponent[] } {

@@ -6,7 +6,7 @@
 
 # Class: InterpolatorRegistry
 
-Defined in: [src/animation/animation-sampler.ts:23](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-sampler.ts#L23)
+Defined in: [src/animation/animation-sampler.ts:23](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-sampler.ts#L23)
 
 值类型注册表：
 - 内置 Float / Vec / Quat / Color / Mat / FloatArray；
@@ -18,7 +18,7 @@ Defined in: [src/animation/animation-sampler.ts:23](https://github.com/mrjordia/
 
 > `readonly` `static` **default**: `InterpolatorRegistry`
 
-Defined in: [src/animation/animation-sampler.ts:24](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-sampler.ts#L24)
+Defined in: [src/animation/animation-sampler.ts:24](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-sampler.ts#L24)
 
 ## Methods
 
@@ -26,7 +26,7 @@ Defined in: [src/animation/animation-sampler.ts:24](https://github.com/mrjordia/
 
 > **get**(`type`): [`AnimationValueDescriptor`](../interfaces/AnimationValueDescriptor.md)
 
-Defined in: [src/animation/animation-sampler.ts:44](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-sampler.ts#L44)
+Defined in: [src/animation/animation-sampler.ts:44](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-sampler.ts#L44)
 
 #### Parameters
 
@@ -44,7 +44,7 @@ Defined in: [src/animation/animation-sampler.ts:44](https://github.com/mrjordia/
 
 > **register**(`type`, `descriptor`): `void`
 
-Defined in: [src/animation/animation-sampler.ts:37](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-sampler.ts#L37)
+Defined in: [src/animation/animation-sampler.ts:37](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-sampler.ts#L37)
 
 #### Parameters
 

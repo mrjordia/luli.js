@@ -46,14 +46,14 @@ export interface LODSelectable {
 }
 
 /**
- * LOD 网格组件（ADR-0004 §4）。
+ * LOD 网格组件。
  *
  * 设计要点：
- *  - **级别是每视口派生值**（L-1）：`selectLOD(viewZ)` 只影响"紧接着的那次读取"，
- *    渲染系统必须在同一次迭代内先选择再读 `material` / `renderable`（L-2）；
- *  - `localBoundingSphere` / `localAabb` 返回**全部级别的并集**（L-3），
+ *  - **级别是每视口派生值**：`selectLOD(viewZ)` 只影响"紧接着的那次读取"，
+ *    渲染系统必须在同一次迭代内先选择再读 `material` / `renderable`；
+ *  - `localBoundingSphere` / `localAabb` 返回**全部级别的并集**，
  *    使剔除与空间索引不随切级抖动；
- *  - 距离口径复用 `RenderSystem` 的视图空间 Z（与雾一致，ADR-0004 D3）；
+ *  - 距离口径复用 `RenderSystem` 的视图空间 Z（与雾一致）；
  *  - 与 `MeshComponent` 的差别：后者单几何单材质，本组件持有"多套 (geometry, material)"。
  */
 export class LODMeshComponent extends GraphicComponent implements LODSelectable {

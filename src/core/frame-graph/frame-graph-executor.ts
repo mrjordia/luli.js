@@ -17,7 +17,7 @@ import {
 } from './frame-graph-types';
 
 /**
- * 职责边界（与 ADR §七 / §八 一致）：
+ * 职责边界：
  * - **只录制**：把每个 Pass 的全屏绘制写入调用方传入的 `RenderCommandQueue`，
  *   **不 `submit`**，从而不改变 `GroupPresenter` 的输出时机与清屏令牌；
  * - **不接管 external 资源**：`scene.color` / `backbuffer` 等的视图由调用方注入，

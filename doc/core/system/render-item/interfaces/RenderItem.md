@@ -6,7 +6,7 @@
 
 # Interface: RenderItem
 
-Defined in: [src/core/system/render-item.ts:16](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/render-item.ts#L16)
+Defined in: [src/core/system/render-item.ts:16](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/render-item.ts#L16)
 
 一次绘制的描述（`RenderSystem` 产出 → `RenderCommandQueue` 消费）。
 
@@ -22,7 +22,7 @@ Defined in: [src/core/system/render-item.ts:16](https://github.com/mrjordia/luli
 
 > **geometry**: [`RenderableGeometry`](../../../../geometry/renderable-geometry/interfaces/RenderableGeometry.md)
 
-Defined in: [src/core/system/render-item.ts:18](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/render-item.ts#L18)
+Defined in: [src/core/system/render-item.ts:18](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/render-item.ts#L18)
 
 可渲染几何体。
 
@@ -32,7 +32,7 @@ Defined in: [src/core/system/render-item.ts:18](https://github.com/mrjordia/luli
 
 > **material**: [`AbstractMaterial`](../../../../material/abstract-material/classes/AbstractMaterial.md)
 
-Defined in: [src/core/system/render-item.ts:20](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/render-item.ts#L20)
+Defined in: [src/core/system/render-item.ts:20](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/render-item.ts#L20)
 
 材质。
 
@@ -42,7 +42,7 @@ Defined in: [src/core/system/render-item.ts:20](https://github.com/mrjordia/luli
 
 > **objectData**: [`ObjectData`](../../object-data/classes/ObjectData.md)
 
-Defined in: [src/core/system/render-item.ts:30](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/render-item.ts#L30)
+Defined in: [src/core/system/render-item.ts:30](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/render-item.ts#L30)
 
 对象的绑定数据（变换 UBO / BindGroup 等）。
 
@@ -52,7 +52,7 @@ Defined in: [src/core/system/render-item.ts:30](https://github.com/mrjordia/luli
 
 > `optional` **renderingGroupId?**: `number`
 
-Defined in: [src/core/system/render-item.ts:28](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/render-item.ts#L28)
+Defined in: [src/core/system/render-item.ts:28](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/render-item.ts#L28)
 
 渲染组 id（用于分组渲染）。
 
@@ -62,7 +62,7 @@ Defined in: [src/core/system/render-item.ts:28](https://github.com/mrjordia/luli
 
 > **sortOrder**: `number`
 
-Defined in: [src/core/system/render-item.ts:26](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/render-item.ts#L26)
+Defined in: [src/core/system/render-item.ts:26](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/render-item.ts#L26)
 
 绘制顺序 = 组件 renderOrder + 材质 renderOrder（排序首关键字）。
 
@@ -72,7 +72,7 @@ Defined in: [src/core/system/render-item.ts:26](https://github.com/mrjordia/luli
 
 > **viewZ**: `number`
 
-Defined in: [src/core/system/render-item.ts:24](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/render-item.ts#L24)
+Defined in: [src/core/system/render-item.ts:24](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/render-item.ts#L24)
 
 视图空间 Z（用于透明排序）。
 
@@ -82,6 +82,6 @@ Defined in: [src/core/system/render-item.ts:24](https://github.com/mrjordia/luli
 
 > **worldMatrix**: [`Matrix44`](../../../../math/matrix44/classes/Matrix44.md)
 
-Defined in: [src/core/system/render-item.ts:22](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/render-item.ts#L22)
+Defined in: [src/core/system/render-item.ts:22](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/render-item.ts#L22)
 
 世界矩阵。

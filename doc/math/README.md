@@ -166,37 +166,67 @@ Re-exports [Ray](ray/classes/Ray.md)
 
 ### rayAabb
 
-Re-exports [rayAabb](ray/functions/rayAabb.md)
+Re-exports [rayAabb](ray-intersect/functions/rayAabb.md)
 
 ***
 
 ### rayAabbRange
 
-Re-exports [rayAabbRange](ray/functions/rayAabbRange.md)
+Re-exports [rayAabbRange](ray-intersect/functions/rayAabbRange.md)
+
+***
+
+### rayPlaneAt
+
+Re-exports [rayPlaneAt](ray-intersect/functions/rayPlaneAt.md)
+
+***
+
+### rayPoint
+
+Re-exports [rayPoint](ray-intersect/functions/rayPoint.md)
+
+***
+
+### rayPointAt
+
+Re-exports [rayPointAt](ray-intersect/functions/rayPointAt.md)
+
+***
+
+### raySegment
+
+Re-exports [raySegment](ray-intersect/functions/raySegment.md)
+
+***
+
+### raySegmentAt
+
+Re-exports [raySegmentAt](ray-intersect/functions/raySegmentAt.md)
 
 ***
 
 ### raySphere
 
-Re-exports [raySphere](ray/functions/raySphere.md)
+Re-exports [raySphere](ray-intersect/functions/raySphere.md)
 
 ***
 
 ### raySphereAt
 
-Re-exports [raySphereAt](ray/functions/raySphereAt.md)
+Re-exports [raySphereAt](ray-intersect/functions/raySphereAt.md)
 
 ***
 
 ### rayTriangle
 
-Re-exports [rayTriangle](ray/functions/rayTriangle.md)
+Re-exports [rayTriangle](ray-intersect/functions/rayTriangle.md)
 
 ***
 
 ### rayTriangleAt
 
-Re-exports [rayTriangleAt](ray/functions/rayTriangleAt.md)
+Re-exports [rayTriangleAt](ray-intersect/functions/rayTriangleAt.md)
 
 ***
 

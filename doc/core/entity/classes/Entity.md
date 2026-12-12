@@ -6,7 +6,7 @@
 
 # Class: Entity
 
-Defined in: [src/core/entity.ts:30](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L30)
+Defined in: [src/core/entity.ts:30](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L30)
 
 场景实体（Ecs 中的节点 / 对象）。
 
@@ -22,7 +22,7 @@ Defined in: [src/core/entity.ts:30](https://github.com/mrjordia/luli.js/blob/f27
 
 > **new Entity**(`name`): `Entity`
 
-Defined in: [src/core/entity.ts:87](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L87)
+Defined in: [src/core/entity.ts:97](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L97)
 
 #### Parameters
 
@@ -40,7 +40,7 @@ Defined in: [src/core/entity.ts:87](https://github.com/mrjordia/luli.js/blob/f27
 
 > **children**: `Entity`[] = `[]`
 
-Defined in: [src/core/entity.ts:35](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L35)
+Defined in: [src/core/entity.ts:35](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L35)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: [src/core/entity.ts:35](https://github.com/mrjordia/luli.js/blob/f27
 
 > **enabled**: `boolean` = `true`
 
-Defined in: [src/core/entity.ts:36](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L36)
+Defined in: [src/core/entity.ts:36](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L36)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [src/core/entity.ts:36](https://github.com/mrjordia/luli.js/blob/f27
 
 > `readonly` **id**: `string`
 
-Defined in: [src/core/entity.ts:32](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L32)
+Defined in: [src/core/entity.ts:32](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L32)
 
 ***
 
@@ -64,7 +64,7 @@ Defined in: [src/core/entity.ts:32](https://github.com/mrjordia/luli.js/blob/f27
 
 > **name**: `string` = `'Entity'`
 
-Defined in: [src/core/entity.ts:33](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L33)
+Defined in: [src/core/entity.ts:33](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L33)
 
 ***
 
@@ -72,7 +72,23 @@ Defined in: [src/core/entity.ts:33](https://github.com/mrjordia/luli.js/blob/f27
 
 > **parent**: `Entity` \| `null` = `null`
 
-Defined in: [src/core/entity.ts:34](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L34)
+Defined in: [src/core/entity.ts:34](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L34)
+
+***
+
+### pickable
+
+> **pickable**: `boolean` = `true`
+
+Defined in: [src/core/entity.ts:46](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L46)
+
+是否参与射线 / 交互查询（默认 `true`，按祖先链 AND 级联）。
+
+#### Remarks
+
+与 [enabled](#enabled) 正交：`enabled = false` 时整棵子树既不渲染也不可拾取；
+`pickable = false` 只让整棵子树"看得见但点不到"（一整棵 gizmo 树只需在根节点关闭）。
+由 `core/raycast` 读取：线性遍历时直接剪枝子树，索引路径上逐候选检查祖先链。
 
 ## Accessors
 
@@ -82,7 +98,7 @@ Defined in: [src/core/entity.ts:34](https://github.com/mrjordia/luli.js/blob/f27
 
 > **get** **ownerScene**(): [`Scene`](../../scene/classes/Scene.md) \| `null`
 
-Defined in: [src/core/entity.ts:69](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L69)
+Defined in: [src/core/entity.ts:79](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L79)
 
 所属场景；未加入任何场景时为 null
 
@@ -98,7 +114,7 @@ Defined in: [src/core/entity.ts:69](https://github.com/mrjordia/luli.js/blob/f27
 
 > **get** **position**(): [`Vector3`](../../../math/vector3/classes/Vector3.md)
 
-Defined in: [src/core/entity.ts:51](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L51)
+Defined in: [src/core/entity.ts:61](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L61)
 
 ##### Returns
 
@@ -112,7 +128,7 @@ Defined in: [src/core/entity.ts:51](https://github.com/mrjordia/luli.js/blob/f27
 
 > **get** **rotation**(): [`Quaternion`](../../../math/quaternion/classes/Quaternion.md)
 
-Defined in: [src/core/entity.ts:54](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L54)
+Defined in: [src/core/entity.ts:64](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L64)
 
 ##### Returns
 
@@ -126,7 +142,7 @@ Defined in: [src/core/entity.ts:54](https://github.com/mrjordia/luli.js/blob/f27
 
 > **get** **scale**(): [`Vector3`](../../../math/vector3/classes/Vector3.md)
 
-Defined in: [src/core/entity.ts:57](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L57)
+Defined in: [src/core/entity.ts:67](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L67)
 
 ##### Returns
 
@@ -140,7 +156,7 @@ Defined in: [src/core/entity.ts:57](https://github.com/mrjordia/luli.js/blob/f27
 
 > **get** **transformComponent**(): [`TransformComponent`](../../transform-component/classes/TransformComponent.md)
 
-Defined in: [src/core/entity.ts:64](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L64)
+Defined in: [src/core/entity.ts:74](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L74)
 
 ##### Returns
 
@@ -154,7 +170,7 @@ Defined in: [src/core/entity.ts:64](https://github.com/mrjordia/luli.js/blob/f27
 
 > **get** **worldMatrix**(): [`Matrix44`](../../../math/matrix44/classes/Matrix44.md)
 
-Defined in: [src/core/entity.ts:60](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L60)
+Defined in: [src/core/entity.ts:70](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L70)
 
 ##### Returns
 
@@ -166,7 +182,7 @@ Defined in: [src/core/entity.ts:60](https://github.com/mrjordia/luli.js/blob/f27
 
 > **add**(`child`): `this`
 
-Defined in: [src/core/entity.ts:132](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L132)
+Defined in: [src/core/entity.ts:155](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L155)
 
 #### Parameters
 
@@ -184,7 +200,7 @@ Defined in: [src/core/entity.ts:132](https://github.com/mrjordia/luli.js/blob/f2
 
 > **addComponent**(`component`): `this`
 
-Defined in: [src/core/entity.ts:93](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L93)
+Defined in: [src/core/entity.ts:103](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L103)
 
 #### Parameters
 
@@ -202,7 +218,7 @@ Defined in: [src/core/entity.ts:93](https://github.com/mrjordia/luli.js/blob/f27
 
 > **bindOwnerScene**(`scene`): `void`
 
-Defined in: [src/core/entity.ts:80](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L80)
+Defined in: [src/core/entity.ts:90](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L90)
 
 绑定 / 解绑所属场景，并递归覆盖整棵子树。
 
@@ -226,7 +242,7 @@ Defined in: [src/core/entity.ts:80](https://github.com/mrjordia/luli.js/blob/f27
 
 > **destroy**(): `void`
 
-Defined in: [src/core/entity.ts:161](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L161)
+Defined in: [src/core/entity.ts:184](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L184)
 
 递归销毁实体：子实体 → 组件资源 → 从父实体移除。
 
@@ -236,11 +252,39 @@ Defined in: [src/core/entity.ts:161](https://github.com/mrjordia/luli.js/blob/f2
 
 ***
 
+### forEachComponent()
+
+> **forEachComponent**(`visitor`): `void`
+
+Defined in: [src/core/entity.ts:141](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L141)
+
+遍历本实体挂载的全部组件（不复制、不分配数组）。
+
+#### Parameters
+
+##### visitor
+
+(`component`) => `void`
+
+访问回调，按 `Map` 的插入顺序调用
+
+#### Returns
+
+`void`
+
+#### Remarks
+
+供需要"枚举所有组件"的通用查询使用（如射线粗相位的线性遍历路径）；
+业务代码通常应按 [COMPONENT\_TYPE](../../../constant/enumerations/COMPONENT_TYPE.md) 用 [getComponent](#getcomponent) 精确取用。
+遍历期间不得增删组件（`Map` 的迭代语义不保证此时的行为）。
+
+***
+
 ### getComponent()
 
 > **getComponent**\<`T`\>(`type`): `T` \| `null`
 
-Defined in: [src/core/entity.ts:104](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L104)
+Defined in: [src/core/entity.ts:114](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L114)
 
 #### Type Parameters
 
@@ -264,7 +308,7 @@ Defined in: [src/core/entity.ts:104](https://github.com/mrjordia/luli.js/blob/f2
 
 > **getComponentInHierarchy**\<`T`\>(`type`): `T` \| `null`
 
-Defined in: [src/core/entity.ts:112](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L112)
+Defined in: [src/core/entity.ts:122](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L122)
 
 沿当前实体到父链查找组件。
 用于 glTF 多 primitive：Skeleton/Animation 挂在节点实体上，Mesh 挂在 primitive 子实体上。
@@ -291,7 +335,7 @@ Defined in: [src/core/entity.ts:112](https://github.com/mrjordia/luli.js/blob/f2
 
 > **remove**(`child`): `this`
 
-Defined in: [src/core/entity.ts:144](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L144)
+Defined in: [src/core/entity.ts:167](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L167)
 
 #### Parameters
 
@@ -309,7 +353,7 @@ Defined in: [src/core/entity.ts:144](https://github.com/mrjordia/luli.js/blob/f2
 
 > **removeComponent**(`type`): `this`
 
-Defined in: [src/core/entity.ts:122](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L122)
+Defined in: [src/core/entity.ts:145](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L145)
 
 #### Parameters
 
@@ -327,7 +371,7 @@ Defined in: [src/core/entity.ts:122](https://github.com/mrjordia/luli.js/blob/f2
 
 > **update**(`delta`): `void`
 
-Defined in: [src/core/entity.ts:156](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/entity.ts#L156)
+Defined in: [src/core/entity.ts:179](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/entity.ts#L179)
 
 #### Parameters
 

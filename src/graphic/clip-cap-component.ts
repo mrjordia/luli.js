@@ -85,7 +85,7 @@ const NORMAL_EPSILON = 1e-6;
  * cap 材质：
  * - `color/opacity` 是快捷路径（内置 `MeshBasicMaterial`，默认不受雾影响）；
  * - `capMaterial` 传入模板时由 `createPassVariant()` 克隆，外观完全由模板决定；
- *   组件强制模板测试 / 参考值 / 颜色写 / 绘制顺序，并清空裁剪平面（见 README 4.7）；
+ *   组件强制模板测试 / 参考值 / 颜色写 / 绘制顺序，并清空裁剪平面；
  * - 运行时可通过 `cap.capMaterial` 调整外观（`albedoColor` / 贴图等）。
  *
  * 由 `ClipCapSystem` 每帧调用 {@link sync}（优先级 4800，位于 Transform 之后、Render 之前）。

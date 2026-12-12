@@ -79,4 +79,19 @@ export class OrthographicCameraComponent extends AbstractFrustumCameraComponent 
         Algebra.MakeOrtho(this._left, this._right, this._bottom, this._top, this._near, this._far, this.projectionMatrix);
 
     }
+
+    /**
+     * 指定深度处单像素对应的世界长度。
+     *
+     * @remarks
+     * 正交投影无近大远小，单像素世界长度恒为 `(top - bottom) / pixelHeight`，
+     * 与 `distance` 无关（参数为对齐抽象签名而保留）。
+     * @param _distance 距相机的视图空间深度（正交投影下不影响结果）
+     * @param pixelHeight 画布像素高度
+     * @returns 单像素对应的世界长度；`pixelHeight <= 0` 时返回 0
+     */
+    public worldPerPixelAt(_distance: number, pixelHeight: number): number {
+        if (!(pixelHeight > 0)) return 0;
+        return (this._top - this._bottom) / pixelHeight;
+    }
 }

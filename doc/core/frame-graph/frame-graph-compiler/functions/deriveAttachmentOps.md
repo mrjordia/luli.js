@@ -8,9 +8,9 @@
 
 > **deriveAttachmentOps**(`lifetime`, `isFirstWrite`, `isLastUse`): [`RGAttachmentOps`](../../frame-graph-types/interfaces/RGAttachmentOps.md)
 
-Defined in: [src/core/frame-graph/frame-graph-compiler.ts:287](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/frame-graph/frame-graph-compiler.ts#L287)
+Defined in: [src/core/frame-graph/frame-graph-compiler.ts:287](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/frame-graph/frame-graph-compiler.ts#L287)
 
-推导单个附件的 `loadOp` / `storeOp`（ADR-0002 §5.4）。
+推导单个附件的 `loadOp` / `storeOp`。
 
 ## Parameters
 

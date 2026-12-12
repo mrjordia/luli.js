@@ -6,7 +6,7 @@
 
 # Interface: ParticleGraphicConfig
 
-Defined in: [src/particle/particle-emitter-component.ts:23](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-emitter-component.ts#L23)
+Defined in: [src/particle/particle-emitter-component.ts:23](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-emitter-component.ts#L23)
 
 粒子发射器组件的图形配置。
 
@@ -20,7 +20,7 @@ Defined in: [src/particle/particle-emitter-component.ts:23](https://github.com/m
 
 > **albedoTexture**: [`Nullable`](../../../util/nullable/type-aliases/Nullable.md)\<[`AbstractTexture`](../../../texture/abstract-texture/classes/AbstractTexture.md)\<[`TextureCreateOptions`](../../../texture/texture-options/interfaces/TextureCreateOptions.md)\>\>
 
-Defined in: [src/particle/particle-emitter-component.ts:25](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-emitter-component.ts#L25)
+Defined in: [src/particle/particle-emitter-component.ts:25](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-emitter-component.ts#L25)
 
 粒子贴图（默认白色贴图，即纯色方块）
 
@@ -30,7 +30,7 @@ Defined in: [src/particle/particle-emitter-component.ts:25](https://github.com/m
 
 > **autoFlush**: `boolean`
 
-Defined in: [src/particle/particle-emitter-component.ts:39](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-emitter-component.ts#L39)
+Defined in: [src/particle/particle-emitter-component.ts:39](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-emitter-component.ts#L39)
 
 update / 读取 renderable 时自动提交缓冲脏区，默认 true
 
@@ -40,7 +40,7 @@ update / 读取 renderable 时自动提交缓冲脏区，默认 true
 
 > **blendMode**: [`BLEND_MODE`](../../../constant/enumerations/BLEND_MODE.md)
 
-Defined in: [src/particle/particle-emitter-component.ts:33](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-emitter-component.ts#L33)
+Defined in: [src/particle/particle-emitter-component.ts:33](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-emitter-component.ts#L33)
 
 混合模式；默认 ALPHA
 
@@ -50,7 +50,7 @@ Defined in: [src/particle/particle-emitter-component.ts:33](https://github.com/m
 
 > **castShadow**: `boolean`
 
-Defined in: [src/graphic/graphic-component.ts:14](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/graphic/graphic-component.ts#L14)
+Defined in: [src/graphic/graphic-component.ts:14](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/graphic/graphic-component.ts#L14)
 
 #### Inherited from
 
@@ -62,7 +62,7 @@ Defined in: [src/graphic/graphic-component.ts:14](https://github.com/mrjordia/lu
 
 > **depthWriteEnabled**: [`Nullable`](../../../util/nullable/type-aliases/Nullable.md)\<`boolean`\>
 
-Defined in: [src/particle/particle-emitter-component.ts:31](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-emitter-component.ts#L31)
+Defined in: [src/particle/particle-emitter-component.ts:31](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-emitter-component.ts#L31)
 
 深度写覆盖；默认 false（半透明粒子不写深度，避免互相裁剪）
 
@@ -72,7 +72,7 @@ Defined in: [src/particle/particle-emitter-component.ts:31](https://github.com/m
 
 > **fogEnabled**: `boolean`
 
-Defined in: [src/particle/particle-emitter-component.ts:29](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-emitter-component.ts#L29)
+Defined in: [src/particle/particle-emitter-component.ts:29](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-emitter-component.ts#L29)
 
 ***
 
@@ -80,7 +80,7 @@ Defined in: [src/particle/particle-emitter-component.ts:29](https://github.com/m
 
 > **material**: [`Nullable`](../../../util/nullable/type-aliases/Nullable.md)\<[`ParticleMaterial`](../../particle-material/classes/ParticleMaterial.md)\>
 
-Defined in: [src/particle/particle-emitter-component.ts:27](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-emitter-component.ts#L27)
+Defined in: [src/particle/particle-emitter-component.ts:27](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-emitter-component.ts#L27)
 
 可选：共享材质；提供时组件不再自建，也不会修改其参数
 
@@ -90,7 +90,7 @@ Defined in: [src/particle/particle-emitter-component.ts:27](https://github.com/m
 
 > `optional` **name?**: `string`
 
-Defined in: [src/core/component.ts:11](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/component.ts#L11)
+Defined in: [src/core/component.ts:11](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/component.ts#L11)
 
 组件名称（可选，便于调试与日志）。
 
@@ -104,7 +104,7 @@ Defined in: [src/core/component.ts:11](https://github.com/mrjordia/luli.js/blob/
 
 > `optional` **ownsGeometry?**: `boolean`
 
-Defined in: [src/graphic/graphic-component.ts:16](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/graphic/graphic-component.ts#L16)
+Defined in: [src/graphic/graphic-component.ts:16](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/graphic/graphic-component.ts#L16)
 
 是否由组件负责销毁 geometry（默认 false，共享资源由资产/调用方管理）
 
@@ -118,7 +118,7 @@ Defined in: [src/graphic/graphic-component.ts:16](https://github.com/mrjordia/lu
 
 > `optional` **ownsMaterial?**: `boolean`
 
-Defined in: [src/graphic/graphic-component.ts:18](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/graphic/graphic-component.ts#L18)
+Defined in: [src/graphic/graphic-component.ts:18](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/graphic/graphic-component.ts#L18)
 
 是否由组件负责销毁 material（默认 false）
 
@@ -132,7 +132,7 @@ Defined in: [src/graphic/graphic-component.ts:18](https://github.com/mrjordia/lu
 
 > `optional` **passMaterials?**: [`AbstractMaterial`](../../../material/abstract-material/classes/AbstractMaterial.md)[]
 
-Defined in: [src/graphic/graphic-component.ts:27](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/graphic/graphic-component.ts#L27)
+Defined in: [src/graphic/graphic-component.ts:34](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/graphic/graphic-component.ts#L34)
 
 额外的绘制趟材质：同一几何体 / 同一世界变换再画 N 次。
 
@@ -147,11 +147,28 @@ Defined in: [src/graphic/graphic-component.ts:27](https://github.com/mrjordia/lu
 
 ***
 
+### pickable?
+
+> `optional` **pickable?**: `boolean`
+
+Defined in: [src/graphic/graphic-component.ts:25](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/graphic/graphic-component.ts#L25)
+
+是否参与射线 / 交互查询（默认 `true`）。
+
+与 `visible` / `enabled` 正交：关掉它不影响渲染与剔除，
+只让该组件"看得见但点不到"（gizmo、辅助线、背景板等）。
+
+#### Inherited from
+
+[`GraphicComponentConfig`](../../../graphic/graphic-component/interfaces/GraphicComponentConfig.md).[`pickable`](../../../graphic/graphic-component/interfaces/GraphicComponentConfig.md#pickable)
+
+***
+
 ### receiveShadow
 
 > **receiveShadow**: `boolean`
 
-Defined in: [src/graphic/graphic-component.ts:13](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/graphic/graphic-component.ts#L13)
+Defined in: [src/graphic/graphic-component.ts:13](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/graphic/graphic-component.ts#L13)
 
 #### Inherited from
 
@@ -163,7 +180,7 @@ Defined in: [src/graphic/graphic-component.ts:13](https://github.com/mrjordia/lu
 
 > **renderingGroupId**: `number`
 
-Defined in: [src/graphic/graphic-component.ts:12](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/graphic/graphic-component.ts#L12)
+Defined in: [src/graphic/graphic-component.ts:12](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/graphic/graphic-component.ts#L12)
 
 #### Inherited from
 
@@ -175,7 +192,7 @@ Defined in: [src/graphic/graphic-component.ts:12](https://github.com/mrjordia/lu
 
 > **renderOrder**: `number`
 
-Defined in: [src/graphic/graphic-component.ts:11](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/graphic/graphic-component.ts#L11)
+Defined in: [src/graphic/graphic-component.ts:11](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/graphic/graphic-component.ts#L11)
 
 #### Inherited from
 
@@ -187,7 +204,7 @@ Defined in: [src/graphic/graphic-component.ts:11](https://github.com/mrjordia/lu
 
 > **rotationEnabled**: `boolean`
 
-Defined in: [src/particle/particle-emitter-component.ts:35](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-emitter-component.ts#L35)
+Defined in: [src/particle/particle-emitter-component.ts:35](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-emitter-component.ts#L35)
 
 是否启用旋转；省略时由发射器旋转参数推导
 
@@ -197,7 +214,7 @@ Defined in: [src/particle/particle-emitter-component.ts:35](https://github.com/m
 
 > **sizeMode**: [`PARTICLE_SIZE_MODE`](../../particle-config/enumerations/PARTICLE_SIZE_MODE.md)
 
-Defined in: [src/particle/particle-emitter-component.ts:28](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-emitter-component.ts#L28)
+Defined in: [src/particle/particle-emitter-component.ts:28](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-emitter-component.ts#L28)
 
 ***
 
@@ -205,6 +222,6 @@ Defined in: [src/particle/particle-emitter-component.ts:28](https://github.com/m
 
 > **worldSpace**: `boolean`
 
-Defined in: [src/particle/particle-emitter-component.ts:37](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-emitter-component.ts#L37)
+Defined in: [src/particle/particle-emitter-component.ts:37](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-emitter-component.ts#L37)
 
 是否世界空间；省略时由 simulationSpace 推导

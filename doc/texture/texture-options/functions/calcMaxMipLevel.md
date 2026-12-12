@@ -8,7 +8,7 @@
 
 > **calcMaxMipLevel**(`width`, `height`): `number`
 
-Defined in: [src/texture/texture-options.ts:44](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/texture/texture-options.ts#L44)
+Defined in: [src/texture/texture-options.ts:44](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/texture/texture-options.ts#L44)
 
 根据宽高计算最大 mip 层级数（`floor(log2(max(width, height))) + 1`）。
 

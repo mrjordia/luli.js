@@ -8,7 +8,7 @@
 
 > **InvertAffine**(`target`, `out`): [`Matrix44`](../../matrix44/classes/Matrix44.md)
 
-Defined in: [src/math/algebra.ts:507](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/math/algebra.ts#L507)
+Defined in: [src/math/algebra.ts:507](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/math/algebra.ts#L507)
 
 仿射 4×4 矩阵求逆（假定由「旋转/缩放 + 平移」构成、最后一行无透视项）。
 

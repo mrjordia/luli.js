@@ -8,7 +8,7 @@
 
 > **GltfTextureResolver** = (`textureIndex`, `image`, `options`, `cacheKey`, `name`) => `Promise`\<[`AbstractTexture`](../../../../../texture/abstract-texture/classes/AbstractTexture.md)\>
 
-Defined in: [src/asset/formats/gltf/gltf-material-builder.ts:21](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-material-builder.ts#L21)
+Defined in: [src/asset/formats/gltf/gltf-material-builder.ts:21](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-material-builder.ts#L21)
 
 glTF 纹理解析函数：按 image / 选项创建或复用纹理。
 

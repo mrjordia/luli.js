@@ -3,6 +3,8 @@ import { Matrix44 } from "../math/matrix44";
 import * as Algebra from "../math/algebra";
 import { COMPONENT_TYPE } from "../constant";
 import { Frustum } from "../math/frustum";
+import { Ray } from "../math/ray";
+import { Vector3 } from "../math/vector3";
 
 /**
  * 相机组件基础配置。
@@ -43,6 +45,12 @@ export abstract class AbstractCameraComponent extends Component {
     /** 上次用于计算视图矩阵的 Transform 世界矩阵版本，用于检测"仅移动相机"的情况 */
     private _lastTransformWorldVersion = -1;
 
+    // ---- createRay 的私有 scratch（每相机一份，天然隔离，跨视口调用不会互相踩） ----
+    private readonly _rayNearView = new Vector3();
+    private readonly _rayFarView = new Vector3();
+    private readonly _rayNearWorld = new Vector3();
+    private readonly _rayFarWorld = new Vector3();
+
     constructor(config: AbstractCameraComponentConfig = {}) {
         super(COMPONENT_TYPE.CAMERA, config);
 
@@ -82,4 +90,62 @@ export abstract class AbstractCameraComponent extends Component {
         Algebra.FrustumFromViewProjection(this.frustum, this.viewProjectionMatrix);
         this.needUpdate = false;
     }
+
+    /**
+     * 由 NDC 构造世界空间射线并写入 `out`（不分配对象）。
+     *
+     * @remarks
+     * NDC 约定：`x/y ∈ [-1, 1]`，原点在视口中心，**+y 向上**（与 three.js 一致）；
+     * 深度域 `[0, 1]`（WebGPU）。近 / 远平面点分别经 `inverseProjectionMatrix` 与
+     * `inverseViewMatrix` 变换得到世界坐标——`Algebra.TransformVecByMat44` 内含透视除法，
+     * 正好用于 NDC → 视图空间的反投影。
+     *
+     * 内部先调用 {@link updateMatrices}（幂等），保证"取射线那一刻"矩阵已可用。
+     * 射线 `direction` 已归一化；`out.tMin / out.tMax` **不被修改**，由调用方按需设置。
+     * @param ndcX NDC 横坐标（-1 = 视口左边缘，+1 = 右边缘）
+     * @param ndcY NDC 纵坐标（-1 = 视口下边缘，+1 = 上边缘）
+     * @param out 输出射线
+     * @returns 写入结果后的 `out`
+     * @group 相机
+     */
+    public createRay(ndcX: number, ndcY: number, out: Ray): Ray {
+        this.updateMatrices();
+
+        const nearView = this._rayNearView;
+        const farView = this._rayFarView;
+        nearView.x = ndcX; nearView.y = ndcY; nearView.z = 0;
+        farView.x = ndcX; farView.y = ndcY; farView.z = 1;
+
+        Algebra.TransformVecByMat44(nearView, this.inverseProjectionMatrix, nearView);
+        Algebra.TransformVecByMat44(farView, this.inverseProjectionMatrix, farView);
+
+        const nearWorld = this._rayNearWorld;
+        const farWorld = this._rayFarWorld;
+        Algebra.TransformVecByMat44(nearView, this.inverseViewMatrix, nearWorld);
+        Algebra.TransformVecByMat44(farView, this.inverseViewMatrix, farWorld);
+
+        out.origin.x = nearWorld.x;
+        out.origin.y = nearWorld.y;
+        out.origin.z = nearWorld.z;
+
+        out.direction.x = farWorld.x - nearWorld.x;
+        out.direction.y = farWorld.y - nearWorld.y;
+        out.direction.z = farWorld.z - nearWorld.z;
+        Algebra.Normalized(out.direction, out.direction);
+        return out;
+    }
+
+    /**
+     * 指定深度处 **1 个像素** 对应的世界长度。
+     *
+     * @remarks
+     * 用于射线拾取的屏幕空间容差换算（WebGPU 线与点固定 1px，"所见即所得"的命中半径
+     * 必须由像素换算）；透视相机随距离线性变化，正交相机为常量，口径由子类实现。
+     * `pixelHeight <= 0` 时返回 0，调用方应回退到世界单位阈值。
+     * @param distance 距相机的视图空间深度（内部取绝对值，允许传负值）
+     * @param pixelHeight 画布像素高度
+     * @returns 该深度处单像素对应的世界长度
+     * @group 相机
+     */
+    public abstract worldPerPixelAt(distance: number, pixelHeight: number): number;
 }

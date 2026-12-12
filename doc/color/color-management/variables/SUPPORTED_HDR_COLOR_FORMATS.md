@@ -8,7 +8,7 @@
 
 > `const` **SUPPORTED\_HDR\_COLOR\_FORMATS**: readonly \[`"rgba16float"`\]
 
-Defined in: [src/color/color-management.ts:26](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/color/color-management.ts#L26)
+Defined in: [src/color/color-management.ts:26](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/color/color-management.ts#L26)
 
 当前只支持 `rgba16float`；其他 HDR 格式以后再扩展。
 该约束同时用于配置归一化与后续设备能力探测。

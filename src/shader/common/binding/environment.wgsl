@@ -1,6 +1,6 @@
 
 // 位置：与灯光同组（`bindGroupLight` = group 1）。`maxBindGroups = 4` 已满，
-// 所以环境复用「scene 组」而不是新开第 5 组（见 ADR-0003 §3）。
+// 所以环境复用「scene 组」而不是新开第 5 组。
 //
 // `EnvironmentUniform.params`：
 //   x = intensity（环境整体强度；材质侧再乘 `ubo.reflectionIntensity`）

@@ -8,7 +8,7 @@
 
 > **prefilterSpecularCube**(`srcWidth`, `srcHeight`, `src`, `faceSize`, `options?`): `Float32Array`\<`ArrayBufferLike`\>[][]
 
-Defined in: [src/environment/pmrem.ts:280](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/environment/pmrem.ts#L280)
+Defined in: [src/environment/pmrem.ts:280](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/environment/pmrem.ts#L280)
 
 生成完整的 specular cube mip 链（`mips[mip][face]`，每层 RGBA float）。
 

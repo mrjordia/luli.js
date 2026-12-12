@@ -8,7 +8,7 @@
 
 > **resolveDepthStencilState**(`material`, `depthOpts`): `GPUDepthStencilState`
 
-Defined in: [src/core/render/pipeline-manager.ts:52](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/pipeline-manager.ts#L52)
+Defined in: [src/core/render/pipeline-manager.ts:52](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/pipeline-manager.ts#L52)
 
 深度/模板状态：把材质级覆盖与视口默认值合成为管线 `depthStencil` 状态。
 

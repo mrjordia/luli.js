@@ -6,7 +6,7 @@
 
 # Interface: GltfInstantiateOptions
 
-Defined in: [src/asset/formats/gltf/gltf-asset.ts:57](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-asset.ts#L57)
+Defined in: [src/asset/formats/gltf/gltf-asset.ts:57](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-asset.ts#L57)
 
 glTF 实例化选项。
 
@@ -16,7 +16,7 @@ glTF 实例化选项。
 
 > `optional` **attachAnimationComponent?**: `boolean`
 
-Defined in: [src/asset/formats/gltf/gltf-asset.ts:64](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-asset.ts#L64)
+Defined in: [src/asset/formats/gltf/gltf-asset.ts:64](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-asset.ts#L64)
 
 是否为骨骼节点自动挂载 AnimationComponent，默认 true
 
@@ -26,7 +26,7 @@ Defined in: [src/asset/formats/gltf/gltf-asset.ts:64](https://github.com/mrjordi
 
 > `optional` **castShadow?**: `boolean`
 
-Defined in: [src/asset/formats/gltf/gltf-asset.ts:60](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-asset.ts#L60)
+Defined in: [src/asset/formats/gltf/gltf-asset.ts:60](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-asset.ts#L60)
 
 ***
 
@@ -34,7 +34,7 @@ Defined in: [src/asset/formats/gltf/gltf-asset.ts:60](https://github.com/mrjordi
 
 > `optional` **receiveShadow?**: `boolean`
 
-Defined in: [src/asset/formats/gltf/gltf-asset.ts:61](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-asset.ts#L61)
+Defined in: [src/asset/formats/gltf/gltf-asset.ts:61](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-asset.ts#L61)
 
 ***
 
@@ -42,7 +42,7 @@ Defined in: [src/asset/formats/gltf/gltf-asset.ts:61](https://github.com/mrjordi
 
 > `optional` **rootName?**: `string`
 
-Defined in: [src/asset/formats/gltf/gltf-asset.ts:62](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-asset.ts#L62)
+Defined in: [src/asset/formats/gltf/gltf-asset.ts:62](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-asset.ts#L62)
 
 ***
 
@@ -50,6 +50,6 @@ Defined in: [src/asset/formats/gltf/gltf-asset.ts:62](https://github.com/mrjordi
 
 > `optional` **sceneIndex?**: `number`
 
-Defined in: [src/asset/formats/gltf/gltf-asset.ts:59](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-asset.ts#L59)
+Defined in: [src/asset/formats/gltf/gltf-asset.ts:59](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-asset.ts#L59)
 
 要实例化的 scene 索引，默认 glTF scene 字段或 0

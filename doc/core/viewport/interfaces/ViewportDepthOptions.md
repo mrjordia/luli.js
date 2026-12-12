@@ -6,7 +6,7 @@
 
 # Interface: ViewportDepthOptions
 
-Defined in: [src/core/viewport.ts:74](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/viewport.ts#L74)
+Defined in: [src/core/viewport.ts:74](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/viewport.ts#L74)
 
 视口深度测试选项。
 
@@ -16,7 +16,7 @@ Defined in: [src/core/viewport.ts:74](https://github.com/mrjordia/luli.js/blob/f
 
 > **depthCompare**: [`DEPTH_COMPARE_MODE`](../../../constant/enumerations/DEPTH_COMPARE_MODE.md)
 
-Defined in: [src/core/viewport.ts:78](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/viewport.ts#L78)
+Defined in: [src/core/viewport.ts:78](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/viewport.ts#L78)
 
 深度比较函数
 
@@ -26,6 +26,6 @@ Defined in: [src/core/viewport.ts:78](https://github.com/mrjordia/luli.js/blob/f
 
 > **depthWriteEnabled**: `boolean`
 
-Defined in: [src/core/viewport.ts:76](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/viewport.ts#L76)
+Defined in: [src/core/viewport.ts:76](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/viewport.ts#L76)
 
 是否写入深度

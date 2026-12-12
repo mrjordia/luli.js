@@ -6,7 +6,7 @@
 
 # Enumeration: ANIMATION\_WRAP
 
-Defined in: [src/constant.ts:737](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L737)
+Defined in: [src/constant.ts:737](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L737)
 
 动画播放循环方式（单次 / 循环 / 往返）。
 
@@ -16,7 +16,7 @@ Defined in: [src/constant.ts:737](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **LOOP**: `1`
 
-Defined in: [src/constant.ts:738](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L738)
+Defined in: [src/constant.ts:738](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L738)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [src/constant.ts:738](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **ONCE**: `0`
 
-Defined in: [src/constant.ts:738](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L738)
+Defined in: [src/constant.ts:738](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L738)
 
 ***
 
@@ -32,4 +32,4 @@ Defined in: [src/constant.ts:738](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **PINGPONG**: `2`
 
-Defined in: [src/constant.ts:738](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L738)
+Defined in: [src/constant.ts:738](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L738)

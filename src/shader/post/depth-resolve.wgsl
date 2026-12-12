@@ -1,4 +1,4 @@
-// MSAA 深度解析（ADR-0002 §28 / S4）
+// MSAA 深度解析
 //
 // 输入：`texture_depth_multisampled_2d`（geometry pass 的多采样深度）
 // 输出：`r32float`（单通道、可被 `texture_depth_2d` 之外的普通纹理采样）

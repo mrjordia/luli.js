@@ -1,6 +1,5 @@
 import { COMPONENT_TYPE } from '../../constant';
 import type { GraphicComponent } from '../../graphic/graphic-component';
-import * as Algebra from '../../math/algebra';
 import type { Frustum } from '../../math/frustum';
 import { Ray } from '../../math/ray';
 import { Sphere } from '../../math/sphere';
@@ -9,6 +8,7 @@ import type { Entity } from '../entity';
 import { RENDER_STATS_TYPE } from '../render/render-stats';
 import type { Scene } from '../scene';
 import { OctreeNode, SpatialEntry, SpatialRayHit } from './octree';
+import { writeComponentWorldSphere } from './world-bounds';
 
 /**
  * 空间索引创建选项（单元格尺寸、最大深度等）。
@@ -41,7 +41,7 @@ export interface SpatialIndexStats {
     lastRefreshMs: number;
 }
 
-/** 默认索引范围（Points / 线段 / 粒子不入索引，见 ADR-0004 §6.3） */
+/** 默认索引范围（Points / 线段 / 粒子不入索引） */
 const DEFAULT_COMPONENT_TYPES: COMPONENT_TYPE[] = [
     COMPONENT_TYPE.MESH,
     COMPONENT_TYPE.INSTANCED_MESH,
@@ -55,7 +55,7 @@ function now(): number {
 }
 
 /**
- * 场景空间索引（ADR-0004 §6）：**opt-in** 的查询加速器。
+ * 场景空间索引：**opt-in** 的查询加速器。
  *
  * 关键约束：
  *  - 条目包围体口径与 `RenderSystem` 的剔除**逐字一致**（球），因此
@@ -193,7 +193,17 @@ export class SpatialIndex {
         return out;
     }
 
-    /** 射线查询（`distance` 为 AABB 粗命中距离，升序） */
+    /**
+     * 射线查询。
+     *
+     * @remarks
+     * 输出按 `distance` **升序**，且 `distance` 是包围盒的**入射距离**——即
+     * "该条目内任何可能命中点的距离下界"（见 `rayAabbRange` 的入射语义）。
+     * `Raycaster` 依赖这两条性质做提前终止：一旦下界超过当前最近命中，
+     * 后续候选必然更远，可以直接 `break`。因此**不得**把输出改成"出射距离"或"未排序"。
+     * @param ray 射线（世界空间）
+     * @param out 输出数组（先清空再填充）
+     */
     public raycast(ray: Ray, out: { component: GraphicComponent; distance: number }[]): void {
         this._ensureFresh();
         const hits = this._rayScratch;
@@ -259,7 +269,7 @@ export class SpatialIndex {
     /** 计算世界空间包围体（球与剔除口径一致；AABB 由球推出，保守） */
     private _writeBounds(entry: SpatialEntry): void {
         const transform = entry.entity.transformComponent;
-        Algebra.TransformSphereByMat44(entry.component.localBoundingSphere, transform.worldMatrix, _worldSphere);
+        writeComponentWorldSphere(entry.component, _worldSphere);
         const elements = _worldSphere.elements;
 
         entry.cx = elements[0];

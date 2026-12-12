@@ -8,7 +8,7 @@
 
 > **uploadHdrData**(`texRes`, `options`): `void`
 
-Defined in: [src/texture/hdr-texture.ts:114](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/texture/hdr-texture.ts#L114)
+Defined in: [src/texture/hdr-texture.ts:114](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/texture/hdr-texture.ts#L114)
 
 把线性 float 数据写入纹理（16f 会先编码成 half）。
 

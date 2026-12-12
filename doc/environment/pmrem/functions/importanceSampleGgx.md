@@ -8,7 +8,7 @@
 
 > **importanceSampleGgx**(`u1`, `u2`, `roughness`, `n`): [`Vec3`](../type-aliases/Vec3.md)
 
-Defined in: [src/environment/pmrem.ts:253](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/environment/pmrem.ts#L253)
+Defined in: [src/environment/pmrem.ts:253](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/environment/pmrem.ts#L253)
 
 GGX 重要性采样得到的半程向量（Karis 版本，`a = roughness²`）。
 

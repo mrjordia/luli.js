@@ -8,7 +8,7 @@
 
 > **computeMultiviewPlan**(`input`): [`MultiviewPlan`](../interfaces/MultiviewPlan.md)
 
-Defined in: [src/core/render/multiview-plan.ts:397](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/multiview-plan.ts#L397)
+Defined in: [src/core/render/multiview-plan.ts:397](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/multiview-plan.ts#L397)
 
 计算组级计划。纯函数：相同输入必然得到相同输出。
 

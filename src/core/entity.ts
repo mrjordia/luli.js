@@ -35,6 +35,16 @@ export class Entity {
     public children: Entity[] = [];
     public enabled = true;
 
+    /**
+     * 是否参与射线 / 交互查询（默认 `true`，按祖先链 AND 级联）。
+     *
+     * @remarks
+     * 与 {@link enabled} 正交：`enabled = false` 时整棵子树既不渲染也不可拾取；
+     * `pickable = false` 只让整棵子树"看得见但点不到"（一整棵 gizmo 树只需在根节点关闭）。
+     * 由 `core/raycast` 读取：线性遍历时直接剪枝子树，索引路径上逐候选检查祖先链。
+     */
+    public pickable = true;
+
     private _components: Map<COMPONENT_TYPE, Component> = new Map();
     private _transformComponent: TransformComponent;
 
@@ -42,7 +52,7 @@ export class Entity {
      * 所属场景（由 `Scene.add` / `Entity.add` 绑定到整棵子树）。
      *
      * 唯一用途：结构变化（组件增删、子树增删）时通知场景自增 `Scene.revision`，
-     * 供"按结构建缓存"的消费者（如空间索引，见 `VISIBILITY-CONTRACT.md` §6.4）判断是否需要重建。
+     * 供"按结构建缓存"的消费者（如空间索引）判断是否需要重建。
      *
      * 可见性 / 变换变化**不会**触发通知 —— 那两类变化由每帧求值覆盖，不属于结构变化。
      */
@@ -117,6 +127,19 @@ export class Entity {
             current = current.parent;
         }
         return null;
+    }
+
+    /**
+     * 遍历本实体挂载的全部组件（不复制、不分配数组）。
+     *
+     * @remarks
+     * 供需要"枚举所有组件"的通用查询使用（如射线粗相位的线性遍历路径）；
+     * 业务代码通常应按 {@link COMPONENT_TYPE} 用 {@link getComponent} 精确取用。
+     * 遍历期间不得增删组件（`Map` 的迭代语义不保证此时的行为）。
+     * @param visitor 访问回调，按 `Map` 的插入顺序调用
+     */
+    public forEachComponent(visitor: (component: Component) => void): void {
+        this._components.forEach(visitor);
     }
 
     public removeComponent(type: COMPONENT_TYPE): this {

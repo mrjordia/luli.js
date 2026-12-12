@@ -914,6 +914,12 @@ Re-exports [BaseTextureOptions](../texture/base-texture/interfaces/BaseTextureOp
 
 ***
 
+### BillboardPointIntersector
+
+Re-exports [BillboardPointIntersector](../core/raycast/intersectors/point-intersectors/classes/BillboardPointIntersector.md)
+
+***
+
 ### BinaryAsset
 
 Re-exports [BinaryAsset](../asset/assets/binary-asset/classes/BinaryAsset.md)
@@ -980,6 +986,12 @@ Re-exports [BoneAttachmentComponentConfig](../animation/bone-attachment-componen
 
 ***
 
+### BoundsIntersector
+
+Re-exports [BoundsIntersector](../core/raycast/intersectors/bounds-intersector/classes/BoundsIntersector.md)
+
+***
+
 ### BoxGeometry
 
 Re-exports [BoxGeometry](../geometry/box-geometry/classes/BoxGeometry.md)
@@ -995,6 +1007,18 @@ Re-exports [BoxGeometryConfig](../geometry/box-geometry/interfaces/BoxGeometryCo
 ### BRDF\_LUT\_SAMPLING
 
 Re-exports [BRDF_LUT_SAMPLING](../environment/brdf-lut/variables/BRDF_LUT_SAMPLING.md)
+
+***
+
+### BroadPhase
+
+Re-exports [BroadPhase](../core/raycast/broad-phase/interfaces/BroadPhase.md)
+
+***
+
+### BroadPhaseCandidate
+
+Re-exports [BroadPhaseCandidate](../core/raycast/broad-phase/interfaces/BroadPhaseCandidate.md)
 
 ***
 
@@ -1043,6 +1067,12 @@ Re-exports [buildPostChain](../core/frame-graph/frame-graph-chain/functions/buil
 ### buildTextureCreateOptions
 
 Re-exports [buildTextureCreateOptions](../asset/formats/gltf/gltf-material-builder/functions/buildTextureCreateOptions.md)
+
+***
+
+### buildUpdateDispatch
+
+Re-exports [buildUpdateDispatch](../core/hook/update-dispatch/functions/buildUpdateDispatch.md)
 
 ***
 
@@ -1292,6 +1322,12 @@ Re-exports [ComponentConfig](../core/component/interfaces/ComponentConfig.md)
 
 ***
 
+### ComponentIntersectorProvider
+
+Re-exports [ComponentIntersectorProvider](../core/raycast/ray-intersector/interfaces/ComponentIntersectorProvider.md)
+
+***
+
 ### computeBrdfLut
 
 Re-exports [computeBrdfLut](../environment/brdf-lut/functions/computeBrdfLut.md)
@@ -1358,6 +1394,12 @@ Re-exports [convertToTriangleList](../asset/formats/gltf/gltf-geometry-util/func
 
 ***
 
+### copyRayHit
+
+Re-exports [copyRayHit](../core/raycast/ray-hit/functions/copyRayHit.md)
+
+***
+
 ### CopyToScreenPass
 
 Re-exports [CopyToScreenPass](../core/pass/copy-to-screen-pass/classes/CopyToScreenPass.md)
@@ -1403,6 +1445,12 @@ Re-exports [CreateLayerOptions](../animation/animation-component/type-aliases/Cr
 ### createParticleInstanceLayout
 
 Re-exports [createParticleInstanceLayout](../particle/particle-buffer/functions/createParticleInstanceLayout.md)
+
+***
+
+### createRayHit
+
+Re-exports [createRayHit](../core/raycast/ray-hit/functions/createRayHit.md)
 
 ***
 
@@ -1532,6 +1580,12 @@ Re-exports [DEFAULT_HDR_COLOR_FORMAT](../color/color-management/variables/DEFAUL
 
 ***
 
+### DEFAULT\_LINE\_RADIUS
+
+Re-exports [DEFAULT_LINE_RADIUS](../core/raycast/raycast-options/variables/DEFAULT_LINE_RADIUS.md)
+
+***
+
 ### DEFAULT\_MATERIAL\_SHADER\_CONTEXT
 
 Re-exports [DEFAULT_MATERIAL_SHADER_CONTEXT](../material/material-shader-context/variables/DEFAULT_MATERIAL_SHADER_CONTEXT.md)
@@ -1553,6 +1607,12 @@ Re-exports [DEFAULT_PARTICLE_CAPACITY](../particle/particle-config/variables/DEF
 ### DEFAULT\_PARTICLE\_MAX\_PARTICLES
 
 Re-exports [DEFAULT_PARTICLE_MAX_PARTICLES](../particle/particle-config/variables/DEFAULT_PARTICLE_MAX_PARTICLES.md)
+
+***
+
+### DEFAULT\_POINT\_RADIUS
+
+Re-exports [DEFAULT_POINT_RADIUS](../core/raycast/raycast-options/variables/DEFAULT_POINT_RADIUS.md)
 
 ***
 
@@ -1922,6 +1982,12 @@ Re-exports [FORMAT](../constant/enumerations/FORMAT.md)
 
 ***
 
+### FrameDedupe
+
+Re-exports [FrameDedupe](../util/frame-dedupe/classes/FrameDedupe.md)
+
+***
+
 ### FrameGraphPassStats
 
 Re-exports [FrameGraphPassStats](../core/frame-graph/frame-graph-stats/interfaces/FrameGraphPassStats.md)
@@ -1979,6 +2045,18 @@ Re-exports [FxaaEffect](../effect/fxaa-effect/classes/FxaaEffect.md)
 ### Geometry
 
 Re-exports [Geometry](../math/geometry/classes/Geometry.md)
+
+***
+
+### GeometryConstructor
+
+Re-exports [GeometryConstructor](../core/raycast/intersector-registry/type-aliases/GeometryConstructor.md)
+
+***
+
+### GeometryIntersectorProvider
+
+Re-exports [GeometryIntersectorProvider](../core/raycast/ray-intersector/interfaces/GeometryIntersectorProvider.md)
 
 ***
 
@@ -2966,6 +3044,84 @@ Re-exports [HdrTextureOptions](../texture/hdr-texture/interfaces/HdrTextureOptio
 
 ***
 
+### HOOK\_ORDER
+
+Re-exports [HOOK_ORDER](../core/hook/hook-order/variables/HOOK_ORDER.md)
+
+***
+
+### HOOK\_PHASE
+
+Re-exports [HOOK_PHASE](../core/hook/hook-phase/enumerations/HOOK_PHASE.md)
+
+***
+
+### HOOK\_PHASES
+
+Re-exports [HOOK_PHASES](../core/hook/hook-phase/variables/HOOK_PHASES.md)
+
+***
+
+### HOOK\_STATS\_TYPE
+
+Re-exports [HOOK_STATS_TYPE](../core/hook/hook-stats/enumerations/HOOK_STATS_TYPE.md)
+
+***
+
+### HookContext
+
+Re-exports [HookContext](../core/hook/hook-context/interfaces/HookContext.md)
+
+***
+
+### HookDedupeMode
+
+Re-exports [HookDedupeMode](../core/hook/hook-registry/type-aliases/HookDedupeMode.md)
+
+***
+
+### HookDefinition
+
+Re-exports [HookDefinition](../core/hook/hook-registry/interfaces/HookDefinition.md)
+
+***
+
+### HookEntryView
+
+Re-exports [HookEntryView](../core/hook/hook-registry/interfaces/HookEntryView.md)
+
+***
+
+### HookHandle
+
+Re-exports [HookHandle](../core/hook/hook-registry/interfaces/HookHandle.md)
+
+***
+
+### HookOptions
+
+Re-exports [HookOptions](../core/hook/hook-registry/interfaces/HookOptions.md)
+
+***
+
+### HookRegistry
+
+Re-exports [HookRegistry](../core/hook/hook-registry/classes/HookRegistry.md)
+
+***
+
+### HookStatEntry
+
+Re-exports [HookStatEntry](../core/hook/hook-stats/interfaces/HookStatEntry.md)
+
+***
+
+### HookStatsSnapshot
+
+Re-exports [HookStatsSnapshot](../core/hook/hook-stats/interfaces/HookStatsSnapshot.md)
+
+***
+
 ### IAssetSystem
 
 Re-exports [IAssetSystem](../asset/asset-system/interfaces/IAssetSystem.md)
@@ -3098,6 +3254,24 @@ Re-exports [InterpolatorRegistry](../animation/animation-sampler/classes/Interpo
 
 ***
 
+### IntersectorFactory
+
+Re-exports [IntersectorFactory](../core/raycast/ray-intersector/type-aliases/IntersectorFactory.md)
+
+***
+
+### IntersectorRegistry
+
+Re-exports [IntersectorRegistry](../core/raycast/intersector-registry/classes/IntersectorRegistry.md)
+
+***
+
+### IntersectTarget
+
+Re-exports [IntersectTarget](../core/raycast/ray-intersector/interfaces/IntersectTarget.md)
+
+***
+
 ### isCanvasOutputView
 
 Re-exports [isCanvasOutputView](../core/render/multiview-plan/functions/isCanvasOutputView.md)
@@ -3131,6 +3305,12 @@ Re-exports [isDataUri](../asset/formats/gltf/gltf-container/functions/isDataUri.
 ### isDestroyable
 
 Re-exports [isDestroyable](../util/destroyable/functions/isDestroyable.md)
+
+***
+
+### isEngineHookPhase
+
+Re-exports [isEngineHookPhase](../core/hook/hook-phase/functions/isEngineHookPhase.md)
 
 ***
 
@@ -3212,6 +3392,12 @@ Re-exports [isToneMapping](../color/tone-mapping/functions/isToneMapping.md)
 
 ***
 
+### isViewportHookPhase
+
+Re-exports [isViewportHookPhase](../core/hook/hook-phase/functions/isViewportHookPhase.md)
+
+***
+
 ### JsonAsset
 
 Re-exports [JsonAsset](../asset/assets/json-asset/classes/JsonAsset.md)
@@ -3275,6 +3461,18 @@ Re-exports [linearToSrgb](../color/color-space/functions/linearToSrgb.md)
 ### linearToSrgb3
 
 Re-exports [linearToSrgb3](../color/color-space/functions/linearToSrgb3.md)
+
+***
+
+### LineListIntersector
+
+Re-exports [LineListIntersector](../core/raycast/intersectors/line-intersectors/classes/LineListIntersector.md)
+
+***
+
+### LineStripIntersector
+
+Re-exports [LineStripIntersector](../core/raycast/intersectors/line-intersectors/classes/LineStripIntersector.md)
 
 ***
 
@@ -3950,18 +4148,6 @@ Re-exports [PerspectiveCameraComponentConfig](../camera/perspective-camera-compo
 
 ***
 
-### PickOptions
-
-Re-exports [PickOptions](../core/viewport/interfaces/PickOptions.md)
-
-***
-
-### PickResult
-
-Re-exports [PickResult](../core/viewport/interfaces/PickResult.md)
-
-***
-
 ### PipelineLayoutDescProvider
 
 Re-exports [PipelineLayoutDescProvider](../core/resource/gpu-pipeline-layout-resource/type-aliases/PipelineLayoutDescProvider.md)
@@ -4025,6 +4211,12 @@ Re-exports [PointLightComponent](../light/point-light-component/classes/PointLig
 ### PointLightComponentConfig
 
 Re-exports [PointLightComponentConfig](../light/point-light-component/interfaces/PointLightComponentConfig.md)
+
+***
+
+### PointListIntersector
+
+Re-exports [PointListIntersector](../core/raycast/intersectors/point-intersectors/classes/PointListIntersector.md)
 
 ***
 
@@ -4180,37 +4372,103 @@ Re-exports [Ray](../math/ray/classes/Ray.md)
 
 ### rayAabb
 
-Re-exports [rayAabb](../math/ray/functions/rayAabb.md)
+Re-exports [rayAabb](../math/ray-intersect/functions/rayAabb.md)
 
 ***
 
 ### rayAabbRange
 
-Re-exports [rayAabbRange](../math/ray/functions/rayAabbRange.md)
+Re-exports [rayAabbRange](../math/ray-intersect/functions/rayAabbRange.md)
+
+***
+
+### Raycaster
+
+Re-exports [Raycaster](../core/raycast/raycaster/classes/Raycaster.md)
+
+***
+
+### RaycastOptions
+
+Re-exports [RaycastOptions](../core/raycast/raycast-options/interfaces/RaycastOptions.md)
+
+***
+
+### RayHit
+
+Re-exports [RayHit](../core/raycast/ray-hit/interfaces/RayHit.md)
+
+***
+
+### RayIntersectContext
+
+Re-exports [RayIntersectContext](../core/raycast/ray-intersector/interfaces/RayIntersectContext.md)
+
+***
+
+### RayIntersector
+
+Re-exports [RayIntersector](../core/raycast/ray-intersector/interfaces/RayIntersector.md)
+
+***
+
+### rayPlaneAt
+
+Re-exports [rayPlaneAt](../math/ray-intersect/functions/rayPlaneAt.md)
+
+***
+
+### rayPoint
+
+Re-exports [rayPoint](../math/ray-intersect/functions/rayPoint.md)
+
+***
+
+### rayPointAt
+
+Re-exports [rayPointAt](../math/ray-intersect/functions/rayPointAt.md)
+
+***
+
+### RayScreenContext
+
+Re-exports [RayScreenContext](../core/raycast/raycast-options/interfaces/RayScreenContext.md)
+
+***
+
+### raySegment
+
+Re-exports [raySegment](../math/ray-intersect/functions/raySegment.md)
+
+***
+
+### raySegmentAt
+
+Re-exports [raySegmentAt](../math/ray-intersect/functions/raySegmentAt.md)
 
 ***
 
 ### raySphere
 
-Re-exports [raySphere](../math/ray/functions/raySphere.md)
+Re-exports [raySphere](../math/ray-intersect/functions/raySphere.md)
 
 ***
 
 ### raySphereAt
 
-Re-exports [raySphereAt](../math/ray/functions/raySphereAt.md)
+Re-exports [raySphereAt](../math/ray-intersect/functions/raySphereAt.md)
 
 ***
 
 ### rayTriangle
 
-Re-exports [rayTriangle](../math/ray/functions/rayTriangle.md)
+Re-exports [rayTriangle](../math/ray-intersect/functions/rayTriangle.md)
 
 ***
 
 ### rayTriangleAt
 
-Re-exports [rayTriangleAt](../math/ray/functions/rayTriangleAt.md)
+Re-exports [rayTriangleAt](../math/ray-intersect/functions/rayTriangleAt.md)
 
 ***
 
@@ -4700,6 +4958,18 @@ Re-exports [SceneConfig](../core/scene/interfaces/SceneConfig.md)
 
 ***
 
+### SceneWalkBroadPhase
+
+Re-exports [SceneWalkBroadPhase](../core/raycast/broad-phase/classes/SceneWalkBroadPhase.md)
+
+***
+
+### SCREEN\_RADIUS\_PIXELS
+
+Re-exports [SCREEN_RADIUS_PIXELS](../core/raycast/raycast-options/variables/SCREEN_RADIUS_PIXELS.md)
+
+***
+
 ### selectLights
 
 Re-exports [selectLights](../core/system/light-selection/functions/selectLights.md)
@@ -4931,6 +5201,12 @@ Re-exports [SpatialEntry](../core/spatial/octree/interfaces/SpatialEntry.md)
 ### SpatialIndex
 
 Re-exports [SpatialIndex](../core/spatial/spatial-index/classes/SpatialIndex.md)
+
+***
+
+### SpatialIndexBroadPhase
+
+Re-exports [SpatialIndexBroadPhase](../core/raycast/broad-phase/classes/SpatialIndexBroadPhase.md)
 
 ***
 
@@ -5216,6 +5492,18 @@ Re-exports [TransitionSyncMode](../animation/animation-transition/type-aliases/T
 
 ***
 
+### TriangleListIntersector
+
+Re-exports [TriangleListIntersector](../core/raycast/intersectors/triangle-intersectors/classes/TriangleListIntersector.md)
+
+***
+
+### TriangleStripIntersector
+
+Re-exports [TriangleStripIntersector](../core/raycast/intersectors/triangle-intersectors/classes/TriangleStripIntersector.md)
+
+***
+
 ### TwoBoneIK
 
 Re-exports [TwoBoneIK](../animation/animation-ik/classes/TwoBoneIK.md)
@@ -5255,6 +5543,12 @@ Re-exports [UniformSlot](../core/render/uniform-arena/interfaces/UniformSlot.md)
 ### UP
 
 Re-exports [UP](../math/geometry/variables/UP.md)
+
+***
+
+### UpdateDispatchUnit
+
+Re-exports [UpdateDispatchUnit](../core/hook/update-dispatch/interfaces/UpdateDispatchUnit.md)
 
 ***
 

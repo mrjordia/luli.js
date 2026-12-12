@@ -1,5 +1,6 @@
 import { AbstractIndexedGeometry, AbstractIndexedGeometryConfig } from "./abstract-indexed-geometry";
 import { Geometry } from '../math/geometry';
+import { Vector3 } from '../math/vector3';
 import { VERTEX_FORMAT, VERTEX_STEP_MODE } from "../constant";
 import { COLOR_SPACE } from '../color/color-space';
 
@@ -267,6 +268,37 @@ export class PointsGeometry extends AbstractIndexedGeometry {
         if (next === this.instanceCount) return;
         this.instanceCount = next;
         this.updateSize();
+    }
+
+    /**
+     * 读取指定实例（点）的模型空间位置。
+     *
+     * @remarks
+     * 供射线拾取等 CPU 侧查询使用：`positions` 是 quad 顶点（固定 4 个），
+     * 真实点位在实例属性里，必须通过本方法读取。
+     * @param index 实例下标
+     * @param out 输出向量
+     * @returns 下标有效时写入 `out` 并返回 `true`
+     */
+    public getInstancePositionAt(index: number, out: Vector3): boolean {
+        if (!this._instancePositions) return false;
+        if (index < 0 || index >= this.instanceCount) return false;
+        const offset = index * 3;
+        out.x = this._instancePositions[offset];
+        out.y = this._instancePositions[offset + 1];
+        out.z = this._instancePositions[offset + 2];
+        return true;
+    }
+
+    /**
+     * 读取指定实例的尺寸倍数（对应着色器中的 `instanceSize`）。
+     * @param index 实例下标
+     * @returns 尺寸倍数；下标无效时为 `1`
+     */
+    public getInstanceSizeAt(index: number): number {
+        if (!this._instanceSizes) return 1;
+        if (index < 0 || index >= this.instanceCount) return 1;
+        return this._instanceSizes[index];
     }
 
     public destroy(): void {

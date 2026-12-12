@@ -18,7 +18,7 @@ export interface SpotLightComponentConfig extends AbstractLightComponentConfig {
 }
 
 /**
- * 聚光灯（ADR-0004 §5.5）。
+ * 聚光灯。
  *
  * 数据布局复用 `LightIn` 的前 23 个 float（`light-in.wgsl` 顶部有完整偏移表）：
  *  - `dirOrPosAndW` 存**世界位置**；
@@ -47,7 +47,7 @@ export class SpotLightComponent extends AbstractLightComponent {
         this._intensityInternal = this._config.intensity * 3.14159;
 
         if (config.castShadow) {
-            console.warn(`${WARN_PREFIX} v1 不支持聚光灯阴影，castShadow 已忽略（ADR-0004 §5.5）`);
+            console.warn(`${WARN_PREFIX} v1 不支持聚光灯阴影，castShadow 已忽略`);
         }
     }
 

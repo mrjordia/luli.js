@@ -1,4 +1,4 @@
-// SSAO 合成 + **深度感知 4-tap 升采样**（ADR-0002 §27 / S3）
+// SSAO 合成 + **深度感知 4-tap 升采样**
 //
 // AO 在 `resolutionScale`（默认 1/2）尺度上计算，本 Pass 在全分辨率：
 //   - 取最近的 2×2 AO 像素；
@@ -10,7 +10,7 @@
 // 调试视图（S0/S1）：`frame.p0.z` = 0 / 1 / 2
 //   0 = 正常（scene × AO），1 = AO 灰度，2 = 视空间法线（*0.5+0.5）
 // 用 `mix` 链而不是提前 return 的分支：`textureSample` 依赖隐式导数，
-// 带非均匀提前退出的分支会被 WGSL 拒绝（ADR §21）。
+// 带非均匀提前退出的分支会被 WGSL 拒绝。
 //
 // 参数（`post/frame-params`）：
 //   resolution : 输出（全）分辨率

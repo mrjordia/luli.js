@@ -8,7 +8,7 @@
 
 > **environmentFogColor**(`environment`): `number`
 
-Defined in: [src/environment/fog-color.ts:16](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/environment/fog-color.ts#L16)
+Defined in: [src/environment/fog-color.ts:16](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/environment/fog-color.ts#L16)
 
 由环境的平均色推出一个**雾色**（hex，按 sRGB 输入约定）。
 

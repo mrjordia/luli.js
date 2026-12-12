@@ -8,7 +8,7 @@
 
 > **inferImageMimeType**(`url`): `string` \| `null`
 
-Defined in: [src/texture/image-source.ts:22](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/texture/image-source.ts#L22)
+Defined in: [src/texture/image-source.ts:22](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/texture/image-source.ts#L22)
 
 根据 URL 扩展名推断图片 MIME 类型。
 

@@ -7,7 +7,7 @@ import { COLOR_SPACE } from '../../color/color-space';
  */
 
 /**
- * 资源生命周期（ADR-0002 §5.1）。
+ * 资源生命周期。
  * @group 帧图
  */
 export enum RG_RESOURCE_LIFETIME {
@@ -24,7 +24,7 @@ export enum RG_RESOURCE_LIFETIME {
  * @group 帧图
  */
 export interface RGTextureDesc {
-    /** 资源键（同一张图内唯一），见 ADR-0002 §5.2 命名规范。 */
+    /** 资源键（同一张图内唯一）。 */
     name: string;
     /** `GPUTextureFormat`；用 string 以便纯函数单测。 */
     format: string;
@@ -181,7 +181,7 @@ export interface RGCompileResult {
 }
 
 /**
- * 后处理 Pass 需要的相机参数（ADR-0002 §24 / S0）。
+ * 后处理 Pass 需要的相机参数。
  *
  * 只保留**视空间重建**必需的四个量，避免 effect 依赖完整相机矩阵：
  * - `near` / `far`：深度线性化；

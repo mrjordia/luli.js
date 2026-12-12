@@ -6,7 +6,7 @@
 
 # Enumeration: FOG\_TYPE
 
-Defined in: [src/constant.ts:99](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L99)
+Defined in: [src/constant.ts:99](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L99)
 
 雾类型。
 
@@ -21,7 +21,7 @@ Defined in: [src/constant.ts:99](https://github.com/mrjordia/luli.js/blob/f27663
 
 > **EXPONENTIAL**: `1`
 
-Defined in: [src/constant.ts:101](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L101)
+Defined in: [src/constant.ts:101](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L101)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [src/constant.ts:101](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **EXPONENTIAL\_CLASSIC**: `2`
 
-Defined in: [src/constant.ts:102](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L102)
+Defined in: [src/constant.ts:102](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L102)
 
 ***
 
@@ -37,4 +37,4 @@ Defined in: [src/constant.ts:102](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **LINEAR**: `0`
 
-Defined in: [src/constant.ts:100](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L100)
+Defined in: [src/constant.ts:100](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L100)

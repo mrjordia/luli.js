@@ -6,7 +6,7 @@
 
 # Enumeration: SKELETON\_BINDING\_INDEX
 
-Defined in: [src/constant.ts:380](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L380)
+Defined in: [src/constant.ts:380](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L380)
 
 骨骼矩阵 BindGroup 内的 binding 索引
 
@@ -16,4 +16,4 @@ Defined in: [src/constant.ts:380](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **BONES**: `0`
 
-Defined in: [src/constant.ts:381](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L381)
+Defined in: [src/constant.ts:381](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L381)

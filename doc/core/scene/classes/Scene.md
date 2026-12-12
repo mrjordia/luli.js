@@ -6,7 +6,7 @@
 
 # Class: Scene
 
-Defined in: [src/core/scene.ts:79](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/scene.ts#L79)
+Defined in: [src/core/scene.ts:81](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L81)
 
 场景：实体树的根容器，并持有全局配置（雾 / 环境 IBL / 天空盒）。
 
@@ -30,7 +30,7 @@ scene.add(root);
 
 > **new Scene**(`config?`): `Scene`
 
-Defined in: [src/core/scene.ts:132](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/scene.ts#L132)
+Defined in: [src/core/scene.ts:167](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L167)
 
 #### Parameters
 
@@ -48,9 +48,29 @@ Defined in: [src/core/scene.ts:132](https://github.com/mrjordia/luli.js/blob/f27
 
 > **config**: `Required`\<[`SceneConfig`](../interfaces/SceneConfig.md)\>
 
-Defined in: [src/core/scene.ts:80](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/scene.ts#L80)
+Defined in: [src/core/scene.ts:82](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L82)
 
 ## Accessors
+
+### raycaster
+
+#### Get Signature
+
+> **get** **raycaster**(): [`Raycaster`](../../raycast/raycaster/classes/Raycaster.md)
+
+Defined in: [src/core/scene.ts:157](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L157)
+
+当前射线查询器（**懒创建**，使用默认选项）。
+
+##### Remarks
+
+懒创建使"没用到拾取"的场景零开销；需要自定义默认选项时先调 [createRaycaster](#createraycaster)。
+
+##### Returns
+
+[`Raycaster`](../../raycast/raycaster/classes/Raycaster.md)
+
+***
 
 ### revision
 
@@ -58,7 +78,7 @@ Defined in: [src/core/scene.ts:80](https://github.com/mrjordia/luli.js/blob/f276
 
 > **get** **revision**(): `number`
 
-Defined in: [src/core/scene.ts:93](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/scene.ts#L93)
+Defined in: [src/core/scene.ts:95](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L95)
 
 结构版本号（只读）
 
@@ -74,7 +94,7 @@ Defined in: [src/core/scene.ts:93](https://github.com/mrjordia/luli.js/blob/f276
 
 > **get** **rootEntities**(): [`Entity`](../../entity/classes/Entity.md)[]
 
-Defined in: [src/core/scene.ts:142](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/scene.ts#L142)
+Defined in: [src/core/scene.ts:177](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L177)
 
 ##### Returns
 
@@ -88,7 +108,7 @@ Defined in: [src/core/scene.ts:142](https://github.com/mrjordia/luli.js/blob/f27
 
 > **get** **spatialIndex**(): [`SpatialIndex`](../../spatial/spatial-index/classes/SpatialIndex.md) \| `null`
 
-Defined in: [src/core/scene.ts:111](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/scene.ts#L111)
+Defined in: [src/core/scene.ts:113](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L113)
 
 ##### Returns
 
@@ -100,7 +120,7 @@ Defined in: [src/core/scene.ts:111](https://github.com/mrjordia/luli.js/blob/f27
 
 > **add**(`entity`, `parent?`): `this`
 
-Defined in: [src/core/scene.ts:144](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/scene.ts#L144)
+Defined in: [src/core/scene.ts:179](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L179)
 
 #### Parameters
 
@@ -122,7 +142,7 @@ Defined in: [src/core/scene.ts:144](https://github.com/mrjordia/luli.js/blob/f27
 
 > **clear**(): `this`
 
-Defined in: [src/core/scene.ts:221](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/scene.ts#L221)
+Defined in: [src/core/scene.ts:256](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L256)
 
 #### Returns
 
@@ -130,16 +150,44 @@ Defined in: [src/core/scene.ts:221](https://github.com/mrjordia/luli.js/blob/f27
 
 ***
 
+### createRaycaster()
+
+> **createRaycaster**(`options?`): [`Raycaster`](../../raycast/raycaster/classes/Raycaster.md)
+
+Defined in: [src/core/scene.ts:145](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L145)
+
+创建（或替换）射线查询器。
+
+#### Parameters
+
+##### options?
+
+[`RaycastOptions`](../../raycast/raycast-options/interfaces/RaycastOptions.md)
+
+默认查询选项（可被单次调用覆盖）
+
+#### Returns
+
+[`Raycaster`](../../raycast/raycaster/classes/Raycaster.md)
+
+新建的查询器
+
+#### Remarks
+
+与 [createSpatialIndex](#createspatialindex) 对称：都属于"场景级查询加速 / 服务"，由场景拥有生命周期。
+已有实例会被 `destroy()` 后替换。注册自定义相交器请使用 `scene.raycaster.intersectors`。
+
+***
+
 ### createSpatialIndex()
 
 > **createSpatialIndex**(`options?`): [`SpatialIndex`](../../spatial/spatial-index/classes/SpatialIndex.md)
 
-Defined in: [src/core/scene.ts:121](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/scene.ts#L121)
+Defined in: [src/core/scene.ts:122](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L122)
 
 创建（或替换）空间索引。
 
 **opt-in**：默认不创建 —— 对 <1k 物体的场景，构建 + 维护成本高于线性遍历
-（ADR-0004 §6.1 有量化对比表）。
 
 #### Parameters
 
@@ -157,7 +205,19 @@ Defined in: [src/core/scene.ts:121](https://github.com/mrjordia/luli.js/blob/f27
 
 > **destroy**(): `void`
 
-Defined in: [src/core/scene.ts:235](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/scene.ts#L235)
+Defined in: [src/core/scene.ts:270](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L270)
+
+#### Returns
+
+`void`
+
+***
+
+### destroyRaycaster()
+
+> **destroyRaycaster**(): `void`
+
+Defined in: [src/core/scene.ts:162](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L162)
 
 #### Returns
 
@@ -169,7 +229,7 @@ Defined in: [src/core/scene.ts:235](https://github.com/mrjordia/luli.js/blob/f27
 
 > **destroySpatialIndex**(): `void`
 
-Defined in: [src/core/scene.ts:127](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/scene.ts#L127)
+Defined in: [src/core/scene.ts:128](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L128)
 
 #### Returns
 
@@ -181,7 +241,7 @@ Defined in: [src/core/scene.ts:127](https://github.com/mrjordia/luli.js/blob/f27
 
 > **getEntityById**(`id`): [`Entity`](../../entity/classes/Entity.md) \| `null`
 
-Defined in: [src/core/scene.ts:217](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/scene.ts#L217)
+Defined in: [src/core/scene.ts:252](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L252)
 
 #### Parameters
 
@@ -199,7 +259,7 @@ Defined in: [src/core/scene.ts:217](https://github.com/mrjordia/luli.js/blob/f27
 
 > **invalidate**(): `this`
 
-Defined in: [src/core/scene.ts:103](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/scene.ts#L103)
+Defined in: [src/core/scene.ts:105](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L105)
 
 手动通知"结构已变化"。
 
@@ -216,7 +276,7 @@ add/remove/destroy` 自动触发；此方法仅用于无法被这些钩子覆盖
 
 > **queryEntities**(`options`): [`Entity`](../../entity/classes/Entity.md)[]
 
-Defined in: [src/core/scene.ts:194](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/scene.ts#L194)
+Defined in: [src/core/scene.ts:229](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L229)
 
 #### Parameters
 
@@ -234,7 +294,7 @@ Defined in: [src/core/scene.ts:194](https://github.com/mrjordia/luli.js/blob/f27
 
 > **remove**(`entity`): `this`
 
-Defined in: [src/core/scene.ts:169](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/scene.ts#L169)
+Defined in: [src/core/scene.ts:204](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/scene.ts#L204)
 
 #### Parameters
 

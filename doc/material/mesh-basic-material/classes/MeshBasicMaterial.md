@@ -6,7 +6,7 @@
 
 # Class: MeshBasicMaterial
 
-Defined in: [src/material/mesh-basic-material.ts:26](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/mesh-basic-material.ts#L26)
+Defined in: [src/material/mesh-basic-material.ts:26](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/mesh-basic-material.ts#L26)
 
 基础网格材质：不受光照影响，直接输出 albedo × 贴图（可选顶点色 / 雾）。
 
@@ -20,7 +20,7 @@ Defined in: [src/material/mesh-basic-material.ts:26](https://github.com/mrjordia
 
 > **new MeshBasicMaterial**(`config?`): `MeshBasicMaterial`
 
-Defined in: [src/material/mesh-basic-material.ts:32](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/mesh-basic-material.ts#L32)
+Defined in: [src/material/mesh-basic-material.ts:32](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/mesh-basic-material.ts#L32)
 
 #### Parameters
 
@@ -42,7 +42,7 @@ Defined in: [src/material/mesh-basic-material.ts:32](https://github.com/mrjordia
 
 > **\_bindGroup**: [`Nullable`](../../../util/nullable/type-aliases/Nullable.md)\<`GPUBindGroup`\> = `null`
 
-Defined in: [src/material/abstract-material.ts:60](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L60)
+Defined in: [src/material/abstract-material.ts:60](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L60)
 
 #### Inherited from
 
@@ -54,7 +54,7 @@ Defined in: [src/material/abstract-material.ts:60](https://github.com/mrjordia/l
 
 > **blend**: `boolean` = `true`
 
-Defined in: [src/material/abstract-material.ts:57](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L57)
+Defined in: [src/material/abstract-material.ts:57](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L57)
 
 #### Inherited from
 
@@ -66,7 +66,7 @@ Defined in: [src/material/abstract-material.ts:57](https://github.com/mrjordia/l
 
 > **enabled**: `boolean` = `true`
 
-Defined in: [src/material/abstract-material.ts:56](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L56)
+Defined in: [src/material/abstract-material.ts:56](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L56)
 
 #### Inherited from
 
@@ -78,7 +78,7 @@ Defined in: [src/material/abstract-material.ts:56](https://github.com/mrjordia/l
 
 > `readonly` **id**: `string`
 
-Defined in: [src/material/abstract-material.ts:55](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L55)
+Defined in: [src/material/abstract-material.ts:55](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L55)
 
 #### Inherited from
 
@@ -90,7 +90,7 @@ Defined in: [src/material/abstract-material.ts:55](https://github.com/mrjordia/l
 
 > `readonly` **name**: `string`
 
-Defined in: [src/material/abstract-material.ts:54](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L54)
+Defined in: [src/material/abstract-material.ts:54](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L54)
 
 #### Inherited from
 
@@ -102,7 +102,7 @@ Defined in: [src/material/abstract-material.ts:54](https://github.com/mrjordia/l
 
 > **renderOrder**: `number` = `0`
 
-Defined in: [src/material/abstract-material.ts:58](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L58)
+Defined in: [src/material/abstract-material.ts:58](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L58)
 
 #### Inherited from
 
@@ -114,7 +114,7 @@ Defined in: [src/material/abstract-material.ts:58](https://github.com/mrjordia/l
 
 > `readonly` `static` **BINDING\_SAMPLER**: `1` = `1`
 
-Defined in: [src/material/abstract-material.ts:93](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L93)
+Defined in: [src/material/abstract-material.ts:93](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L93)
 
 #### Inherited from
 
@@ -126,7 +126,7 @@ Defined in: [src/material/abstract-material.ts:93](https://github.com/mrjordia/l
 
 > `readonly` `static` **BINDING\_SAMPLER\_KEY**: `"bindingMaterialSampler"` = `'bindingMaterialSampler'`
 
-Defined in: [src/material/abstract-material.ts:94](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L94)
+Defined in: [src/material/abstract-material.ts:94](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L94)
 
 #### Inherited from
 
@@ -138,7 +138,7 @@ Defined in: [src/material/abstract-material.ts:94](https://github.com/mrjordia/l
 
 > `readonly` `static` **BINDING\_TEXTURE\_ALBEDO**: `2` = `2`
 
-Defined in: [src/material/abstract-mesh-material.ts:74](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L74)
+Defined in: [src/material/abstract-mesh-material.ts:74](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L74)
 
 #### Inherited from
 
@@ -150,7 +150,7 @@ Defined in: [src/material/abstract-mesh-material.ts:74](https://github.com/mrjor
 
 > `readonly` `static` **BINDING\_TEXTURE\_ALBEDO\_KEY**: `"bindingMaterialTextureAlbedo"` = `'bindingMaterialTextureAlbedo'`
 
-Defined in: [src/material/abstract-mesh-material.ts:75](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L75)
+Defined in: [src/material/abstract-mesh-material.ts:75](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L75)
 
 #### Inherited from
 
@@ -162,7 +162,7 @@ Defined in: [src/material/abstract-mesh-material.ts:75](https://github.com/mrjor
 
 > `readonly` `static` **BINDING\_UBO**: `0` = `0`
 
-Defined in: [src/material/abstract-material.ts:91](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L91)
+Defined in: [src/material/abstract-material.ts:91](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L91)
 
 #### Inherited from
 
@@ -174,7 +174,7 @@ Defined in: [src/material/abstract-material.ts:91](https://github.com/mrjordia/l
 
 > `readonly` `static` **BINDING\_UBO\_KEY**: `"bindingMaterialUbo"` = `'bindingMaterialUbo'`
 
-Defined in: [src/material/abstract-material.ts:92](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L92)
+Defined in: [src/material/abstract-material.ts:92](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L92)
 
 #### Inherited from
 
@@ -186,7 +186,7 @@ Defined in: [src/material/abstract-material.ts:92](https://github.com/mrjordia/l
 
 > `readonly` `static` **INSTANCE\_COLOR\_LOCATION\_KEY**: `"instanceColor"` = `INSTANCE_SHADER_KEYS.COLOR`
 
-Defined in: [src/material/abstract-mesh-material.ts:82](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L82)
+Defined in: [src/material/abstract-mesh-material.ts:82](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L82)
 
 #### Inherited from
 
@@ -198,7 +198,7 @@ Defined in: [src/material/abstract-mesh-material.ts:82](https://github.com/mrjor
 
 > `readonly` `static` **INSTANCE\_MATRIX\_0\_LOCATION\_KEY**: `"instanceMatrix0"` = `INSTANCE_SHADER_KEYS.MATRIX_0`
 
-Defined in: [src/material/abstract-mesh-material.ts:78](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L78)
+Defined in: [src/material/abstract-mesh-material.ts:78](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L78)
 
 实例矩阵 4 列与实例颜色的 shader location 占位符键
 
@@ -212,7 +212,7 @@ Defined in: [src/material/abstract-mesh-material.ts:78](https://github.com/mrjor
 
 > `readonly` `static` **INSTANCE\_MATRIX\_1\_LOCATION\_KEY**: `"instanceMatrix1"` = `INSTANCE_SHADER_KEYS.MATRIX_1`
 
-Defined in: [src/material/abstract-mesh-material.ts:79](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L79)
+Defined in: [src/material/abstract-mesh-material.ts:79](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L79)
 
 #### Inherited from
 
@@ -224,7 +224,7 @@ Defined in: [src/material/abstract-mesh-material.ts:79](https://github.com/mrjor
 
 > `readonly` `static` **INSTANCE\_MATRIX\_2\_LOCATION\_KEY**: `"instanceMatrix2"` = `INSTANCE_SHADER_KEYS.MATRIX_2`
 
-Defined in: [src/material/abstract-mesh-material.ts:80](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L80)
+Defined in: [src/material/abstract-mesh-material.ts:80](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L80)
 
 #### Inherited from
 
@@ -236,7 +236,7 @@ Defined in: [src/material/abstract-mesh-material.ts:80](https://github.com/mrjor
 
 > `readonly` `static` **INSTANCE\_MATRIX\_3\_LOCATION\_KEY**: `"instanceMatrix3"` = `INSTANCE_SHADER_KEYS.MATRIX_3`
 
-Defined in: [src/material/abstract-mesh-material.ts:81](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L81)
+Defined in: [src/material/abstract-mesh-material.ts:81](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L81)
 
 #### Inherited from
 
@@ -250,7 +250,7 @@ Defined in: [src/material/abstract-mesh-material.ts:81](https://github.com/mrjor
 
 > **get** **albedoColor**(): [`Color3`](../../../math/color3/classes/Color3.md)
 
-Defined in: [src/material/mesh-basic-material.ts:114](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/mesh-basic-material.ts#L114)
+Defined in: [src/material/mesh-basic-material.ts:114](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/mesh-basic-material.ts#L114)
 
 ##### Returns
 
@@ -260,7 +260,7 @@ Defined in: [src/material/mesh-basic-material.ts:114](https://github.com/mrjordi
 
 > **set** **albedoColor**(`color`): `void`
 
-Defined in: [src/material/mesh-basic-material.ts:115](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/mesh-basic-material.ts#L115)
+Defined in: [src/material/mesh-basic-material.ts:115](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/mesh-basic-material.ts#L115)
 
 ##### Parameters
 
@@ -284,7 +284,7 @@ Defined in: [src/material/mesh-basic-material.ts:115](https://github.com/mrjordi
 
 > **get** **albedoColorSpace**(): [`COLOR_SPACE`](../../../color/color-space/enumerations/COLOR_SPACE.md)
 
-Defined in: [src/material/abstract-material.ts:248](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L248)
+Defined in: [src/material/abstract-material.ts:248](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L248)
 
 albedoColor 的输入颜色空间。
 
@@ -296,7 +296,7 @@ albedoColor 的输入颜色空间。
 
 > **set** **albedoColorSpace**(`value`): `void`
 
-Defined in: [src/material/abstract-material.ts:250](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L250)
+Defined in: [src/material/abstract-material.ts:250](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L250)
 
 ##### Parameters
 
@@ -320,7 +320,7 @@ Defined in: [src/material/abstract-material.ts:250](https://github.com/mrjordia/
 
 > **get** **albedoTexture**(): [`Nullable`](../../../util/nullable/type-aliases/Nullable.md)\<[`AbstractTexture`](../../../texture/abstract-texture/classes/AbstractTexture.md)\<[`TextureCreateOptions`](../../../texture/texture-options/interfaces/TextureCreateOptions.md)\>\>
 
-Defined in: [src/material/mesh-basic-material.ts:38](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/mesh-basic-material.ts#L38)
+Defined in: [src/material/mesh-basic-material.ts:38](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/mesh-basic-material.ts#L38)
 
 ##### Returns
 
@@ -330,7 +330,7 @@ Defined in: [src/material/mesh-basic-material.ts:38](https://github.com/mrjordia
 
 > **set** **albedoTexture**(`texture`): `void`
 
-Defined in: [src/material/mesh-basic-material.ts:40](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/mesh-basic-material.ts#L40)
+Defined in: [src/material/mesh-basic-material.ts:40](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/mesh-basic-material.ts#L40)
 
 ##### Parameters
 
@@ -350,7 +350,7 @@ Defined in: [src/material/mesh-basic-material.ts:40](https://github.com/mrjordia
 
 > **get** **bindGroup**(): `GPUBindGroup`
 
-Defined in: [src/material/abstract-material.ts:177](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L177)
+Defined in: [src/material/abstract-material.ts:177](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L177)
 
 ##### Returns
 
@@ -368,7 +368,7 @@ Defined in: [src/material/abstract-material.ts:177](https://github.com/mrjordia/
 
 > **get** **bindGroupLayout**(): `GPUBindGroupLayout`
 
-Defined in: [src/material/abstract-material.ts:238](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L238)
+Defined in: [src/material/abstract-material.ts:238](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L238)
 
 ##### Returns
 
@@ -386,7 +386,7 @@ Defined in: [src/material/abstract-material.ts:238](https://github.com/mrjordia/
 
 > **get** **bindGroupLayoutDescriptor**(): `GPUBindGroupLayoutDescriptor`
 
-Defined in: [src/material/abstract-material.ts:216](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L216)
+Defined in: [src/material/abstract-material.ts:216](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L216)
 
 ##### Returns
 
@@ -404,7 +404,7 @@ Defined in: [src/material/abstract-material.ts:216](https://github.com/mrjordia/
 
 > **get** **blendMode**(): [`BLEND_MODE`](../../../constant/enumerations/BLEND_MODE.md)
 
-Defined in: [src/material/abstract-material.ts:385](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L385)
+Defined in: [src/material/abstract-material.ts:385](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L385)
 
 混合模式（仅在 `blend = true` 时生效）。
 变化会改变管线特征签名，触发一次管线重建。
@@ -417,7 +417,7 @@ Defined in: [src/material/abstract-material.ts:385](https://github.com/mrjordia/
 
 > **set** **blendMode**(`mode`): `void`
 
-Defined in: [src/material/abstract-material.ts:389](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L389)
+Defined in: [src/material/abstract-material.ts:389](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L389)
 
 ##### Parameters
 
@@ -441,7 +441,7 @@ Defined in: [src/material/abstract-material.ts:389](https://github.com/mrjordia/
 
 > **get** **clipEpsilon**(): `number`
 
-Defined in: [src/material/abstract-mesh-material.ts:263](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L263)
+Defined in: [src/material/abstract-mesh-material.ts:263](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L263)
 
 裁剪边缘 epsilon（世界单位，用于抑制共面 z-fighting）
 
@@ -453,7 +453,7 @@ Defined in: [src/material/abstract-mesh-material.ts:263](https://github.com/mrjo
 
 > **set** **clipEpsilon**(`value`): `void`
 
-Defined in: [src/material/abstract-mesh-material.ts:265](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L265)
+Defined in: [src/material/abstract-mesh-material.ts:265](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L265)
 
 ##### Parameters
 
@@ -477,7 +477,7 @@ Defined in: [src/material/abstract-mesh-material.ts:265](https://github.com/mrjo
 
 > **get** **clipIntersection**(): `boolean`
 
-Defined in: [src/material/abstract-mesh-material.ts:253](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L253)
+Defined in: [src/material/abstract-mesh-material.ts:253](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L253)
 
 多平面组合语义：false=并集（任一平面外即丢弃），true=交集（全部平面外才丢弃）
 
@@ -489,7 +489,7 @@ Defined in: [src/material/abstract-mesh-material.ts:253](https://github.com/mrjo
 
 > **set** **clipIntersection**(`value`): `void`
 
-Defined in: [src/material/abstract-mesh-material.ts:256](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L256)
+Defined in: [src/material/abstract-mesh-material.ts:256](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L256)
 
 切换组合语义只写 uniform，不重建管线
 
@@ -515,7 +515,7 @@ Defined in: [src/material/abstract-mesh-material.ts:256](https://github.com/mrjo
 
 > **get** **clipPlanes**(): readonly [`Plane`](../../../math/plane/classes/Plane.md)[]
 
-Defined in: [src/material/abstract-mesh-material.ts:181](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L181)
+Defined in: [src/material/abstract-mesh-material.ts:181](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L181)
 
 世界空间裁剪平面（只读视图；移动平面后请调用 [updateClipPlanes](../../abstract-mesh-material/classes/AbstractMeshMaterial.md#updateclipplanes)）
 
@@ -527,7 +527,7 @@ readonly [`Plane`](../../../math/plane/classes/Plane.md)[]
 
 > **set** **clipPlanes**(`planes`): `void`
 
-Defined in: [src/material/abstract-mesh-material.ts:188](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L188)
+Defined in: [src/material/abstract-mesh-material.ts:188](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L188)
 
 设置世界空间裁剪平面。
 仅"空 ↔ 非空"切换会失效管线特征签名（产生/移除 `USE_CLIP_PLANES_WORLD` 变体）；
@@ -555,7 +555,7 @@ readonly [`Plane`](../../../math/plane/classes/Plane.md)[] \| `null` \| `undefin
 
 > **get** **colorWrite**(): `boolean`
 
-Defined in: [src/material/abstract-material.ts:400](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L400)
+Defined in: [src/material/abstract-material.ts:400](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L400)
 
 是否写入颜色（默认 true）。
 `false` 时管线 `writeMask = 0`，适合模板遮罩/封口 mask 趟：只写深度/模板，不写颜色。
@@ -569,7 +569,7 @@ Defined in: [src/material/abstract-material.ts:400](https://github.com/mrjordia/
 
 > **set** **colorWrite**(`value`): `void`
 
-Defined in: [src/material/abstract-material.ts:404](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L404)
+Defined in: [src/material/abstract-material.ts:404](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L404)
 
 ##### Parameters
 
@@ -593,7 +593,7 @@ Defined in: [src/material/abstract-material.ts:404](https://github.com/mrjordia/
 
 > **get** **depthCompare**(): [`Nullable`](../../../util/nullable/type-aliases/Nullable.md)\<[`DEPTH_COMPARE_MODE`](../../../constant/enumerations/DEPTH_COMPARE_MODE.md)\>
 
-Defined in: [src/material/abstract-material.ts:417](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L417)
+Defined in: [src/material/abstract-material.ts:417](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L417)
 
 深度比较覆盖。
 - null（默认）：沿用视口 `depthOptions.depthCompare`；
@@ -609,7 +609,7 @@ Defined in: [src/material/abstract-material.ts:417](https://github.com/mrjordia/
 
 > **set** **depthCompare**(`value`): `void`
 
-Defined in: [src/material/abstract-material.ts:421](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L421)
+Defined in: [src/material/abstract-material.ts:421](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L421)
 
 ##### Parameters
 
@@ -633,7 +633,7 @@ Defined in: [src/material/abstract-material.ts:421](https://github.com/mrjordia/
 
 > **get** **depthWriteEnabled**(): [`Nullable`](../../../util/nullable/type-aliases/Nullable.md)\<`boolean`\>
 
-Defined in: [src/material/abstract-material.ts:371](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L371)
+Defined in: [src/material/abstract-material.ts:371](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L371)
 
 深度写覆盖。
 - null（默认）：沿用视口 `depthOptions.depthWriteEnabled`；
@@ -650,7 +650,7 @@ Defined in: [src/material/abstract-material.ts:371](https://github.com/mrjordia/
 
 > **set** **depthWriteEnabled**(`value`): `void`
 
-Defined in: [src/material/abstract-material.ts:375](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L375)
+Defined in: [src/material/abstract-material.ts:375](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L375)
 
 ##### Parameters
 
@@ -674,7 +674,7 @@ Defined in: [src/material/abstract-material.ts:375](https://github.com/mrjordia/
 
 > **get** **featureKey**(): `string`
 
-Defined in: [src/material/abstract-material.ts:148](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L148)
+Defined in: [src/material/abstract-material.ts:148](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L148)
 
 惰性计算的管线特征签名
 
@@ -694,7 +694,7 @@ Defined in: [src/material/abstract-material.ts:148](https://github.com/mrjordia/
 
 > **get** **fogEnabled**(): `boolean`
 
-Defined in: [src/material/abstract-material.ts:350](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L350)
+Defined in: [src/material/abstract-material.ts:350](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L350)
 
 ##### Returns
 
@@ -704,7 +704,7 @@ Defined in: [src/material/abstract-material.ts:350](https://github.com/mrjordia/
 
 > **set** **fogEnabled**(`value`): `void`
 
-Defined in: [src/material/abstract-material.ts:357](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L357)
+Defined in: [src/material/abstract-material.ts:357](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L357)
 
 材质级雾开关。
 关闭后该材质编译出的着色器不包含雾代码（不定义 `USE_FOG`），
@@ -732,7 +732,7 @@ Defined in: [src/material/abstract-material.ts:357](https://github.com/mrjordia/
 
 > **get** **hasLocalClipPlanes**(): `boolean`
 
-Defined in: [src/material/abstract-mesh-material.ts:250](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L250)
+Defined in: [src/material/abstract-mesh-material.ts:250](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L250)
 
 是否启用对象本地空间裁剪（对应编译开关 `USE_CLIP_PLANES_LOCAL`）
 
@@ -752,7 +752,7 @@ Defined in: [src/material/abstract-mesh-material.ts:250](https://github.com/mrjo
 
 > **get** **hasWorldClipPlanes**(): `boolean`
 
-Defined in: [src/material/abstract-mesh-material.ts:247](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L247)
+Defined in: [src/material/abstract-mesh-material.ts:247](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L247)
 
 是否启用世界空间裁剪（对应编译开关 `USE_CLIP_PLANES_WORLD`）
 
@@ -772,7 +772,7 @@ Defined in: [src/material/abstract-mesh-material.ts:247](https://github.com/mrjo
 
 > **get** **instanceColorAlpha**(): `boolean`
 
-Defined in: [src/material/abstract-mesh-material.ts:142](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L142)
+Defined in: [src/material/abstract-mesh-material.ts:142](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L142)
 
 每实例颜色 alpha 开关。
 开启后片元会把 `instanceColor.a` 乘进最终 alpha（并在接近 0 时 discard）；
@@ -786,7 +786,7 @@ Defined in: [src/material/abstract-mesh-material.ts:142](https://github.com/mrjo
 
 > **set** **instanceColorAlpha**(`value`): `void`
 
-Defined in: [src/material/abstract-mesh-material.ts:146](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L146)
+Defined in: [src/material/abstract-mesh-material.ts:146](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L146)
 
 ##### Parameters
 
@@ -810,7 +810,7 @@ Defined in: [src/material/abstract-mesh-material.ts:146](https://github.com/mrjo
 
 > **get** **localClipPlanes**(): readonly [`Plane`](../../../math/plane/classes/Plane.md)[]
 
-Defined in: [src/material/abstract-mesh-material.ts:193](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L193)
+Defined in: [src/material/abstract-mesh-material.ts:193](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L193)
 
 对象本地空间裁剪平面（只读视图）
 
@@ -822,7 +822,7 @@ readonly [`Plane`](../../../math/plane/classes/Plane.md)[]
 
 > **set** **localClipPlanes**(`planes`): `void`
 
-Defined in: [src/material/abstract-mesh-material.ts:196](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L196)
+Defined in: [src/material/abstract-mesh-material.ts:196](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L196)
 
 设置对象本地空间裁剪平面（语义同 [clipPlanes](../../abstract-mesh-material/classes/AbstractMeshMaterial.md#clipplanes)，影响 `USE_CLIP_PLANES_LOCAL`）
 
@@ -848,7 +848,7 @@ readonly [`Plane`](../../../math/plane/classes/Plane.md)[] \| `null` \| `undefin
 
 > **get** **opacity**(): `number`
 
-Defined in: [src/material/mesh-basic-material.ts:120](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/mesh-basic-material.ts#L120)
+Defined in: [src/material/mesh-basic-material.ts:120](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/mesh-basic-material.ts#L120)
 
 ##### Returns
 
@@ -858,7 +858,7 @@ Defined in: [src/material/mesh-basic-material.ts:120](https://github.com/mrjordi
 
 > **set** **opacity**(`opacity`): `void`
 
-Defined in: [src/material/mesh-basic-material.ts:121](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/mesh-basic-material.ts#L121)
+Defined in: [src/material/mesh-basic-material.ts:121](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/mesh-basic-material.ts#L121)
 
 ##### Parameters
 
@@ -882,7 +882,7 @@ Defined in: [src/material/mesh-basic-material.ts:121](https://github.com/mrjordi
 
 > **get** **side**(): [`MESH_MATERIAL_SIDE`](../../../constant/enumerations/MESH_MATERIAL_SIDE.md)
 
-Defined in: [src/material/abstract-material.ts:338](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L338)
+Defined in: [src/material/abstract-material.ts:338](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L338)
 
 ##### Returns
 
@@ -892,7 +892,7 @@ Defined in: [src/material/abstract-material.ts:338](https://github.com/mrjordia/
 
 > **set** **side**(`value`): `void`
 
-Defined in: [src/material/abstract-material.ts:344](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L344)
+Defined in: [src/material/abstract-material.ts:344](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L344)
 
 面朝向（决定 cullMode）。变化会触发管线重建。
 供多趟绘制变体使用（如封口 mask 趟需要画背面 → `MESH_MATERIAL_SIDE.BACK`）。
@@ -919,7 +919,7 @@ Defined in: [src/material/abstract-material.ts:344](https://github.com/mrjordia/
 
 > **get** **stencilEnabled**(): `boolean`
 
-Defined in: [src/material/abstract-material.ts:439](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L439)
+Defined in: [src/material/abstract-material.ts:439](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L439)
 
 是否启用模板（NONE 之外的所有模式）
 
@@ -939,7 +939,7 @@ Defined in: [src/material/abstract-material.ts:439](https://github.com/mrjordia/
 
 > **get** **stencilMode**(): [`STENCIL_PASS_MODE`](../../../constant/enumerations/STENCIL_PASS_MODE.md)
 
-Defined in: [src/material/abstract-material.ts:428](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L428)
+Defined in: [src/material/abstract-material.ts:428](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L428)
 
 语义化模板模式（进入管线特征签名）
 
@@ -951,7 +951,7 @@ Defined in: [src/material/abstract-material.ts:428](https://github.com/mrjordia/
 
 > **set** **stencilMode**(`mode`): `void`
 
-Defined in: [src/material/abstract-material.ts:432](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L432)
+Defined in: [src/material/abstract-material.ts:432](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L432)
 
 ##### Parameters
 
@@ -975,7 +975,7 @@ Defined in: [src/material/abstract-material.ts:432](https://github.com/mrjordia/
 
 > **get** **stencilReference**(): `number`
 
-Defined in: [src/material/abstract-material.ts:448](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L448)
+Defined in: [src/material/abstract-material.ts:448](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L448)
 
 动态模板参考值（0-255）。
 WebGPU 通过 `RenderPassEncoder.setStencilReference` 按 draw 设置，
@@ -989,7 +989,7 @@ WebGPU 通过 `RenderPassEncoder.setStencilReference` 按 draw 设置，
 
 > **set** **stencilReference**(`value`): `void`
 
-Defined in: [src/material/abstract-material.ts:452](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L452)
+Defined in: [src/material/abstract-material.ts:452](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L452)
 
 ##### Parameters
 
@@ -1013,7 +1013,7 @@ Defined in: [src/material/abstract-material.ts:452](https://github.com/mrjordia/
 
 > **get** **topology**(): [`TOPOLOGY`](../../../constant/enumerations/TOPOLOGY.md)
 
-Defined in: [src/material/abstract-mesh-material.ts:133](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L133)
+Defined in: [src/material/abstract-mesh-material.ts:133](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L133)
 
 ##### Returns
 
@@ -1031,7 +1031,7 @@ Defined in: [src/material/abstract-mesh-material.ts:133](https://github.com/mrjo
 
 > **get** **uniformBufferRes**(): [`Nullable`](../../../util/nullable/type-aliases/Nullable.md)\<[`GPUBufferResource`](../../../core/resource/gpu-buffer-resource/classes/GPUBufferResource.md)\>
 
-Defined in: [src/material/abstract-material.ts:456](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L456)
+Defined in: [src/material/abstract-material.ts:456](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L456)
 
 ##### Returns
 
@@ -1049,7 +1049,7 @@ Defined in: [src/material/abstract-material.ts:456](https://github.com/mrjordia/
 
 > **get** **version**(): `number`
 
-Defined in: [src/material/abstract-material.ts:123](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L123)
+Defined in: [src/material/abstract-material.ts:123](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L123)
 
 ##### Returns
 
@@ -1067,7 +1067,7 @@ Defined in: [src/material/abstract-material.ts:123](https://github.com/mrjordia/
 
 > **get** **vertexColorAlpha**(): `boolean`
 
-Defined in: [src/material/abstract-mesh-material.ts:170](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L170)
+Defined in: [src/material/abstract-mesh-material.ts:170](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L170)
 
 是否把顶点色 alpha 乘进最终 alpha（默认 false）。
 只有 `vertexColors` 生效且材质透明时才有实际效果；切换会重建一次管线。
@@ -1080,7 +1080,7 @@ Defined in: [src/material/abstract-mesh-material.ts:170](https://github.com/mrjo
 
 > **set** **vertexColorAlpha**(`value`): `void`
 
-Defined in: [src/material/abstract-mesh-material.ts:174](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L174)
+Defined in: [src/material/abstract-mesh-material.ts:174](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L174)
 
 ##### Parameters
 
@@ -1104,7 +1104,7 @@ Defined in: [src/material/abstract-mesh-material.ts:174](https://github.com/mrjo
 
 > **get** **vertexColors**(): `boolean`
 
-Defined in: [src/material/abstract-mesh-material.ts:156](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L156)
+Defined in: [src/material/abstract-mesh-material.ts:156](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L156)
 
 是否启用几何体自带的每顶点颜色（默认 true）。
 仅在几何体 `hasVertexColors` 时生效（`USE_VERTEX_COLOR`）；切换会重建一次管线。
@@ -1117,7 +1117,7 @@ Defined in: [src/material/abstract-mesh-material.ts:156](https://github.com/mrjo
 
 > **set** **vertexColors**(`value`): `void`
 
-Defined in: [src/material/abstract-mesh-material.ts:160](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L160)
+Defined in: [src/material/abstract-mesh-material.ts:160](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L160)
 
 ##### Parameters
 
@@ -1139,7 +1139,7 @@ Defined in: [src/material/abstract-mesh-material.ts:160](https://github.com/mrjo
 
 > **addClipPlane**(`plane`): `void`
 
-Defined in: [src/material/abstract-mesh-material.ts:200](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L200)
+Defined in: [src/material/abstract-mesh-material.ts:200](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L200)
 
 #### Parameters
 
@@ -1161,7 +1161,7 @@ Defined in: [src/material/abstract-mesh-material.ts:200](https://github.com/mrjo
 
 > **addLocalClipPlane**(`plane`): `void`
 
-Defined in: [src/material/abstract-mesh-material.ts:223](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L223)
+Defined in: [src/material/abstract-mesh-material.ts:223](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L223)
 
 #### Parameters
 
@@ -1183,7 +1183,7 @@ Defined in: [src/material/abstract-mesh-material.ts:223](https://github.com/mrjo
 
 > **clearClipPlanes**(): `void`
 
-Defined in: [src/material/abstract-mesh-material.ts:216](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L216)
+Defined in: [src/material/abstract-mesh-material.ts:216](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L216)
 
 #### Returns
 
@@ -1199,7 +1199,7 @@ Defined in: [src/material/abstract-mesh-material.ts:216](https://github.com/mrjo
 
 > **clearLocalClipPlanes**(): `void`
 
-Defined in: [src/material/abstract-mesh-material.ts:239](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L239)
+Defined in: [src/material/abstract-mesh-material.ts:239](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L239)
 
 #### Returns
 
@@ -1215,7 +1215,7 @@ Defined in: [src/material/abstract-mesh-material.ts:239](https://github.com/mrjo
 
 > **clone**(): `MeshBasicMaterial`
 
-Defined in: [src/material/mesh-basic-material.ts:130](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/mesh-basic-material.ts#L130)
+Defined in: [src/material/mesh-basic-material.ts:130](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/mesh-basic-material.ts#L130)
 
 复制材质：贴图按引用共享、裁剪平面数组复制、渲染状态一并复制。
 变体拥有独立 UBO/BindGroup；销毁变体时不会销毁共享贴图。
@@ -1234,7 +1234,7 @@ Defined in: [src/material/mesh-basic-material.ts:130](https://github.com/mrjordi
 
 > **createPassVariant**(`overrides?`): [`AbstractMeshMaterial`](../../abstract-mesh-material/classes/AbstractMeshMaterial.md)
 
-Defined in: [src/material/abstract-mesh-material.ts:354](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L354)
+Defined in: [src/material/abstract-mesh-material.ts:354](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L354)
 
 生成绘制趟变体：复制本材质并覆盖管线/排序状态。
 变体拥有独立 UBO 与 BindGroup，但共享贴图；销毁时调用 `destroy()`（不会销毁共享贴图）。
@@ -1269,7 +1269,7 @@ const mask = material.createPassVariant({
 
 > **destroy**(`destroyTexture?`): `void`
 
-Defined in: [src/material/mesh-basic-material.ts:159](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/mesh-basic-material.ts#L159)
+Defined in: [src/material/mesh-basic-material.ts:159](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/mesh-basic-material.ts#L159)
 
 #### Parameters
 
@@ -1291,7 +1291,7 @@ Defined in: [src/material/mesh-basic-material.ts:159](https://github.com/mrjordi
 
 > **getShaderCode**(`geometry`, `context?`): `string`
 
-Defined in: [src/material/mesh-basic-material.ts:52](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/mesh-basic-material.ts#L52)
+Defined in: [src/material/mesh-basic-material.ts:52](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/mesh-basic-material.ts#L52)
 
 #### Parameters
 
@@ -1317,7 +1317,7 @@ Defined in: [src/material/mesh-basic-material.ts:52](https://github.com/mrjordia
 
 > **invalidateBindGroup**(): `void`
 
-Defined in: [src/material/abstract-material.ts:159](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L159)
+Defined in: [src/material/abstract-material.ts:159](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L159)
 
 使缓存的 BindGroup 失效。
 贴图等"绑定资源"变化后必须调用，否则会继续绑定旧纹理。
@@ -1336,7 +1336,7 @@ Defined in: [src/material/abstract-material.ts:159](https://github.com/mrjordia/
 
 > **invalidateBindGroupLayout**(): `void`
 
-Defined in: [src/material/abstract-material.ts:206](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L206)
+Defined in: [src/material/abstract-material.ts:206](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L206)
 
 使 BindGroupLayout 也失效（子类若动态增删绑定点时调用）。
 一般材质只需 [invalidateBindGroup](../../abstract-material/classes/AbstractMaterial.md#invalidatebindgroup)。
@@ -1355,7 +1355,7 @@ Defined in: [src/material/abstract-material.ts:206](https://github.com/mrjordia/
 
 > **invalidateFeatureKey**(): `void`
 
-Defined in: [src/material/abstract-material.ts:164](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L164)
+Defined in: [src/material/abstract-material.ts:164](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L164)
 
 使管线特征签名失效（会影响 shader define 的状态变化后调用）
 
@@ -1373,7 +1373,7 @@ Defined in: [src/material/abstract-material.ts:164](https://github.com/mrjordia/
 
 > **needsUpdate**(): `void`
 
-Defined in: [src/material/abstract-material.ts:168](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L168)
+Defined in: [src/material/abstract-material.ts:168](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L168)
 
 #### Returns
 
@@ -1389,7 +1389,7 @@ Defined in: [src/material/abstract-material.ts:168](https://github.com/mrjordia/
 
 > **recreate**(): `void`
 
-Defined in: [src/material/abstract-material.ts:477](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L477)
+Defined in: [src/material/abstract-material.ts:477](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L477)
 
 设备丢失恢复后重建材质 GPU 状态。
 Uniform Buffer 由 ResourceManager 统一重建，这里重新上传参数并失效旧 BindGroup。
@@ -1408,7 +1408,7 @@ Uniform Buffer 由 ResourceManager 统一重建，这里重新上传参数并失
 
 > **removeClipPlane**(`plane`): `void`
 
-Defined in: [src/material/abstract-mesh-material.ts:208](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L208)
+Defined in: [src/material/abstract-mesh-material.ts:208](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L208)
 
 #### Parameters
 
@@ -1430,7 +1430,7 @@ Defined in: [src/material/abstract-mesh-material.ts:208](https://github.com/mrjo
 
 > **removeLocalClipPlane**(`plane`): `void`
 
-Defined in: [src/material/abstract-mesh-material.ts:231](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L231)
+Defined in: [src/material/abstract-mesh-material.ts:231](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L231)
 
 #### Parameters
 
@@ -1452,7 +1452,7 @@ Defined in: [src/material/abstract-mesh-material.ts:231](https://github.com/mrjo
 
 > **updateClipPlanes**(): `void`
 
-Defined in: [src/material/abstract-mesh-material.ts:276](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-mesh-material.ts#L276)
+Defined in: [src/material/abstract-mesh-material.ts:276](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-mesh-material.ts#L276)
 
 平面数值被外部修改后手动刷新 uniform（例如每帧移动剖切面）。
 只上传数据，不重建管线、不失效 BindGroup。
@@ -1471,7 +1471,7 @@ Defined in: [src/material/abstract-mesh-material.ts:276](https://github.com/mrjo
 
 > `static` **recreateAll**(): `void`
 
-Defined in: [src/material/abstract-material.ts:496](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L496)
+Defined in: [src/material/abstract-material.ts:496](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L496)
 
 设备丢失恢复时重建全部已创建材质
 

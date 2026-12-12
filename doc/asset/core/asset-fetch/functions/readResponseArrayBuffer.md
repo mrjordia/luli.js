@@ -8,7 +8,7 @@
 
 > **readResponseArrayBuffer**(`response`, `onProgress?`, `url?`): `Promise`\<`ArrayBuffer`\>
 
-Defined in: [src/asset/core/asset-fetch.ts:56](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/core/asset-fetch.ts#L56)
+Defined in: [src/asset/core/asset-fetch.ts:56](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/core/asset-fetch.ts#L56)
 
 读取 Response 并上报字节进度。
 供 AssetFetcher 与 Loader 复用。

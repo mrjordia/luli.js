@@ -8,7 +8,7 @@
 
 > **RotateVecByQuat**(`v`, `q`, `out`): [`Vector3`](../../vector3/classes/Vector3.md)
 
-Defined in: [src/math/algebra.ts:1002](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/math/algebra.ts#L1002)
+Defined in: [src/math/algebra.ts:1002](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/math/algebra.ts#L1002)
 
 用四元数旋转三维向量。
 

@@ -8,6 +8,6 @@
 
 > **ImageTextureSource** = \{ `kind`: `"url"`; `url`: `string`; \} \| \{ `data`: `Uint8Array`; `kind`: `"data"`; `mimeType`: `string` \| `null`; \}
 
-Defined in: [src/texture/image-source.ts:2](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/texture/image-source.ts#L2)
+Defined in: [src/texture/image-source.ts:2](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/texture/image-source.ts#L2)
 
 ImageTexture 可用于设备丢失重建的来源。

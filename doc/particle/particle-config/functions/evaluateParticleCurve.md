@@ -8,7 +8,7 @@
 
 > **evaluateParticleCurve**(`curve`, `t`): `number`
 
-Defined in: [src/particle/particle-config.ts:230](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-config.ts#L230)
+Defined in: [src/particle/particle-config.ts:230](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-config.ts#L230)
 
 生命周期曲线求值，输入自动夹取到 [0, 1]
 

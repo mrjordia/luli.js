@@ -69,7 +69,7 @@ export class MeshStandardMaterial extends AbstractMeshMaterial {
     private _metallic: number;
     private _roughness: number;
     private _reflectionIntensity: number;
-    /** IBL 开关（默认 false，见 ADR-0003 D4） */
+    /** IBL 开关（默认 false） */
     private _useEnvironment = false;
 
     public static readonly BINDING_TEXTURE_NORMAL = 3;

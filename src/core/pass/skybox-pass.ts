@@ -272,7 +272,7 @@ export class SkyboxPass extends RenderPass {
         data[17] = packed[1];   // toneMapping id
         data[18] = packed[2] | (hdr ? 0 : (viewport.materialEncodesOutput ? 1 : 0));
         data[19] = 0;           // mip：天空用 mip0
-        // extra.x = 环境旋转（Phase 6）：与 IBL 的 params.w 保持一致
+        // extra.x = 环境旋转：与 IBL 的 params.w 保持一致
         data[20] = viewport.scene.config.environmentRotation;
 
         getGPUDevice().queue.writeBuffer(this._uniformRes!.buffer!, 0, data);

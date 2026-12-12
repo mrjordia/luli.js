@@ -119,7 +119,7 @@ export function sampleEquirectBilinear(
 }
 
 /**
- * 粗糙度转 mip 级（与 ADR §4.3 的 `roughness * (mipCount - 1)` 一致）。
+ * 粗糙度转 mip 级。
  * @param roughness 粗糙度（`[0,1]`）
  * @param mipCount mip 总数
  * @returns 浮点 mip 级

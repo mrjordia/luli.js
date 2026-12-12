@@ -8,7 +8,7 @@
 
 > **computeNormals**(`positions`, `indices`, `vertexCount`): `Float32Array`
 
-Defined in: [src/asset/formats/gltf/gltf-geometry-util.ts:6](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-geometry-util.ts#L6)
+Defined in: [src/asset/formats/gltf/gltf-geometry-util.ts:6](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-geometry-util.ts#L6)
 
 根据三角形索引计算顶点法线（面积加权并归一化）
 

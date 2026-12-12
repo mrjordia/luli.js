@@ -6,7 +6,7 @@
 
 # Interface: AssetSchedulerConfig
 
-Defined in: [src/asset/core/asset-scheduler.ts:5](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/core/asset-scheduler.ts#L5)
+Defined in: [src/asset/core/asset-scheduler.ts:5](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/core/asset-scheduler.ts#L5)
 
 加载调度器配置（并发上限 / 重试等）。
 
@@ -16,6 +16,6 @@ Defined in: [src/asset/core/asset-scheduler.ts:5](https://github.com/mrjordia/lu
 
 > `optional` **maxConcurrent?**: `number`
 
-Defined in: [src/asset/core/asset-scheduler.ts:7](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/core/asset-scheduler.ts#L7)
+Defined in: [src/asset/core/asset-scheduler.ts:7](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/core/asset-scheduler.ts#L7)
 
 最大并发数，默认 6

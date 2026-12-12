@@ -6,7 +6,7 @@
 
 # Interface: PointsMaterialConfig
 
-Defined in: [src/material/points-material.ts:16](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/points-material.ts#L16)
+Defined in: [src/material/points-material.ts:16](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/points-material.ts#L16)
 
 点精灵材质配置。
 
@@ -24,7 +24,7 @@ Defined in: [src/material/points-material.ts:16](https://github.com/mrjordia/lul
 
 > **albedoColor**: [`Color3`](../../../math/color3/classes/Color3.md)
 
-Defined in: [src/material/abstract-material.ts:23](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L23)
+Defined in: [src/material/abstract-material.ts:23](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L23)
 
 #### Inherited from
 
@@ -36,7 +36,7 @@ Defined in: [src/material/abstract-material.ts:23](https://github.com/mrjordia/l
 
 > `optional` **albedoColorSpace?**: [`COLOR_SPACE`](../../../color/color-space/enumerations/COLOR_SPACE.md)
 
-Defined in: [src/material/abstract-material.ts:25](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L25)
+Defined in: [src/material/abstract-material.ts:25](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L25)
 
 albedoColor 的颜色空间；默认 SRGB（glTF baseColorFactor 请显式传 LINEAR_SRGB）。
 
@@ -50,7 +50,7 @@ albedoColor 的颜色空间；默认 SRGB（glTF baseColorFactor 请显式传 LI
 
 > **albedoTexture**: [`Nullable`](../../../util/nullable/type-aliases/Nullable.md)\<[`AbstractTexture`](../../../texture/abstract-texture/classes/AbstractTexture.md)\<[`TextureCreateOptions`](../../../texture/texture-options/interfaces/TextureCreateOptions.md)\>\>
 
-Defined in: [src/material/points-material.ts:19](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/points-material.ts#L19)
+Defined in: [src/material/points-material.ts:19](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/points-material.ts#L19)
 
 ***
 
@@ -58,7 +58,7 @@ Defined in: [src/material/points-material.ts:19](https://github.com/mrjordia/lul
 
 > `optional` **blendMode?**: [`BLEND_MODE`](../../../constant/enumerations/BLEND_MODE.md)
 
-Defined in: [src/material/abstract-material.ts:31](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L31)
+Defined in: [src/material/abstract-material.ts:31](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L31)
 
 混合模式（默认 ALPHA），仅在 transparent = true 时生效
 
@@ -72,7 +72,7 @@ Defined in: [src/material/abstract-material.ts:31](https://github.com/mrjordia/l
 
 > `optional` **colorWrite?**: `boolean`
 
-Defined in: [src/material/abstract-material.ts:33](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L33)
+Defined in: [src/material/abstract-material.ts:33](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L33)
 
 是否写入颜色（默认 true）；false 用于模板遮罩/封口 mask 趟
 
@@ -86,7 +86,7 @@ Defined in: [src/material/abstract-material.ts:33](https://github.com/mrjordia/l
 
 > `optional` **depthCompare?**: [`Nullable`](../../../util/nullable/type-aliases/Nullable.md)\<[`DEPTH_COMPARE_MODE`](../../../constant/enumerations/DEPTH_COMPARE_MODE.md)\>
 
-Defined in: [src/material/abstract-material.ts:35](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L35)
+Defined in: [src/material/abstract-material.ts:35](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L35)
 
 深度比较覆盖；null/省略表示沿用视口配置
 
@@ -100,7 +100,7 @@ Defined in: [src/material/abstract-material.ts:35](https://github.com/mrjordia/l
 
 > `optional` **depthWriteEnabled?**: [`Nullable`](../../../util/nullable/type-aliases/Nullable.md)\<`boolean`\>
 
-Defined in: [src/material/abstract-material.ts:29](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L29)
+Defined in: [src/material/abstract-material.ts:29](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L29)
 
 深度写覆盖；null/省略表示沿用视口配置
 
@@ -114,7 +114,7 @@ Defined in: [src/material/abstract-material.ts:29](https://github.com/mrjordia/l
 
 > **name**: `string`
 
-Defined in: [src/material/abstract-material.ts:22](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L22)
+Defined in: [src/material/abstract-material.ts:22](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L22)
 
 #### Inherited from
 
@@ -126,7 +126,7 @@ Defined in: [src/material/abstract-material.ts:22](https://github.com/mrjordia/l
 
 > **opacity**: `number`
 
-Defined in: [src/material/abstract-material.ts:26](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L26)
+Defined in: [src/material/abstract-material.ts:26](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L26)
 
 #### Inherited from
 
@@ -138,7 +138,7 @@ Defined in: [src/material/abstract-material.ts:26](https://github.com/mrjordia/l
 
 > **pointSize**: `number`
 
-Defined in: [src/material/points-material.ts:17](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/points-material.ts#L17)
+Defined in: [src/material/points-material.ts:17](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/points-material.ts#L17)
 
 ***
 
@@ -146,7 +146,7 @@ Defined in: [src/material/points-material.ts:17](https://github.com/mrjordia/lul
 
 > **sizeMode**: [`POINT_SIZE_MODE`](../../../constant/enumerations/POINT_SIZE_MODE.md)
 
-Defined in: [src/material/points-material.ts:18](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/points-material.ts#L18)
+Defined in: [src/material/points-material.ts:18](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/points-material.ts#L18)
 
 ***
 
@@ -154,7 +154,7 @@ Defined in: [src/material/points-material.ts:18](https://github.com/mrjordia/lul
 
 > `optional` **stencilMode?**: [`STENCIL_PASS_MODE`](../../../constant/enumerations/STENCIL_PASS_MODE.md)
 
-Defined in: [src/material/abstract-material.ts:37](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L37)
+Defined in: [src/material/abstract-material.ts:37](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L37)
 
 语义化模板模式（默认 NONE）
 
@@ -168,7 +168,7 @@ Defined in: [src/material/abstract-material.ts:37](https://github.com/mrjordia/l
 
 > `optional` **stencilReference?**: `number`
 
-Defined in: [src/material/abstract-material.ts:39](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L39)
+Defined in: [src/material/abstract-material.ts:39](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L39)
 
 动态模板参考值（0-255，默认 1），不改变管线
 
@@ -182,7 +182,7 @@ Defined in: [src/material/abstract-material.ts:39](https://github.com/mrjordia/l
 
 > **transparent**: `boolean`
 
-Defined in: [src/material/abstract-material.ts:27](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/material/abstract-material.ts#L27)
+Defined in: [src/material/abstract-material.ts:27](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/material/abstract-material.ts#L27)
 
 #### Inherited from
 

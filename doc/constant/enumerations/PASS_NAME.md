@@ -6,7 +6,7 @@
 
 # Enumeration: PASS\_NAME
 
-Defined in: [src/constant.ts:336](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L336)
+Defined in: [src/constant.ts:336](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L336)
 
 各渲染 Pass 的名称约定。
 
@@ -16,7 +16,7 @@ Defined in: [src/constant.ts:336](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **CLEAR**: `"ClearPass"`
 
-Defined in: [src/constant.ts:337](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L337)
+Defined in: [src/constant.ts:337](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L337)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [src/constant.ts:337](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **COMPUTE**: `"ComputePass"`
 
-Defined in: [src/constant.ts:339](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L339)
+Defined in: [src/constant.ts:339](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L339)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [src/constant.ts:339](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **COPY\_TO\_SCREEN**: `"CopyToScreenPass"`
 
-Defined in: [src/constant.ts:344](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L344)
+Defined in: [src/constant.ts:344](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L344)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [src/constant.ts:344](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **FINAL\_BUILD**: `"FinalBuildPass"`
 
-Defined in: [src/constant.ts:347](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L347)
+Defined in: [src/constant.ts:347](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L347)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: [src/constant.ts:347](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **GEOMETRY**: `"GeometryPass"`
 
-Defined in: [src/constant.ts:342](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L342)
+Defined in: [src/constant.ts:342](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L342)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [src/constant.ts:342](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **GPGPU**: `"GpgpuPass"`
 
-Defined in: [src/constant.ts:338](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L338)
+Defined in: [src/constant.ts:338](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L338)
 
 ***
 
@@ -64,7 +64,7 @@ Defined in: [src/constant.ts:338](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **OUTPUT**: `"OutputPass"`
 
-Defined in: [src/constant.ts:346](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L346)
+Defined in: [src/constant.ts:346](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L346)
 
 ***
 
@@ -72,7 +72,7 @@ Defined in: [src/constant.ts:346](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **POST\_PROCESS**: `"PostProcessPass"`
 
-Defined in: [src/constant.ts:343](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L343)
+Defined in: [src/constant.ts:343](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L343)
 
 ***
 
@@ -80,7 +80,7 @@ Defined in: [src/constant.ts:343](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **PRESENT**: `"PresentPass"`
 
-Defined in: [src/constant.ts:345](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L345)
+Defined in: [src/constant.ts:345](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L345)
 
 ***
 
@@ -88,7 +88,7 @@ Defined in: [src/constant.ts:345](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **SHADOW**: `"ShadowPass"`
 
-Defined in: [src/constant.ts:340](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L340)
+Defined in: [src/constant.ts:340](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L340)
 
 ***
 
@@ -96,4 +96,4 @@ Defined in: [src/constant.ts:340](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **SKYBOX**: `"SkyboxPass"`
 
-Defined in: [src/constant.ts:341](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L341)
+Defined in: [src/constant.ts:341](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L341)

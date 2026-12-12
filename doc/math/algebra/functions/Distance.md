@@ -8,7 +8,7 @@
 
 > **Distance**\<`T`\>(`a`, `b`): `number`
 
-Defined in: [src/math/algebra.ts:332](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/math/algebra.ts#L332)
+Defined in: [src/math/algebra.ts:332](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/math/algebra.ts#L332)
 
 两个图元间的欧氏距离。
 

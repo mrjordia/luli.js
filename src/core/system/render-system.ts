@@ -106,12 +106,12 @@ export class RenderSystem extends AbstractSystem {
             const worldMatrix = transformComponent.worldMatrix;
             const wm = worldMatrix.elements;
 
-            // 视图空间 Z（负值）：与雾 / LOD 共用同一口径（ADR-0004 D3）。
+            // 视图空间 Z（负值）：与雾 / LOD 共用同一口径。
             // 必须先于 material / renderable 读取，才能把 LOD 选级放在正确的位置。
             const viewZ = viewElements[2] * wm[12] + viewElements[6] * wm[13]
                 + viewElements[10] * wm[14] + viewElements[14];
 
-            // LOD：选择与随后的读取必须**成对发生在同一次迭代内**（ADR-0004 L-2）。
+            // LOD：选择与随后的读取必须**成对发生在同一次迭代内**。
             // 级别是每视口派生值，不允许跨视口/跨帧保留。
             const lod = graphicComponent as Partial<LODSelectable>;
             if (typeof lod.selectLOD === 'function') {

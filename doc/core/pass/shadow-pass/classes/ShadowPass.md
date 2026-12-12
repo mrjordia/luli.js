@@ -6,7 +6,7 @@
 
 # Class: ShadowPass
 
-Defined in: [src/core/pass/shadow-pass.ts:95](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/pass/shadow-pass.ts#L95)
+Defined in: [src/core/pass/shadow-pass.ts:95](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/pass/shadow-pass.ts#L95)
 
 阴影 Pass：为投射阴影的灯光渲染阴影贴图（方向光级联 / 点光 cube）。
 
@@ -38,7 +38,7 @@ Defined in: [src/core/pass/shadow-pass.ts:95](https://github.com/mrjordia/luli.j
 
 > **enabled**: `boolean` = `true`
 
-Defined in: [src/core/pass/render-pass.ts:19](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/pass/render-pass.ts#L19)
+Defined in: [src/core/pass/render-pass.ts:19](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/pass/render-pass.ts#L19)
 
 #### Inherited from
 
@@ -50,7 +50,7 @@ Defined in: [src/core/pass/render-pass.ts:19](https://github.com/mrjordia/luli.j
 
 > `readonly` **id**: `string`
 
-Defined in: [src/core/pass/render-pass.ts:15](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/pass/render-pass.ts#L15)
+Defined in: [src/core/pass/render-pass.ts:15](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/pass/render-pass.ts#L15)
 
 #### Inherited from
 
@@ -62,7 +62,7 @@ Defined in: [src/core/pass/render-pass.ts:15](https://github.com/mrjordia/luli.j
 
 > `readonly` **name**: [`SHADOW`](../../../../constant/enumerations/PASS_NAME.md#shadow) = `PASS_NAME.SHADOW`
 
-Defined in: [src/core/pass/shadow-pass.ts:96](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/pass/shadow-pass.ts#L96)
+Defined in: [src/core/pass/shadow-pass.ts:96](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/pass/shadow-pass.ts#L96)
 
 #### Overrides
 
@@ -74,7 +74,7 @@ Defined in: [src/core/pass/shadow-pass.ts:96](https://github.com/mrjordia/luli.j
 
 > `readonly` **priority**: [`SHADOW`](../../../../constant/enumerations/PASS_PRIORITY.md#shadow) = `PASS_PRIORITY.SHADOW`
 
-Defined in: [src/core/pass/shadow-pass.ts:97](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/pass/shadow-pass.ts#L97)
+Defined in: [src/core/pass/shadow-pass.ts:97](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/pass/shadow-pass.ts#L97)
 
 #### Overrides
 
@@ -86,7 +86,7 @@ Defined in: [src/core/pass/shadow-pass.ts:97](https://github.com/mrjordia/luli.j
 
 > **destroy**(): `void`
 
-Defined in: [src/core/pass/shadow-pass.ts:879](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/pass/shadow-pass.ts#L879)
+Defined in: [src/core/pass/shadow-pass.ts:879](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/pass/shadow-pass.ts#L879)
 
 #### Returns
 
@@ -102,7 +102,7 @@ Defined in: [src/core/pass/shadow-pass.ts:879](https://github.com/mrjordia/luli.
 
 > **prepare**(`renderer`, `viewport?`): `void`
 
-Defined in: [src/core/pass/shadow-pass.ts:332](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/pass/shadow-pass.ts#L332)
+Defined in: [src/core/pass/shadow-pass.ts:332](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/pass/shadow-pass.ts#L332)
 
 #### Parameters
 
@@ -128,7 +128,7 @@ Defined in: [src/core/pass/shadow-pass.ts:332](https://github.com/mrjordia/luli.
 
 > **render**(`renderer`, `viewport`): `void`
 
-Defined in: [src/core/pass/shadow-pass.ts:876](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/pass/shadow-pass.ts#L876)
+Defined in: [src/core/pass/shadow-pass.ts:876](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/pass/shadow-pass.ts#L876)
 
 #### Parameters
 

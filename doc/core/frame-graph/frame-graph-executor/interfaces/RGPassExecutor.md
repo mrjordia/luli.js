@@ -6,7 +6,7 @@
 
 # Interface: RGPassExecutor
 
-Defined in: [src/core/frame-graph/frame-graph-executor.ts:79](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/frame-graph/frame-graph-executor.ts#L79)
+Defined in: [src/core/frame-graph/frame-graph-executor.ts:79](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/frame-graph/frame-graph-executor.ts#L79)
 
 Pass 实现（声明式 Pass 的运行时部分）。
 
@@ -16,7 +16,7 @@ Pass 实现（声明式 Pass 的运行时部分）。
 
 > **execute**(`io`): `void`
 
-Defined in: [src/core/frame-graph/frame-graph-executor.ts:80](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/frame-graph/frame-graph-executor.ts#L80)
+Defined in: [src/core/frame-graph/frame-graph-executor.ts:80](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/frame-graph/frame-graph-executor.ts#L80)
 
 #### Parameters
 

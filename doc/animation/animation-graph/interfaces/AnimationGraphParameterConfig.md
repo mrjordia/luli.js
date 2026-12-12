@@ -6,7 +6,7 @@
 
 # Interface: AnimationGraphParameterConfig
 
-Defined in: [src/animation/animation-graph.ts:50](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-graph.ts#L50)
+Defined in: [src/animation/animation-graph.ts:50](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-graph.ts#L50)
 
 动画图参数配置。
 
@@ -16,7 +16,7 @@ Defined in: [src/animation/animation-graph.ts:50](https://github.com/mrjordia/lu
 
 > **type**: `"float"` \| `"bool"` \| `"trigger"`
 
-Defined in: [src/animation/animation-graph.ts:51](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-graph.ts#L51)
+Defined in: [src/animation/animation-graph.ts:51](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-graph.ts#L51)
 
 ***
 
@@ -24,4 +24,4 @@ Defined in: [src/animation/animation-graph.ts:51](https://github.com/mrjordia/lu
 
 > `optional` **value?**: `number` \| `boolean`
 
-Defined in: [src/animation/animation-graph.ts:52](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-graph.ts#L52)
+Defined in: [src/animation/animation-graph.ts:52](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-graph.ts#L52)

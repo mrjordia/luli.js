@@ -6,7 +6,7 @@
 
 # Abstract Class: AbstractGeometry
 
-Defined in: [src/geometry/abstract-geometry.ts:26](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L26)
+Defined in: [src/geometry/abstract-geometry.ts:26](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L26)
 
 抽象几何体：只描述顶点/索引数据与几何特征，不承载任何"每次绘制"的运行时状态。
 实现 [RenderableGeometry](../../renderable-geometry/interfaces/RenderableGeometry.md)，可直接作为一次 draw 的顶点输入源；
@@ -28,7 +28,7 @@ Defined in: [src/geometry/abstract-geometry.ts:26](https://github.com/mrjordia/l
 
 > **new AbstractGeometry**(`config?`): `AbstractGeometry`
 
-Defined in: [src/geometry/abstract-geometry.ts:42](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L42)
+Defined in: [src/geometry/abstract-geometry.ts:42](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L42)
 
 #### Parameters
 
@@ -46,7 +46,7 @@ Defined in: [src/geometry/abstract-geometry.ts:42](https://github.com/mrjordia/l
 
 > `readonly` **aabb**: [`Aabb`](../../../math/aabb/classes/Aabb.md)
 
-Defined in: [src/geometry/abstract-geometry.ts:40](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L40)
+Defined in: [src/geometry/abstract-geometry.ts:40](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L40)
 
 本地模型轴对齐包围盒（用于阴影范围计算）
 
@@ -60,7 +60,7 @@ Defined in: [src/geometry/abstract-geometry.ts:40](https://github.com/mrjordia/l
 
 > `readonly` **boundingSphere**: [`Sphere`](../../../math/sphere/classes/Sphere.md)
 
-Defined in: [src/geometry/abstract-geometry.ts:30](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L30)
+Defined in: [src/geometry/abstract-geometry.ts:30](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L30)
 
 本地模型包围球（用于视锥剔除）
 
@@ -74,7 +74,7 @@ Defined in: [src/geometry/abstract-geometry.ts:30](https://github.com/mrjordia/l
 
 > `readonly` **id**: `string`
 
-Defined in: [src/geometry/abstract-geometry.ts:27](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L27)
+Defined in: [src/geometry/abstract-geometry.ts:27](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L27)
 
 ***
 
@@ -82,7 +82,7 @@ Defined in: [src/geometry/abstract-geometry.ts:27](https://github.com/mrjordia/l
 
 > **instanceCount**: `number` = `1`
 
-Defined in: [src/geometry/abstract-geometry.ts:28](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L28)
+Defined in: [src/geometry/abstract-geometry.ts:28](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L28)
 
 本次绘制的实例数；非实例化几何体为 1
 
@@ -96,7 +96,7 @@ Defined in: [src/geometry/abstract-geometry.ts:28](https://github.com/mrjordia/l
 
 > `readonly` `static` **POSITION\_LOCATION**: [`POSITION`](../../../constant/enumerations/VERTEX_ATTRIBUTE_LOCATION.md#position) = `VERTEX_ATTRIBUTE_LOCATION.POSITION`
 
-Defined in: [src/geometry/abstract-geometry.ts:63](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L63)
+Defined in: [src/geometry/abstract-geometry.ts:63](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L63)
 
 ***
 
@@ -104,7 +104,7 @@ Defined in: [src/geometry/abstract-geometry.ts:63](https://github.com/mrjordia/l
 
 > `readonly` `static` **POSITION\_LOCATION\_KEY**: `"positionLocation"` = `'positionLocation'`
 
-Defined in: [src/geometry/abstract-geometry.ts:64](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L64)
+Defined in: [src/geometry/abstract-geometry.ts:64](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L64)
 
 ## Accessors
 
@@ -114,7 +114,7 @@ Defined in: [src/geometry/abstract-geometry.ts:64](https://github.com/mrjordia/l
 
 > **get** **hasInstanceColor**(): `boolean`
 
-Defined in: [src/geometry/abstract-geometry.ts:86](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L86)
+Defined in: [src/geometry/abstract-geometry.ts:86](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L86)
 
 是否携带每实例颜色；几何体本身不承载实例状态，固定为 false
 
@@ -136,7 +136,7 @@ Defined in: [src/geometry/abstract-geometry.ts:86](https://github.com/mrjordia/l
 
 > **get** **hasTangents**(): `boolean`
 
-Defined in: [src/geometry/abstract-geometry.ts:76](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L76)
+Defined in: [src/geometry/abstract-geometry.ts:76](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L76)
 
 是否携带切线数据；非网格几何体固定为 false（网格几何体按实际数据覆盖）
 
@@ -158,7 +158,7 @@ Defined in: [src/geometry/abstract-geometry.ts:76](https://github.com/mrjordia/l
 
 > **get** **hasVertexColors**(): `boolean`
 
-Defined in: [src/geometry/abstract-geometry.ts:81](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L81)
+Defined in: [src/geometry/abstract-geometry.ts:81](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L81)
 
 是否携带每顶点颜色；非网格几何体固定为 false（网格几何体按实际数据覆盖）
 
@@ -181,7 +181,7 @@ Defined in: [src/geometry/abstract-geometry.ts:81](https://github.com/mrjordia/l
 
 > **get** **initialized**(): `boolean`
 
-Defined in: [src/geometry/abstract-geometry.ts:111](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L111)
+Defined in: [src/geometry/abstract-geometry.ts:111](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L111)
 
 ##### Returns
 
@@ -195,7 +195,7 @@ Defined in: [src/geometry/abstract-geometry.ts:111](https://github.com/mrjordia/
 
 > **get** **isInstanced**(): `boolean`
 
-Defined in: [src/geometry/abstract-geometry.ts:95](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L95)
+Defined in: [src/geometry/abstract-geometry.ts:95](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L95)
 
 是否通过实例缓冲扩展出多个实例。
 几何体本身始终代表可共享的模型资产，因此默认 false；
@@ -219,7 +219,7 @@ Defined in: [src/geometry/abstract-geometry.ts:95](https://github.com/mrjordia/l
 
 > **get** **isSkinned**(): `boolean`
 
-Defined in: [src/geometry/abstract-geometry.ts:71](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L71)
+Defined in: [src/geometry/abstract-geometry.ts:71](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L71)
 
 是否为蒙皮网格几何体（携带骨骼索引/权重）
 
@@ -241,7 +241,7 @@ Defined in: [src/geometry/abstract-geometry.ts:71](https://github.com/mrjordia/l
 
 > **get** **morphTargetCount**(): `number`
 
-Defined in: [src/geometry/abstract-geometry.ts:100](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L100)
+Defined in: [src/geometry/abstract-geometry.ts:100](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L100)
 
 是否包含 morph target；非网格几何体固定为 0
 
@@ -257,7 +257,7 @@ Defined in: [src/geometry/abstract-geometry.ts:100](https://github.com/mrjordia/
 
 > **get** **name**(): `string`
 
-Defined in: [src/geometry/abstract-geometry.ts:107](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L107)
+Defined in: [src/geometry/abstract-geometry.ts:107](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L107)
 
 ##### Returns
 
@@ -271,7 +271,7 @@ Defined in: [src/geometry/abstract-geometry.ts:107](https://github.com/mrjordia/
 
 > **get** **positions**(): `Float32Array`\<`ArrayBufferLike`\>
 
-Defined in: [src/geometry/abstract-geometry.ts:113](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L113)
+Defined in: [src/geometry/abstract-geometry.ts:113](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L113)
 
 ##### Returns
 
@@ -285,7 +285,7 @@ Defined in: [src/geometry/abstract-geometry.ts:113](https://github.com/mrjordia/
 
 > **get** **vertexBuffers**(): [`VertexBuffer`](../../vertex-input-bundle/interfaces/VertexBuffer.md)[]
 
-Defined in: [src/geometry/abstract-geometry.ts:115](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L115)
+Defined in: [src/geometry/abstract-geometry.ts:115](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L115)
 
 顶点缓冲列表（顺序与 getVertexBufferLayouts() 一致）
 
@@ -307,7 +307,7 @@ Defined in: [src/geometry/abstract-geometry.ts:115](https://github.com/mrjordia/
 
 > **get** **vertexCount**(): `number`
 
-Defined in: [src/geometry/abstract-geometry.ts:66](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L66)
+Defined in: [src/geometry/abstract-geometry.ts:66](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L66)
 
 顶点数
 
@@ -327,7 +327,7 @@ Defined in: [src/geometry/abstract-geometry.ts:66](https://github.com/mrjordia/l
 
 > **applyMorphWeights**(`_weights`): `void`
 
-Defined in: [src/geometry/abstract-geometry.ts:105](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L105)
+Defined in: [src/geometry/abstract-geometry.ts:105](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L105)
 
 应用 morph 权重；非网格几何体为空操作
 
@@ -347,7 +347,7 @@ Defined in: [src/geometry/abstract-geometry.ts:105](https://github.com/mrjordia/
 
 > **clone**(): `AbstractGeometry` \| `null`
 
-Defined in: [src/geometry/abstract-geometry.ts:170](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L170)
+Defined in: [src/geometry/abstract-geometry.ts:170](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L170)
 
 创建可独立变形的几何体副本（morph 等实例级数据需要）。
 默认不支持克隆，返回 null。
@@ -362,7 +362,7 @@ Defined in: [src/geometry/abstract-geometry.ts:170](https://github.com/mrjordia/
 
 > **destroy**(): `void`
 
-Defined in: [src/geometry/abstract-geometry.ts:174](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L174)
+Defined in: [src/geometry/abstract-geometry.ts:174](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L174)
 
 #### Returns
 
@@ -374,7 +374,7 @@ Defined in: [src/geometry/abstract-geometry.ts:174](https://github.com/mrjordia/
 
 > **gatherGPUBuffers**(`out`): `number`
 
-Defined in: [src/geometry/abstract-geometry.ts:136](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L136)
+Defined in: [src/geometry/abstract-geometry.ts:136](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L136)
 
 把顶点 GPUBuffer 写入复用数组，避免每个 draw 生成临时对象/数组
 
@@ -398,7 +398,7 @@ Defined in: [src/geometry/abstract-geometry.ts:136](https://github.com/mrjordia/
 
 > **getPipelineSignature**(): `string`
 
-Defined in: [src/geometry/abstract-geometry.ts:123](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L123)
+Defined in: [src/geometry/abstract-geometry.ts:123](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L123)
 
 顶点输入布局签名，用于管线缓存键。
 布局在 initWebGPUBuffers 之后不再变化，缓存可避免每帧每个 draw 重建字符串。
@@ -417,7 +417,7 @@ Defined in: [src/geometry/abstract-geometry.ts:123](https://github.com/mrjordia/
 
 > **getVertexBufferLayouts**(): `GPUVertexBufferLayout`[]
 
-Defined in: [src/geometry/abstract-geometry.ts:162](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L162)
+Defined in: [src/geometry/abstract-geometry.ts:162](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L162)
 
 顶点缓冲布局（顺序与 gatherGPUBuffers() 一致）
 
@@ -435,7 +435,7 @@ Defined in: [src/geometry/abstract-geometry.ts:162](https://github.com/mrjordia/
 
 > **initWebGPUBufferAsync**(): `void`
 
-Defined in: [src/geometry/abstract-geometry.ts:145](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L145)
+Defined in: [src/geometry/abstract-geometry.ts:145](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L145)
 
 #### Returns
 
@@ -447,7 +447,7 @@ Defined in: [src/geometry/abstract-geometry.ts:145](https://github.com/mrjordia/
 
 > **initWebGPUBuffers**(): `void`
 
-Defined in: [src/geometry/abstract-geometry.ts:149](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L149)
+Defined in: [src/geometry/abstract-geometry.ts:149](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L149)
 
 #### Returns
 

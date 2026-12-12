@@ -8,7 +8,7 @@
 
 > **buildPostChain**(`options`): [`RGChainBuildResult`](../interfaces/RGChainBuildResult.md)
 
-Defined in: [src/core/frame-graph/frame-graph-chain.ts:133](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/frame-graph/frame-graph-chain.ts#L133)
+Defined in: [src/core/frame-graph/frame-graph-chain.ts:133](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/frame-graph/frame-graph-chain.ts#L133)
 
 构建后处理链（纯声明构建：只产出资源 / Pass 声明，不创建 GPU 资源、不录制命令）。
 

@@ -6,7 +6,7 @@
 
 # Enumeration: POINT\_SIZE\_MODE
 
-Defined in: [src/constant.ts:564](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L564)
+Defined in: [src/constant.ts:564](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L564)
 
 点精灵尺寸模式（屏幕像素恒定 / 透视缩放）。
 
@@ -16,7 +16,7 @@ Defined in: [src/constant.ts:564](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **PERSPECTIVE**: `"perspective"`
 
-Defined in: [src/constant.ts:566](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L566)
+Defined in: [src/constant.ts:566](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L566)
 
 ***
 
@@ -24,4 +24,4 @@ Defined in: [src/constant.ts:566](https://github.com/mrjordia/luli.js/blob/f2766
 
 > **PIXEL**: `"pixel"`
 
-Defined in: [src/constant.ts:565](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/constant.ts#L565)
+Defined in: [src/constant.ts:565](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/constant.ts#L565)

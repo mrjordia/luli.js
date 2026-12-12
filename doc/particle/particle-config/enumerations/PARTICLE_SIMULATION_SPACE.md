@@ -6,7 +6,7 @@
 
 # Enumeration: PARTICLE\_SIMULATION\_SPACE
 
-Defined in: [src/particle/particle-config.ts:30](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-config.ts#L30)
+Defined in: [src/particle/particle-config.ts:30](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-config.ts#L30)
 
 模拟空间。
  - LOCAL：粒子在发射器本地空间积分，实体移动时已有粒子跟着走；
@@ -18,7 +18,7 @@ Defined in: [src/particle/particle-config.ts:30](https://github.com/mrjordia/lul
 
 > **LOCAL**: `"local"`
 
-Defined in: [src/particle/particle-config.ts:31](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-config.ts#L31)
+Defined in: [src/particle/particle-config.ts:31](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-config.ts#L31)
 
 ***
 
@@ -26,4 +26,4 @@ Defined in: [src/particle/particle-config.ts:31](https://github.com/mrjordia/lul
 
 > **WORLD**: `"world"`
 
-Defined in: [src/particle/particle-config.ts:32](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-config.ts#L32)
+Defined in: [src/particle/particle-config.ts:32](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-config.ts#L32)

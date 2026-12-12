@@ -8,7 +8,7 @@
 
 > **resolveParticleEmitterConfig**(`config?`): [`ParticleEmitterConfig`](../interfaces/ParticleEmitterConfig.md)
 
-Defined in: [src/particle/particle-config.ts:137](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/particle/particle-config.ts#L137)
+Defined in: [src/particle/particle-config.ts:137](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/particle/particle-config.ts#L137)
 
 解析为完整配置（向量/颜色均做深拷贝，避免共享默认值被调用方改写）
 

@@ -8,7 +8,7 @@
 
 > **resolveColorWriteMask**(`material`): `number`
 
-Defined in: [src/core/render/pipeline-manager.ts:41](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/pipeline-manager.ts#L41)
+Defined in: [src/core/render/pipeline-manager.ts:41](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/pipeline-manager.ts#L41)
 
 颜色写掩码：`colorWrite = false` 时输出 writeMask 0（只写深度/模板）。
 纯函数暴露给单测，避免构造模拟 GPU 管线。

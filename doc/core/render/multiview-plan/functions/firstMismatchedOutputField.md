@@ -8,7 +8,7 @@
 
 > **firstMismatchedOutputField**(`a`, `b`): `"mode"` \| `"workingColorSpace"` \| `"outputColorSpace"` \| `"hdrFormat"` \| `"toneMapping"` \| `"exposure"` \| `"dither"` \| `null`
 
-Defined in: [src/core/render/multiview-plan.ts:346](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/multiview-plan.ts#L346)
+Defined in: [src/core/render/multiview-plan.ts:346](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/multiview-plan.ts#L346)
 
 首个不一致的输出参数；全部一致时返回 `null`。
 

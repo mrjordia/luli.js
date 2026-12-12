@@ -6,7 +6,7 @@
 
 # Interface: AnimationKeyframeEvent
 
-Defined in: [src/animation/animation-clip.ts:14](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-clip.ts#L14)
+Defined in: [src/animation/animation-clip.ts:14](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-clip.ts#L14)
 
 关键帧事件（在动画指定时间触发）。
 
@@ -16,7 +16,7 @@ Defined in: [src/animation/animation-clip.ts:14](https://github.com/mrjordia/lul
 
 > `optional` **data?**: `unknown`
 
-Defined in: [src/animation/animation-clip.ts:17](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-clip.ts#L17)
+Defined in: [src/animation/animation-clip.ts:17](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-clip.ts#L17)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [src/animation/animation-clip.ts:17](https://github.com/mrjordia/lul
 
 > **name**: `string`
 
-Defined in: [src/animation/animation-clip.ts:15](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-clip.ts#L15)
+Defined in: [src/animation/animation-clip.ts:15](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-clip.ts#L15)
 
 ***
 
@@ -32,4 +32,4 @@ Defined in: [src/animation/animation-clip.ts:15](https://github.com/mrjordia/lul
 
 > **time**: `number`
 
-Defined in: [src/animation/animation-clip.ts:16](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-clip.ts#L16)
+Defined in: [src/animation/animation-clip.ts:16](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-clip.ts#L16)

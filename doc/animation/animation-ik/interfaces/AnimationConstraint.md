@@ -6,7 +6,7 @@
 
 # Interface: AnimationConstraint
 
-Defined in: [src/animation/animation-ik.ts:36](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-ik.ts#L36)
+Defined in: [src/animation/animation-ik.ts:36](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-ik.ts#L36)
 
 动画约束接口（LookAt / Position / Rotation 等）。
 
@@ -16,7 +16,7 @@ Defined in: [src/animation/animation-ik.ts:36](https://github.com/mrjordia/luli.
 
 > **enabled**: `boolean`
 
-Defined in: [src/animation/animation-ik.ts:37](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-ik.ts#L37)
+Defined in: [src/animation/animation-ik.ts:37](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-ik.ts#L37)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [src/animation/animation-ik.ts:37](https://github.com/mrjordia/luli.
 
 > **order**: `number`
 
-Defined in: [src/animation/animation-ik.ts:38](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-ik.ts#L38)
+Defined in: [src/animation/animation-ik.ts:38](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-ik.ts#L38)
 
 ## Methods
 
@@ -32,7 +32,7 @@ Defined in: [src/animation/animation-ik.ts:38](https://github.com/mrjordia/luli.
 
 > **apply**(`context`): `void`
 
-Defined in: [src/animation/animation-ik.ts:39](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/animation/animation-ik.ts#L39)
+Defined in: [src/animation/animation-ik.ts:39](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/animation/animation-ik.ts#L39)
 
 #### Parameters
 

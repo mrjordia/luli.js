@@ -8,7 +8,7 @@
 
 > **MakeOrtho**(`left`, `right`, `bottom`, `top`, `near`, `far`, `out`): [`Matrix44`](../../matrix44/classes/Matrix44.md)
 
-Defined in: [src/math/algebra.ts:886](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/math/algebra.ts#L886)
+Defined in: [src/math/algebra.ts:886](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/math/algebra.ts#L886)
 
 构建正交投影矩阵（列主序）。
 

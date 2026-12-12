@@ -8,6 +8,6 @@
 
 > **Vec3** = \[`number`, `number`, `number`\]
 
-Defined in: [src/environment/pmrem.ts:18](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/environment/pmrem.ts#L18)
+Defined in: [src/environment/pmrem.ts:18](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/environment/pmrem.ts#L18)
 
 三维向量（`[x, y, z]`）。

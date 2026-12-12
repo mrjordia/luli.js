@@ -54,6 +54,8 @@ export class ParticleMeshEmitterComponent extends InstancedMeshComponent {
             castShadow: config.castShadow,
             ownsGeometry: config.ownsGeometry,
             ownsMaterial: config.ownsMaterial,
+            // 逐实例拾取代价高且语义模糊；默认关闭，需要时显式开启
+            pickable: config.pickable ?? false,
         }, COMPONENT_TYPE.PARTICLE_MESH);
 
         // 网格模式下 size 表示缩放倍数；包围体按几何体包围球半径换算

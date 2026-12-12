@@ -8,7 +8,7 @@
 
 > **AssetSource** = \{ `kind`: `"url"`; `url`: `string`; \} \| \{ `data`: `Uint8Array`; `kind`: `"data"`; `mimeType?`: `string`; \} \| \{ `bitmap`: `ImageBitmap`; `kind`: `"bitmap"`; \}
 
-Defined in: [src/asset/asset-types.ts:174](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/asset-types.ts#L174)
+Defined in: [src/asset/asset-types.ts:174](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/asset-types.ts#L174)
 
 资产原始来源。
 data / bitmap 源没有真实 URL，必须配合显式 key 使用。

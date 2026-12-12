@@ -8,7 +8,7 @@
 
 > **updateWorldMatrices**(`entities`, `delta?`): `void`
 
-Defined in: [src/core/system/transform-system.ts:33](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/system/transform-system.ts#L33)
+Defined in: [src/core/system/transform-system.ts:33](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/system/transform-system.ts#L33)
 
 递归刷新实体树的世界矩阵，并驱动 `Entity.update`。
 
@@ -18,7 +18,7 @@ Defined in: [src/core/system/transform-system.ts:33](https://github.com/mrjordia
 
 语义与 `TransformSystem.update` 完全一致：
  - 带 `parent` 的实体由根递归覆盖，传入时会被跳过；
- - `entity.enabled === false` 时整棵子树不更新（与 Render/Light/Shadow 一致，见 ADR-0004 §3.3）；
+ - `entity.enabled === false` 时整棵子树不更新（与 Render/Light/Shadow 一致）；
  - 每个实体的 `entity.update(delta)` 只在此处调用一次。
 
 ## Parameters

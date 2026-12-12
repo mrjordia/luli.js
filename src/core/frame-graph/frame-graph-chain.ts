@@ -14,7 +14,7 @@ import { COLOR_SPACE } from '../../color/color-space';
  */
 
 /**
- * 链内中间资源的默认格式（ADR-0002 §5.3）。
+ * 链内中间资源的默认格式。
  * @group 帧图
  */
 export const POST_CHAIN_FORMAT = 'rgba16float';

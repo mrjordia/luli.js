@@ -1,4 +1,4 @@
-// SSAO 去噪：**可分离双边**模糊（ADR-0002 §26 / S2）
+// SSAO 去噪：**可分离双边**模糊
 //
 // 两趟复用同一着色器：blurH（水平）→ blurV（垂直），都在 AO 分辨率（默认 1/2）上做。
 //
@@ -28,7 +28,7 @@
 // 深度与 AO **共用同一个采样器**（binding 1）：blur 的 tap 都落在整数 texel 偏移上，
 // 不需要插值；真正的双线性由 apply 的 4-tap 手工完成，所以只有一个 sampler。
 // 本文件含 `continue`（半径外跳过），因此**只能**使用 `textureSampleLevel`
-// （显式 LOD，不依赖隐式导数；见 ADR §21 的 uniform control flow 限制）。
+// （显式 LOD，不依赖隐式导数。
 // 深度是链首解析出的 `r32float`（`texture_2d<f32>`，S4），不再使用 `texture_depth_2d`
 @group(#{bindGroupDefault}) @binding(#{srcTextureBinding}) var depthTexture: texture_2d<f32>;
 @group(#{bindGroupDefault}) @binding(#{samplerBinding}) var depthSampler: sampler;

@@ -8,7 +8,7 @@
 
 > **srgbToLinear**(`value`): `number`
 
-Defined in: [src/color/color-space.ts:44](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/color/color-space.ts#L44)
+Defined in: [src/color/color-space.ts:44](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/color/color-space.ts#L44)
 
 sRGB 分量（`0..1`）转线性 sRGB。
 

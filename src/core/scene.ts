@@ -2,6 +2,8 @@ import { Entity, EntityQueryOptions } from "./entity";
 import { Nullable } from '../util/nullable';
 import { FOG_TYPE } from '../constant';
 import { SpatialIndex, SpatialIndexOptions } from './spatial/spatial-index';
+import { Raycaster } from './raycast/raycaster';
+import type { RaycastOptions } from './raycast/raycast-options';
 import type { COLOR_SPACE } from '../color/color-space';
 import type { Environment } from '../environment/environment';
 import type { AbstractTexture } from '../texture/abstract-texture';
@@ -44,15 +46,15 @@ export interface SceneConfig {
     /** 雾配置；null 表示无雾 */
     fog: Nullable<FogConfig>;
     /**
-     * 全局环境（IBL，ADR-0003）：`null` = 不启用（既有示例零变化）。
+     * 全局环境：`null` = 不启用（既有示例零变化）。
      *
      * 由 `EnvironmentRegistry` 生成；材质侧还需 `useEnvironment = true` 才会使用。
      */
     environment?: Nullable<Environment>;
-    /** 天空盒（Phase 4）；`null` = 不画（保留清屏色）。 */
+    /** 天空盒；`null` = 不画（保留清屏色）。 */
     background?: Nullable<SceneBackground>;
     /**
-     * 环境（IBL + 天空）绕 +Y 的旋转弧度（Phase 6）。默认 0。
+     * 环境（IBL + 天空）绕 +Y 的旋转弧度。默认 0。
      *
      * 只影响**采样方向**（SH / specular cube / 天空），不重新预过滤：
      * 同一份 `Environment` 可被不同场景以不同朝向使用。
@@ -81,7 +83,7 @@ export class Scene {
     private _rootEntities: Entity[] = [];
     private _entityIdMap: Map<string, Entity> = new Map();
     /**
-     * 结构版本号：实体 / 组件增删时自增（见 `VISIBILITY-CONTRACT.md` §6.4）。
+     * 结构版本号：实体 / 组件增删时自增。
      *
      * 只增不减；**可见性 / 变换变化不会改变它** —— 那两类变化由每帧求值覆盖，
      * 不属于"结构变化"。按结构建缓存的消费者（空间索引等）只需比较该值即可
@@ -105,7 +107,7 @@ export class Scene {
         return this;
     }
 
-    /** 当前空间索引（未创建时为 null，ADR-0004 §6） */
+    /** 当前空间索引（未创建时为 null） */
     private _spatialIndex: SpatialIndex | null = null;
 
     public get spatialIndex(): SpatialIndex | null {
@@ -116,7 +118,6 @@ export class Scene {
      * 创建（或替换）空间索引。
      *
      * **opt-in**：默认不创建 —— 对 <1k 物体的场景，构建 + 维护成本高于线性遍历
-     * （ADR-0004 §6.1 有量化对比表）。
      */
     public createSpatialIndex(options?: SpatialIndexOptions): SpatialIndex {
         this._spatialIndex?.destroy();
@@ -127,6 +128,40 @@ export class Scene {
     public destroySpatialIndex(): void {
         this._spatialIndex?.destroy();
         this._spatialIndex = null;
+    }
+
+    /** 当前射线查询器（未创建时为 null） */
+    private _raycaster: Raycaster | null = null;
+
+    /**
+     * 创建（或替换）射线查询器。
+     *
+     * @remarks
+     * 与 {@link createSpatialIndex} 对称：都属于"场景级查询加速 / 服务"，由场景拥有生命周期。
+     * 已有实例会被 `destroy()` 后替换。注册自定义相交器请使用 `scene.raycaster.intersectors`。
+     * @param options 默认查询选项（可被单次调用覆盖）
+     * @returns 新建的查询器
+     */
+    public createRaycaster(options?: RaycastOptions): Raycaster {
+        this._raycaster?.destroy();
+        this._raycaster = new Raycaster(this, options);
+        return this._raycaster;
+    }
+
+    /**
+     * 当前射线查询器（**懒创建**，使用默认选项）。
+     *
+     * @remarks
+     * 懒创建使"没用到拾取"的场景零开销；需要自定义默认选项时先调 {@link createRaycaster}。
+     */
+    public get raycaster(): Raycaster {
+        if (!this._raycaster) this._raycaster = new Raycaster(this);
+        return this._raycaster;
+    }
+
+    public destroyRaycaster(): void {
+        this._raycaster?.destroy();
+        this._raycaster = null;
     }
 
     constructor(config: Partial<SceneConfig> = {}) {
@@ -238,6 +273,7 @@ export class Scene {
         this._entityIdMap.clear();
         this._revision++;
         this.destroySpatialIndex();
+        this.destroyRaycaster();
         for (const entity of roots) {
             entity.destroy();
         }

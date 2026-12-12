@@ -6,7 +6,7 @@
 
 # Class: GltfParser
 
-Defined in: [src/asset/formats/gltf/gltf-parser.ts:51](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-parser.ts#L51)
+Defined in: [src/asset/formats/gltf/gltf-parser.ts:51](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-parser.ts#L51)
 
 glTF/GLB 纯解析器。
 
@@ -28,7 +28,7 @@ glTF/GLB 纯解析器。
 
 > **parse**(`url`, `options?`): `Promise`\<[`GltfAssetResource`](../../gltf-asset/classes/GltfAssetResource.md)\>
 
-Defined in: [src/asset/formats/gltf/gltf-parser.ts:52](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-parser.ts#L52)
+Defined in: [src/asset/formats/gltf/gltf-parser.ts:52](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-parser.ts#L52)
 
 #### Parameters
 

@@ -57,4 +57,19 @@ export class PerspectiveCameraComponent extends AbstractFrustumCameraComponent {
         Algebra.MakePerspective(this._fov,this._aspect, this._near, this._far, this.projectionMatrix);
 
     }
+
+    /**
+     * 指定深度处单像素对应的世界长度。
+     *
+     * @remarks
+     * 垂直视场角 `fov` 决定该深度处的可见高度 `2·tan(fov/2)·|distance|`，
+     * 除以像素高度即得单像素世界长度；与宽高比无关（像素在横纵方向等大）。
+     * @param distance 距相机的视图空间深度（取绝对值）
+     * @param pixelHeight 画布像素高度
+     * @returns 单像素对应的世界长度；`pixelHeight <= 0` 时返回 0
+     */
+    public worldPerPixelAt(distance: number, pixelHeight: number): number {
+        if (!(pixelHeight > 0)) return 0;
+        return 2 * Math.tan(this._fov * 0.5) * Math.abs(distance) / pixelHeight;
+    }
 }

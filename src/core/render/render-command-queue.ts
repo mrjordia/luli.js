@@ -651,7 +651,7 @@ export class RenderCommandQueue {
                                 storeOp: "store",
                                 clearValue: c.clearValue ?? { r: 0, g: 0, b: 0, a: 1 }
                             }],
-                            // Pass 级 GPU 计时（Phase 4）：仅有 timestamp-query 时存在
+                            // Pass 级 GPU 计时：仅有 timestamp-query 时存在
                             timestampWrites: c.timestampWrites,
                         });
                         if (c.viewportW !== undefined && c.viewportH !== undefined) {
@@ -661,7 +661,7 @@ export class RenderCommandQueue {
                             pass.setScissorRect(vx, vy, c.viewportW, c.viewportH);
                         }
                         pass.setPipeline(c.pipeline);
-                        // 动态偏移（Phase C2）：同一 bind group + 不同 offset 区分每 Pass 参数
+                        // 动态偏移：同一 bind group + 不同 offset 区分每 Pass 参数
                         if (c.dynamicOffsets && c.dynamicOffsets.length > 0) {
                             pass.setBindGroup(0, c.bindGroup, c.dynamicOffsets);
                         } else {

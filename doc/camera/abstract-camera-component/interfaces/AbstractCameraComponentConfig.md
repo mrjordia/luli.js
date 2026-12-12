@@ -6,7 +6,7 @@
 
 # Interface: AbstractCameraComponentConfig
 
-Defined in: [src/camera/abstract-camera-component.ts:11](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/camera/abstract-camera-component.ts#L11)
+Defined in: [src/camera/abstract-camera-component.ts:13](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/camera/abstract-camera-component.ts#L13)
 
 相机组件基础配置。
 
@@ -24,7 +24,7 @@ Defined in: [src/camera/abstract-camera-component.ts:11](https://github.com/mrjo
 
 > `optional` **name?**: `string`
 
-Defined in: [src/core/component.ts:11](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/component.ts#L11)
+Defined in: [src/core/component.ts:11](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/component.ts#L11)
 
 组件名称（可选，便于调试与日志）。
 

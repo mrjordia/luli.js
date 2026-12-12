@@ -122,7 +122,7 @@ export interface FrameGraphStatsInput {
     /** CPU 录制毫秒（按 Pass 名索引）。 */
     cpuMs?: ReadonlyMap<string, number>;
     /**
-     * 本帧 uniform arena 的统计（Phase C6）。
+     * 本帧 uniform arena 的统计。
      *
      * 只需要这三个字段，避免 stats 模块依赖 `Renderer` / `UniformArena` 实现。
      */

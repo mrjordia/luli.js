@@ -6,7 +6,7 @@
 
 # Class: ShaderPublic
 
-Defined in: [src/shader/shader-public.ts:22](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/shader/shader-public.ts#L22)
+Defined in: [src/shader/shader-public.ts:22](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/shader/shader-public.ts#L22)
 
 着色器公共资源：提供模板替换所需的公共绑定 / 键（实现 [DestroyableResource](../../../util/destroyable/interfaces/DestroyableResource.md)）。
 
@@ -20,7 +20,7 @@ Defined in: [src/shader/shader-public.ts:22](https://github.com/mrjordia/luli.js
 
 > **new ShaderPublic**(...`items`): `ShaderPublic`
 
-Defined in: [src/shader/shader-public.ts:26](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/shader/shader-public.ts#L26)
+Defined in: [src/shader/shader-public.ts:26](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/shader/shader-public.ts#L26)
 
 #### Parameters
 
@@ -38,7 +38,7 @@ Defined in: [src/shader/shader-public.ts:26](https://github.com/mrjordia/luli.js
 
 > **destroy**(): `void`
 
-Defined in: [src/shader/shader-public.ts:79](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/shader/shader-public.ts#L79)
+Defined in: [src/shader/shader-public.ts:79](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/shader/shader-public.ts#L79)
 
 #### Returns
 
@@ -54,7 +54,7 @@ Defined in: [src/shader/shader-public.ts:79](https://github.com/mrjordia/luli.js
 
 > **get**(`key`): `string` \| `number`
 
-Defined in: [src/shader/shader-public.ts:67](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/shader/shader-public.ts#L67)
+Defined in: [src/shader/shader-public.ts:67](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/shader/shader-public.ts#L67)
 
 #### Parameters
 
@@ -72,7 +72,7 @@ Defined in: [src/shader/shader-public.ts:67](https://github.com/mrjordia/luli.js
 
 > **set**(`key`, `value`): `void`
 
-Defined in: [src/shader/shader-public.ts:71](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/shader/shader-public.ts#L71)
+Defined in: [src/shader/shader-public.ts:71](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/shader/shader-public.ts#L71)
 
 #### Parameters
 

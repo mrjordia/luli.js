@@ -6,7 +6,7 @@
 
 # Class: PointsGeometry
 
-Defined in: [src/geometry/points-geometry.ts:30](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L30)
+Defined in: [src/geometry/points-geometry.ts:31](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L31)
 
 点渲染几何体：一个 billboard quad + 逐实例属性（位置/颜色/尺寸/UV rect）。
 
@@ -28,7 +28,7 @@ Defined in: [src/geometry/points-geometry.ts:30](https://github.com/mrjordia/lul
 
 > **new PointsGeometry**(`config`): `PointsGeometry`
 
-Defined in: [src/geometry/points-geometry.ts:65](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L65)
+Defined in: [src/geometry/points-geometry.ts:66](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L66)
 
 #### Parameters
 
@@ -50,7 +50,7 @@ Defined in: [src/geometry/points-geometry.ts:65](https://github.com/mrjordia/lul
 
 > `readonly` **aabb**: [`Aabb`](../../../math/aabb/classes/Aabb.md)
 
-Defined in: [src/geometry/abstract-geometry.ts:40](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L40)
+Defined in: [src/geometry/abstract-geometry.ts:40](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L40)
 
 本地模型轴对齐包围盒（用于阴影范围计算）
 
@@ -64,7 +64,7 @@ Defined in: [src/geometry/abstract-geometry.ts:40](https://github.com/mrjordia/l
 
 > `readonly` **boundingSphere**: [`Sphere`](../../../math/sphere/classes/Sphere.md)
 
-Defined in: [src/geometry/abstract-geometry.ts:30](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L30)
+Defined in: [src/geometry/abstract-geometry.ts:30](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L30)
 
 本地模型包围球（用于视锥剔除）
 
@@ -78,7 +78,7 @@ Defined in: [src/geometry/abstract-geometry.ts:30](https://github.com/mrjordia/l
 
 > `readonly` **id**: `string`
 
-Defined in: [src/geometry/abstract-geometry.ts:27](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L27)
+Defined in: [src/geometry/abstract-geometry.ts:27](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L27)
 
 #### Inherited from
 
@@ -90,7 +90,7 @@ Defined in: [src/geometry/abstract-geometry.ts:27](https://github.com/mrjordia/l
 
 > **instanceCount**: `number` = `1`
 
-Defined in: [src/geometry/abstract-geometry.ts:28](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L28)
+Defined in: [src/geometry/abstract-geometry.ts:28](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L28)
 
 本次绘制的实例数；非实例化几何体为 1
 
@@ -104,7 +104,7 @@ Defined in: [src/geometry/abstract-geometry.ts:28](https://github.com/mrjordia/l
 
 > `readonly` **quadIndexCount**: `6` = `6`
 
-Defined in: [src/geometry/points-geometry.ts:48](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L48)
+Defined in: [src/geometry/points-geometry.ts:49](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L49)
 
 ***
 
@@ -112,7 +112,7 @@ Defined in: [src/geometry/points-geometry.ts:48](https://github.com/mrjordia/lul
 
 > `readonly` `static` **INSTANCE\_COLOR\_LOCATION**: `3` = `3`
 
-Defined in: [src/geometry/points-geometry.ts:37](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L37)
+Defined in: [src/geometry/points-geometry.ts:38](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L38)
 
 ***
 
@@ -120,7 +120,7 @@ Defined in: [src/geometry/points-geometry.ts:37](https://github.com/mrjordia/lul
 
 > `readonly` `static` **INSTANCE\_COLOR\_LOCATION\_KEY**: `"instanceColorLocation"` = `'instanceColorLocation'`
 
-Defined in: [src/geometry/points-geometry.ts:38](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L38)
+Defined in: [src/geometry/points-geometry.ts:39](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L39)
 
 ***
 
@@ -128,7 +128,7 @@ Defined in: [src/geometry/points-geometry.ts:38](https://github.com/mrjordia/lul
 
 > `readonly` `static` **INSTANCE\_POSITION\_LOCATION**: `2` = `2`
 
-Defined in: [src/geometry/points-geometry.ts:35](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L35)
+Defined in: [src/geometry/points-geometry.ts:36](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L36)
 
 ***
 
@@ -136,7 +136,7 @@ Defined in: [src/geometry/points-geometry.ts:35](https://github.com/mrjordia/lul
 
 > `readonly` `static` **INSTANCE\_POSITION\_LOCATION\_KEY**: `"instancePositionLocation"` = `'instancePositionLocation'`
 
-Defined in: [src/geometry/points-geometry.ts:36](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L36)
+Defined in: [src/geometry/points-geometry.ts:37](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L37)
 
 ***
 
@@ -144,7 +144,7 @@ Defined in: [src/geometry/points-geometry.ts:36](https://github.com/mrjordia/lul
 
 > `readonly` `static` **INSTANCE\_SIZE\_LOCATION**: `4` = `4`
 
-Defined in: [src/geometry/points-geometry.ts:39](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L39)
+Defined in: [src/geometry/points-geometry.ts:40](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L40)
 
 ***
 
@@ -152,7 +152,7 @@ Defined in: [src/geometry/points-geometry.ts:39](https://github.com/mrjordia/lul
 
 > `readonly` `static` **INSTANCE\_SIZE\_LOCATION\_KEY**: `"instanceSizeLocation"` = `'instanceSizeLocation'`
 
-Defined in: [src/geometry/points-geometry.ts:40](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L40)
+Defined in: [src/geometry/points-geometry.ts:41](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L41)
 
 ***
 
@@ -160,7 +160,7 @@ Defined in: [src/geometry/points-geometry.ts:40](https://github.com/mrjordia/lul
 
 > `readonly` `static` **INSTANCE\_UV\_LOCATION**: `5` = `5`
 
-Defined in: [src/geometry/points-geometry.ts:41](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L41)
+Defined in: [src/geometry/points-geometry.ts:42](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L42)
 
 ***
 
@@ -168,7 +168,7 @@ Defined in: [src/geometry/points-geometry.ts:41](https://github.com/mrjordia/lul
 
 > `readonly` `static` **INSTANCE\_UV\_LOCATION\_KEY**: `"instanceUvLocation"` = `'instanceUvLocation'`
 
-Defined in: [src/geometry/points-geometry.ts:42](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L42)
+Defined in: [src/geometry/points-geometry.ts:43](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L43)
 
 ***
 
@@ -176,7 +176,7 @@ Defined in: [src/geometry/points-geometry.ts:42](https://github.com/mrjordia/lul
 
 > `readonly` `static` **POSITION\_LOCATION**: [`POSITION`](../../../constant/enumerations/VERTEX_ATTRIBUTE_LOCATION.md#position) = `VERTEX_ATTRIBUTE_LOCATION.POSITION`
 
-Defined in: [src/geometry/abstract-geometry.ts:63](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L63)
+Defined in: [src/geometry/abstract-geometry.ts:63](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L63)
 
 #### Inherited from
 
@@ -188,7 +188,7 @@ Defined in: [src/geometry/abstract-geometry.ts:63](https://github.com/mrjordia/l
 
 > `readonly` `static` **POSITION\_LOCATION\_KEY**: `"positionLocation"` = `'positionLocation'`
 
-Defined in: [src/geometry/abstract-geometry.ts:64](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L64)
+Defined in: [src/geometry/abstract-geometry.ts:64](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L64)
 
 #### Inherited from
 
@@ -200,7 +200,7 @@ Defined in: [src/geometry/abstract-geometry.ts:64](https://github.com/mrjordia/l
 
 > `readonly` `static` **UV\_LOCATION**: `1` = `1`
 
-Defined in: [src/geometry/points-geometry.ts:33](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L33)
+Defined in: [src/geometry/points-geometry.ts:34](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L34)
 
 ***
 
@@ -208,7 +208,7 @@ Defined in: [src/geometry/points-geometry.ts:33](https://github.com/mrjordia/lul
 
 > `readonly` `static` **UV\_LOCATION\_KEY**: `"uvLocation"` = `'uvLocation'`
 
-Defined in: [src/geometry/points-geometry.ts:34](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L34)
+Defined in: [src/geometry/points-geometry.ts:35](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L35)
 
 ## Accessors
 
@@ -218,7 +218,7 @@ Defined in: [src/geometry/points-geometry.ts:34](https://github.com/mrjordia/lul
 
 > **get** **capacity**(): `number`
 
-Defined in: [src/geometry/points-geometry.ts:73](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L73)
+Defined in: [src/geometry/points-geometry.ts:74](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L74)
 
 实例容量（缓冲大小在构造时固定，运行期不可扩容）。
 由构造传入的 positions 长度决定；需要更多实例请创建新的几何体。
@@ -235,7 +235,7 @@ Defined in: [src/geometry/points-geometry.ts:73](https://github.com/mrjordia/lul
 
 > **get** **colorsColorSpace**(): [`COLOR_SPACE`](../../../color/color-space/enumerations/COLOR_SPACE.md)
 
-Defined in: [src/geometry/points-geometry.ts:77](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L77)
+Defined in: [src/geometry/points-geometry.ts:78](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L78)
 
 ##### Returns
 
@@ -249,7 +249,7 @@ Defined in: [src/geometry/points-geometry.ts:77](https://github.com/mrjordia/lul
 
 > **get** **hasInstanceColor**(): `boolean`
 
-Defined in: [src/geometry/points-geometry.ts:85](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L85)
+Defined in: [src/geometry/points-geometry.ts:86](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L86)
 
 是否携带每实例颜色；几何体本身不承载实例状态，固定为 false
 
@@ -271,7 +271,7 @@ Defined in: [src/geometry/points-geometry.ts:85](https://github.com/mrjordia/lul
 
 > **get** **hasTangents**(): `boolean`
 
-Defined in: [src/geometry/abstract-geometry.ts:76](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L76)
+Defined in: [src/geometry/abstract-geometry.ts:76](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L76)
 
 是否携带切线数据；非网格几何体固定为 false（网格几何体按实际数据覆盖）
 
@@ -293,7 +293,7 @@ Defined in: [src/geometry/abstract-geometry.ts:76](https://github.com/mrjordia/l
 
 > **get** **hasVertexColors**(): `boolean`
 
-Defined in: [src/geometry/abstract-geometry.ts:81](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L81)
+Defined in: [src/geometry/abstract-geometry.ts:81](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L81)
 
 是否携带每顶点颜色；非网格几何体固定为 false（网格几何体按实际数据覆盖）
 
@@ -316,7 +316,7 @@ Defined in: [src/geometry/abstract-geometry.ts:81](https://github.com/mrjordia/l
 
 > **get** **indexBuffer**(): [`Nullable`](../../../util/nullable/type-aliases/Nullable.md)\<[`IndexInfo`](../../vertex-input-bundle/interfaces/IndexInfo.md)\>
 
-Defined in: [src/geometry/abstract-indexed-geometry.ts:28](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-indexed-geometry.ts#L28)
+Defined in: [src/geometry/abstract-indexed-geometry.ts:28](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-indexed-geometry.ts#L28)
 
 ##### Returns
 
@@ -334,7 +334,7 @@ Defined in: [src/geometry/abstract-indexed-geometry.ts:28](https://github.com/mr
 
 > **get** **indexCount**(): `number`
 
-Defined in: [src/geometry/abstract-indexed-geometry.ts:18](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-indexed-geometry.ts#L18)
+Defined in: [src/geometry/abstract-indexed-geometry.ts:18](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-indexed-geometry.ts#L18)
 
 ##### Returns
 
@@ -352,7 +352,7 @@ Defined in: [src/geometry/abstract-indexed-geometry.ts:18](https://github.com/mr
 
 > **get** **indexFormat**(): `GPUIndexFormat`
 
-Defined in: [src/geometry/abstract-indexed-geometry.ts:32](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-indexed-geometry.ts#L32)
+Defined in: [src/geometry/abstract-indexed-geometry.ts:32](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-indexed-geometry.ts#L32)
 
 ##### Returns
 
@@ -370,7 +370,7 @@ Defined in: [src/geometry/abstract-indexed-geometry.ts:32](https://github.com/mr
 
 > **get** **indices**(): `Uint16Array`\<`ArrayBufferLike`\> \| `Uint32Array`\<`ArrayBufferLike`\>
 
-Defined in: [src/geometry/abstract-indexed-geometry.ts:24](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-indexed-geometry.ts#L24)
+Defined in: [src/geometry/abstract-indexed-geometry.ts:24](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-indexed-geometry.ts#L24)
 
 ##### Returns
 
@@ -388,7 +388,7 @@ Defined in: [src/geometry/abstract-indexed-geometry.ts:24](https://github.com/mr
 
 > **get** **initialized**(): `boolean`
 
-Defined in: [src/geometry/abstract-geometry.ts:111](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L111)
+Defined in: [src/geometry/abstract-geometry.ts:111](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L111)
 
 ##### Returns
 
@@ -406,7 +406,7 @@ Defined in: [src/geometry/abstract-geometry.ts:111](https://github.com/mrjordia/
 
 > **get** **instanceColorSpace**(): [`COLOR_SPACE`](../../../color/color-space/enumerations/COLOR_SPACE.md)
 
-Defined in: [src/geometry/points-geometry.ts:81](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L81)
+Defined in: [src/geometry/points-geometry.ts:82](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L82)
 
 ##### Returns
 
@@ -420,7 +420,7 @@ Defined in: [src/geometry/points-geometry.ts:81](https://github.com/mrjordia/lul
 
 > **get** **isInstanced**(): `boolean`
 
-Defined in: [src/geometry/abstract-geometry.ts:95](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L95)
+Defined in: [src/geometry/abstract-geometry.ts:95](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L95)
 
 是否通过实例缓冲扩展出多个实例。
 几何体本身始终代表可共享的模型资产，因此默认 false；
@@ -444,7 +444,7 @@ Defined in: [src/geometry/abstract-geometry.ts:95](https://github.com/mrjordia/l
 
 > **get** **isSkinned**(): `boolean`
 
-Defined in: [src/geometry/abstract-geometry.ts:71](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L71)
+Defined in: [src/geometry/abstract-geometry.ts:71](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L71)
 
 是否为蒙皮网格几何体（携带骨骼索引/权重）
 
@@ -466,7 +466,7 @@ Defined in: [src/geometry/abstract-geometry.ts:71](https://github.com/mrjordia/l
 
 > **get** **morphTargetCount**(): `number`
 
-Defined in: [src/geometry/abstract-geometry.ts:100](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L100)
+Defined in: [src/geometry/abstract-geometry.ts:100](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L100)
 
 是否包含 morph target；非网格几何体固定为 0
 
@@ -486,7 +486,7 @@ Defined in: [src/geometry/abstract-geometry.ts:100](https://github.com/mrjordia/
 
 > **get** **name**(): `string`
 
-Defined in: [src/geometry/abstract-geometry.ts:107](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L107)
+Defined in: [src/geometry/abstract-geometry.ts:107](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L107)
 
 ##### Returns
 
@@ -504,7 +504,7 @@ Defined in: [src/geometry/abstract-geometry.ts:107](https://github.com/mrjordia/
 
 > **get** **positions**(): `Float32Array`\<`ArrayBufferLike`\>
 
-Defined in: [src/geometry/abstract-geometry.ts:113](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L113)
+Defined in: [src/geometry/abstract-geometry.ts:113](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L113)
 
 ##### Returns
 
@@ -522,7 +522,7 @@ Defined in: [src/geometry/abstract-geometry.ts:113](https://github.com/mrjordia/
 
 > **get** **vertexBuffers**(): [`VertexBuffer`](../../vertex-input-bundle/interfaces/VertexBuffer.md)[]
 
-Defined in: [src/geometry/abstract-geometry.ts:115](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L115)
+Defined in: [src/geometry/abstract-geometry.ts:115](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L115)
 
 顶点缓冲列表（顺序与 getVertexBufferLayouts() 一致）
 
@@ -544,7 +544,7 @@ Defined in: [src/geometry/abstract-geometry.ts:115](https://github.com/mrjordia/
 
 > **get** **vertexCount**(): `number`
 
-Defined in: [src/geometry/abstract-geometry.ts:66](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L66)
+Defined in: [src/geometry/abstract-geometry.ts:66](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L66)
 
 顶点数
 
@@ -564,7 +564,7 @@ Defined in: [src/geometry/abstract-geometry.ts:66](https://github.com/mrjordia/l
 
 > **applyMorphWeights**(`_weights`): `void`
 
-Defined in: [src/geometry/abstract-geometry.ts:105](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L105)
+Defined in: [src/geometry/abstract-geometry.ts:105](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L105)
 
 应用 morph 权重；非网格几何体为空操作
 
@@ -588,7 +588,7 @@ Defined in: [src/geometry/abstract-geometry.ts:105](https://github.com/mrjordia/
 
 > **clone**(): [`AbstractGeometry`](../../abstract-geometry/classes/AbstractGeometry.md) \| `null`
 
-Defined in: [src/geometry/abstract-geometry.ts:170](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L170)
+Defined in: [src/geometry/abstract-geometry.ts:170](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L170)
 
 创建可独立变形的几何体副本（morph 等实例级数据需要）。
 默认不支持克隆，返回 null。
@@ -607,7 +607,7 @@ Defined in: [src/geometry/abstract-geometry.ts:170](https://github.com/mrjordia/
 
 > **destroy**(): `void`
 
-Defined in: [src/geometry/points-geometry.ts:272](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L272)
+Defined in: [src/geometry/points-geometry.ts:304](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L304)
 
 #### Returns
 
@@ -623,7 +623,7 @@ Defined in: [src/geometry/points-geometry.ts:272](https://github.com/mrjordia/lu
 
 > **gatherGPUBuffers**(`out`): `number`
 
-Defined in: [src/geometry/abstract-geometry.ts:136](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L136)
+Defined in: [src/geometry/abstract-geometry.ts:136](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L136)
 
 把顶点 GPUBuffer 写入复用数组，避免每个 draw 生成临时对象/数组
 
@@ -643,11 +643,70 @@ Defined in: [src/geometry/abstract-geometry.ts:136](https://github.com/mrjordia/
 
 ***
 
+### getInstancePositionAt()
+
+> **getInstancePositionAt**(`index`, `out`): `boolean`
+
+Defined in: [src/geometry/points-geometry.ts:283](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L283)
+
+读取指定实例（点）的模型空间位置。
+
+#### Parameters
+
+##### index
+
+`number`
+
+实例下标
+
+##### out
+
+[`Vector3`](../../../math/vector3/classes/Vector3.md)
+
+输出向量
+
+#### Returns
+
+`boolean`
+
+下标有效时写入 `out` 并返回 `true`
+
+#### Remarks
+
+供射线拾取等 CPU 侧查询使用：`positions` 是 quad 顶点（固定 4 个），
+真实点位在实例属性里，必须通过本方法读取。
+
+***
+
+### getInstanceSizeAt()
+
+> **getInstanceSizeAt**(`index`): `number`
+
+Defined in: [src/geometry/points-geometry.ts:298](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L298)
+
+读取指定实例的尺寸倍数（对应着色器中的 `instanceSize`）。
+
+#### Parameters
+
+##### index
+
+`number`
+
+实例下标
+
+#### Returns
+
+`number`
+
+尺寸倍数；下标无效时为 `1`
+
+***
+
 ### getPipelineSignature()
 
 > **getPipelineSignature**(): `string`
 
-Defined in: [src/geometry/abstract-geometry.ts:123](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L123)
+Defined in: [src/geometry/abstract-geometry.ts:123](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L123)
 
 顶点输入布局签名，用于管线缓存键。
 布局在 initWebGPUBuffers 之后不再变化，缓存可避免每帧每个 draw 重建字符串。
@@ -666,7 +725,7 @@ Defined in: [src/geometry/abstract-geometry.ts:123](https://github.com/mrjordia/
 
 > **getVertexBufferLayouts**(): `GPUVertexBufferLayout`[]
 
-Defined in: [src/geometry/abstract-geometry.ts:162](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L162)
+Defined in: [src/geometry/abstract-geometry.ts:162](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L162)
 
 顶点缓冲布局（顺序与 gatherGPUBuffers() 一致）
 
@@ -684,7 +743,7 @@ Defined in: [src/geometry/abstract-geometry.ts:162](https://github.com/mrjordia/
 
 > **initWebGPUBufferAsync**(): `void`
 
-Defined in: [src/geometry/abstract-geometry.ts:145](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/abstract-geometry.ts#L145)
+Defined in: [src/geometry/abstract-geometry.ts:145](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/abstract-geometry.ts#L145)
 
 #### Returns
 
@@ -700,7 +759,7 @@ Defined in: [src/geometry/abstract-geometry.ts:145](https://github.com/mrjordia/
 
 > **initWebGPUBuffers**(): `void`
 
-Defined in: [src/geometry/points-geometry.ts:164](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L164)
+Defined in: [src/geometry/points-geometry.ts:165](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L165)
 
 #### Returns
 
@@ -716,7 +775,7 @@ Defined in: [src/geometry/points-geometry.ts:164](https://github.com/mrjordia/lu
 
 > **updateInstanceColors**(`data`): `void`
 
-Defined in: [src/geometry/points-geometry.ts:232](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L232)
+Defined in: [src/geometry/points-geometry.ts:233](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L233)
 
 #### Parameters
 
@@ -734,7 +793,7 @@ Defined in: [src/geometry/points-geometry.ts:232](https://github.com/mrjordia/lu
 
 > **updateInstanceCount**(`count`): `void`
 
-Defined in: [src/geometry/points-geometry.ts:257](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L257)
+Defined in: [src/geometry/points-geometry.ts:258](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L258)
 
 设置参与绘制的实例数量（逻辑计数，不改变缓冲容量）。
 容量由构造时的 positions 长度决定；数量变化会同步刷新包围体。
@@ -755,7 +814,7 @@ Defined in: [src/geometry/points-geometry.ts:257](https://github.com/mrjordia/lu
 
 > **updateInstancePositions**(`data`): `void`
 
-Defined in: [src/geometry/points-geometry.ts:225](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L225)
+Defined in: [src/geometry/points-geometry.ts:226](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L226)
 
 #### Parameters
 
@@ -773,7 +832,7 @@ Defined in: [src/geometry/points-geometry.ts:225](https://github.com/mrjordia/lu
 
 > **updateInstanceSizes**(`data`): `void`
 
-Defined in: [src/geometry/points-geometry.ts:239](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L239)
+Defined in: [src/geometry/points-geometry.ts:240](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L240)
 
 #### Parameters
 
@@ -791,7 +850,7 @@ Defined in: [src/geometry/points-geometry.ts:239](https://github.com/mrjordia/lu
 
 > **updateInstanceUvs**(`data`): `void`
 
-Defined in: [src/geometry/points-geometry.ts:246](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/geometry/points-geometry.ts#L246)
+Defined in: [src/geometry/points-geometry.ts:247](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/geometry/points-geometry.ts#L247)
 
 #### Parameters
 

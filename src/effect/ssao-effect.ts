@@ -5,7 +5,7 @@ import { PostPassUniforms } from './post-pass-uniforms';
 import { PostDepthResources } from './post-depth-resources';
 import { POST_CHAIN_DEPTH } from '../core/pass/post-chain-pass';
 
-/** SSAO 质量档位（ADR-0002 §24 / S0）。 */
+/** SSAO 质量档位。 */
 export enum SSAO_QUALITY {
     LOW = 'low',
     MEDIUM = 'medium',
@@ -31,7 +31,7 @@ export interface SsaoQualityPreset {
  * 双边模糊半径上限（与 `shader/post/ssao/blur` 的 `MAX_RADIUS` 保持一致）。
  *
  * three.js 的双边模糊用 `kernelRadius = 8`、Babylon 的 `bilateralSamples = 16`；
- * 半径 2（5 tap）只能把方差降到 1/√5≈0.45，抹不平 8~16 采样的残差（ADR-0002 §31）。
+ * 半径 2（5 tap）只能把方差降到 1/√5≈0.45，抹不平 8~16 采样的残差。
  */
 export const MAX_BLUR_RADIUS = 8;
 
@@ -108,7 +108,7 @@ export function debugViewMode(value: SSAO_DEBUG_VIEW | `${SSAO_DEBUG_VIEW}`): nu
 }
 
 /**
- * SSAO（ADR-0002 §25 SAO 内核 / §26 双边去噪 / §27 双边上采样 / §28 MSAA 深度解析）。
+ * SSAO（SAO 内核 / 双边去噪 / 双边上采样 / MSAA 深度解析）。
  *
  * 流程：
  *
@@ -124,12 +124,12 @@ export function debugViewMode(value: SSAO_DEBUG_VIEW | `${SSAO_DEBUG_VIEW}`): nu
  * - 积分用「实际几何位移与法线夹角余弦 × 距离衰减」（SAO），不是二值命中率；
  * - 黄金角螺旋半球 + 逐像素 IGN 旋转，采样数来自 `quality` 预设（8/16/32）。
  *
- * 去噪（S2 / §30）：
+ * 去噪：
  * - 可分离**双边**（`blurRadius`，0 = 直通），权重
  *   `exp(-|Δz|·nz / σz) * pow(dot(n0,n1), σn)`；
  * - `|Δz|·nz` 是**垂直于表面**的距离。这是关键：若直接用绝对深度差，
  *   掠射面（侧墙/地面）的邻域会被整体判为「异表面」，去噪失效，
- *   逐像素旋转的 IGN 噪声（结构化条纹）会裸露出来 —— 见 ADR-0002 §30。
+ *   逐像素旋转的 IGN 噪声（结构化条纹）会裸露出来。
  *
  * 上采样（S3）：`apply` 用 4-tap 双边（同样的垂直距离 + 法线权重），
  * 权重全灭时退回最近邻，避免黑边/黑屏。
@@ -156,7 +156,7 @@ export class SsaoEffect implements RGPostEffect {
      * AO 衰减指数。
      *
      * `pow(ao, power)` 会把**残差一起放大**：power 从 1.0 提到 2.0 相当于把噪声对比度翻倍。
-     * 默认 1.2（P3 / §32）；需要更强观感时优先调 `intensity`，而不是抬 `power`。
+     * 默认 1.2；需要更强观感时优先调 `intensity`，而不是抬 `power`。
      */
     public power = 1.2;
     /** 每像素采样数（1..32，来自 `quality` 预设，S1 生效）。 */
@@ -166,14 +166,14 @@ export class SsaoEffect implements RGPostEffect {
      *
      * S2 起为**可分离双边**模糊（深度 + 法线权重），两趟各 `2r+1` 抽样；
      * r=4（medium 预设）时每方向 9 tap，与 three.js 的 `kernelRadius=8`
-     * / Babylon 的 `bilateralSamples=16` 同一量级（ADR-0002 §31）。
+     * / Babylon 的 `bilateralSamples=16` 同一量级。
      */
     public blurRadius = 4;
     /**
      * 双边「垂直距离」容差（世界单位；越大越「不敏感」）。
      *
      * 权重用的是 `|Δz|·nz`（垂直于表面的距离），不是绝对深度差，
-     * 因此**不需要**随 FOV / 分辨率 / 场景尺度重新调参（见 ADR-0002 §30）。
+     * 因此**不需要**随 FOV / 分辨率 / 场景尺度重新调参。
      */
     public blurSigmaZ = 0.05;
     /** 双边法线相似度指数（越大越严格，只平滑同向表面）。 */
@@ -304,7 +304,7 @@ export class SsaoEffect implements RGPostEffect {
         slot.data[1] = dst.height;
         // extra.x = 采样数（S1：SAO 内核按它迭代）
         slot.data[2] = clampSamples(this.samples);
-        // extra.y = resolutionScale（P2：法线用全分辨率 texel 采样，§32）
+        // extra.y = resolutionScale（P2：法线用全分辨率 texel 采样）
         slot.data[3] = this.resolutionScale;
         slot.data[4] = camera.near;
         slot.data[5] = camera.far;

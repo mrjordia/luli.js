@@ -273,7 +273,7 @@ function sortPasses(
 }
 
 /**
- * 推导单个附件的 `loadOp` / `storeOp`（ADR-0002 §5.4）。
+ * 推导单个附件的 `loadOp` / `storeOp`。
  *
  * @remarks
  * 外部 / 持久资源保持 load/store（清屏交由既有令牌决定）；

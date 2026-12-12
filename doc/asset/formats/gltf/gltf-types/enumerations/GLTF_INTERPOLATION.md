@@ -6,7 +6,7 @@
 
 # Enumeration: GLTF\_INTERPOLATION
 
-Defined in: [src/asset/formats/gltf/gltf-types.ts:43](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-types.ts#L43)
+Defined in: [src/asset/formats/gltf/gltf-types.ts:43](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-types.ts#L43)
 
 glTF animation sampler.interpolation
 
@@ -16,7 +16,7 @@ glTF animation sampler.interpolation
 
 > **CUBICSPLINE**: `"CUBICSPLINE"`
 
-Defined in: [src/asset/formats/gltf/gltf-types.ts:46](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-types.ts#L46)
+Defined in: [src/asset/formats/gltf/gltf-types.ts:46](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-types.ts#L46)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [src/asset/formats/gltf/gltf-types.ts:46](https://github.com/mrjordi
 
 > **LINEAR**: `"LINEAR"`
 
-Defined in: [src/asset/formats/gltf/gltf-types.ts:44](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-types.ts#L44)
+Defined in: [src/asset/formats/gltf/gltf-types.ts:44](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-types.ts#L44)
 
 ***
 
@@ -32,4 +32,4 @@ Defined in: [src/asset/formats/gltf/gltf-types.ts:44](https://github.com/mrjordi
 
 > **STEP**: `"STEP"`
 
-Defined in: [src/asset/formats/gltf/gltf-types.ts:45](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-types.ts#L45)
+Defined in: [src/asset/formats/gltf/gltf-types.ts:45](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-types.ts#L45)

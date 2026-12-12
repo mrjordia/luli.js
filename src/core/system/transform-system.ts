@@ -24,7 +24,7 @@ const sceneTransformFrame = new WeakMap<object, number>();
  *
  * 语义与 `TransformSystem.update` 完全一致：
  *  - 带 `parent` 的实体由根递归覆盖，传入时会被跳过；
- *  - `entity.enabled === false` 时整棵子树不更新（与 Render/Light/Shadow 一致，见 ADR-0004 §3.3）；
+ *  - `entity.enabled === false` 时整棵子树不更新（与 Render/Light/Shadow 一致）；
  *  - 每个实体的 `entity.update(delta)` 只在此处调用一次。
  *
  * @param entities 根实体列表

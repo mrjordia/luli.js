@@ -6,7 +6,7 @@
 
 # Interface: GltfAnimationBuildOptions
 
-Defined in: [src/asset/formats/gltf/gltf-animation-builder.ts:20](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-animation-builder.ts#L20)
+Defined in: [src/asset/formats/gltf/gltf-animation-builder.ts:20](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-animation-builder.ts#L20)
 
 glTF 动画构建选项。
 
@@ -16,6 +16,6 @@ glTF 动画构建选项。
 
 > `optional` **defaultWrapMode?**: [`ANIMATION_WRAP`](../../../../../constant/enumerations/ANIMATION_WRAP.md)
 
-Defined in: [src/asset/formats/gltf/gltf-animation-builder.ts:22](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/asset/formats/gltf/gltf-animation-builder.ts#L22)
+Defined in: [src/asset/formats/gltf/gltf-animation-builder.ts:22](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/asset/formats/gltf/gltf-animation-builder.ts#L22)
 
 默认循环模式，默认 ANIMATION_WRAP.LOOP

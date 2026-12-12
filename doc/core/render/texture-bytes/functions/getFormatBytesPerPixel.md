@@ -8,7 +8,7 @@
 
 > **getFormatBytesPerPixel**(`format`): `number`
 
-Defined in: [src/core/render/texture-bytes.ts:50](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/core/render/texture-bytes.ts#L50)
+Defined in: [src/core/render/texture-bytes.ts:50](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/core/render/texture-bytes.ts#L50)
 
 取纹理格式的每像素字节数；未知格式返回兜底值。
 

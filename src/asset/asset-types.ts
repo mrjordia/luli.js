@@ -103,7 +103,7 @@ export interface HdrAssetOptions extends Partial<TextureCreateOptions> {
     keepSource?: boolean;
 }
 
-/** 视频资产选项；Phase 5 实现。 */
+/** 视频资产选项。 */
 export interface VideoAssetOptions {
     loop?: boolean;
     muted?: boolean;
@@ -114,11 +114,11 @@ export interface VideoAssetOptions {
     texture?: Partial<TextureCreateOptions>;
     /** 是否由 VideoAsset 自动上传视频帧，默认 true */
     autoUpdate?: boolean;
-    /** 加载失败策略，默认 'reject'；Phase 5 暂未实现 black 兜底 */
+    /** 加载失败策略，默认 'reject'；暂未实现 black 兜底 */
     fallback?: 'black' | 'reject';
 }
 
-/** 音频资产选项；Phase 6 实现。 */
+/** 音频资产选项。 */
 export interface AudioAssetOptions {
     /** true 使用 HTMLAudioElement 流式播放；false 解码为 AudioBuffer，默认 false */
     streaming?: boolean;
@@ -131,7 +131,7 @@ export interface AudioAssetOptions {
 }
 
 /**
- * 模型资产选项；Phase 4 由具体模型 Loader 解释。
+ * 模型资产选项；由具体模型 Loader 解释。
  * 保持格式无关，glTF 的材质构建选项放入 formatOptions。
  */
 export interface ModelAssetOptions {

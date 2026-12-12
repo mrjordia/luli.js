@@ -8,7 +8,7 @@
 
 > **Nullable**\<`T`\> = `T` \| `null` \| `undefined`
 
-Defined in: [src/util/nullable.ts:9](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/util/nullable.ts#L9)
+Defined in: [src/util/nullable.ts:9](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/util/nullable.ts#L9)
 
 通用可空类型别名：扩展基础类型，同时支持 `null` 与 `undefined` 两种空值状态。
 

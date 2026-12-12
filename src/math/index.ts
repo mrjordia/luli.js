@@ -16,6 +16,7 @@ export * from './matrix44';
 export * from './plane';
 export * from './quaternion';
 export * from './ray';
+export * from './ray-intersect';
 export * from './sphere';
 export * from './vector2';
 export * from './vector3';

@@ -34,7 +34,7 @@ struct LightIn{
     spotOuterCos: f32,
 }
 
-/** 本帧实际灯数（ADR-0004 §5.3）；片元循环据此提前 break */
+/** 本帧实际灯数；片元循环据此提前 break */
 struct LightParams{
     count: f32,
     pad0: f32,

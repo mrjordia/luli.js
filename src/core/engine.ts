@@ -39,6 +39,11 @@ import {
     mergeFrameGraphStats,
 } from './frame-graph/frame-graph-stats';
 import { PostChainPass } from './pass/post-chain-pass';
+import { HOOK_PHASE, isViewportHookPhase } from './hook/hook-phase';
+import { HookRegistry } from './hook/hook-registry';
+import type { HookHandle, HookOptions } from './hook/hook-registry';
+import type { HookContext } from './hook/hook-context';
+import type { HookStatsSnapshot } from './hook/hook-stats';
 import {
     MultiviewConfig,
     ResolvedMultiviewConfig,
@@ -188,6 +193,8 @@ export class Engine {
     private _frameId = 0;
     /** Canvas 级资源组（共享目标所有权 + 组级输出） */
     private readonly _canvasGroup = new CanvasGroup();
+    /** 引擎级生命周期钩子（`FRAME_BEGIN` / `FRAME_END`） */
+    private readonly _frameHooks = new HookRegistry();
     /** 最近一次多视口计划（诊断用；决策逻辑本身由 `computeMultiviewPlan` 纯函数产出） */
     private _multiviewPlan: MultiviewPlan | null = null;
     /** 组级最终输出（由 CanvasGroup 持有） */
@@ -277,7 +284,9 @@ export class Engine {
             name: vp.name,
             clearOptions: vp.clearOptions,
             depthOptions: vp.depthOptions,
+            hooks: vp.exportHooks(),
         }));
+        const frameHookDefinitions = inst._frameHooks.definitions();
         inst._viewports.forEach(vp => vp.destroy());
         inst._releaseSharedCanvasSceneTarget();
 
@@ -295,6 +304,9 @@ export class Engine {
             AbstractMaterial.recreateAll();
 
             viewportConfigs.forEach(config => newEngine.addViewport(config));
+            for (const definition of frameHookDefinitions) {
+                newEngine.addHook(definition);
+            }
             newEngine.start();
             Engine._emitLifecycle('onDeviceRestored');
             Engine.onDeviceRestored?.();
@@ -559,7 +571,7 @@ export class Engine {
     }
 
     public addViewport(viewportConfig: ViewportConfig): Viewport {
-        const viewport = new Viewport(viewportConfig, new RenderSystem(this.renderer));
+        const viewport = new Viewport(viewportConfig, new RenderSystem(this.renderer), this.renderer);
         this._invalidateMultiviewPlan();
         viewport.addPass(new ClearPass());
         viewport.addPass(new GpgpuPass());
@@ -586,6 +598,53 @@ export class Engine {
             this._viewports.splice(idx, 1);
             this._invalidateMultiviewPlan();
         }
+    }
+
+    /**
+     * 注册引擎级生命周期钩子。
+     *
+     * @remarks
+     * 仅接受 `FRAME_BEGIN` / `FRAME_END` 相位，每帧各派发一次；
+     * 需要访问具体视口时请改用 `Viewport.addHook`。
+     *
+     * 设备丢失恢复时钩子定义会自动重放到新引擎实例；回调应通过 `HookContext`
+     * 访问引擎与视口，不要捕获注册时的实例引用。
+     * @param options 相位、相位内顺序、名称、启用状态与回调
+     * @returns 钩子句柄；可运行时切换 `enabled`，或调用 `dispose()` 注销
+     * @throws 传入视口级相位时抛出
+     */
+    public addHook(options: HookOptions): HookHandle {
+        if (isViewportHookPhase(options.phase)) {
+            throw new Error(
+                `[Engine] 钩子相位 ${options.phase} 属于视口级，请使用 Viewport.addHook 注册`
+            );
+        }
+        return this._frameHooks.add(options);
+    }
+
+    /** 构建引擎级钩子上下文（视口相关信息为 `null`）。 */
+    private _createFrameContext(): HookContext {
+        return {
+            frameId: this._frameId,
+            delta: this._clock.delta,
+            engine: this,
+            viewport: null,
+            scene: null,
+            renderer: this.renderer,
+            camera: null,
+            queue: null,
+        };
+    }
+
+    /**
+     * 引擎级钩子运行统计快照。
+     *
+     * @remarks
+     * 计数始终维护；耗时字段仅在 `Stats` 开启或对应钩子设置了慢钩子阈值时更新。
+     * @returns 注册项总数、启用数、累计执行 / 抛错 / 跳过次数与逐项明细
+     */
+    public get frameHookStats(): HookStatsSnapshot {
+        return this._frameHooks.snapshot();
     }
 
     private sortViewportsByZIndex(): void {
@@ -627,6 +686,7 @@ export class Engine {
             this._clock.lastTime = time;
 
             this.renderer.beginFrame();
+            this._frameHooks.dispatch(HOOK_PHASE.FRAME_BEGIN, () => this._createFrameContext());
             this._viewports.forEach(vp => {
                 if (!vp.enabled) return;
                 // 帧首统一刷新像素矩形，保证所有 Pass（含 ClearPass）使用同一套像素尺寸
@@ -638,13 +698,15 @@ export class Engine {
                 if (!vp.enabled) return;
                 // HDR 模式：私有目标按视口像素矩形创建/调整；共享目标由 Engine 管理
                 vp.syncSceneTarget(this.renderer);
+                vp.dispatchHooks(HOOK_PHASE.BEFORE_UPDATE, this._clock.delta, this._frameId);
                 vp.update(this._clock.delta, this._frameId);
-                // 灯光预算选择（ADR-0004 §5.2）：必须早于各 Pass 的 prepare()，
+                // 灯光预算选择：必须早于各 Pass 的 prepare()，
                 // 使"投影灯 ⊆ 选中灯"（否则会出现"没有光照却有阴影"）。
                 const cameraComp = vp.camera.getComponent<AbstractCameraComponent>(COMPONENT_TYPE.CAMERA);
                 vp.lightSystem.updateSelection(cameraComp ?? null);
                 // 空间索引（opt-in）：每帧刷新一次（同一帧多视口幂等）
                 vp.scene.spatialIndex?.refresh(this._frameId);
+                vp.dispatchHooks(HOOK_PHASE.AFTER_UPDATE, this._clock.delta, this._frameId);
             });
             this._checkCanvasModeConsistency();
 
@@ -673,13 +735,16 @@ export class Engine {
                 const queue=vp.commandQueue;
                 // 阴影任务按视口隔离：否则多视口会互相重复编译/覆盖彼此的阴影图
                 ShadowTaskCollector.compileAll(queue, vp.id);
+                vp.dispatchHooks(HOOK_PHASE.BEFORE_RENDER, this._clock.delta, this._frameId);
                 vp.passes.forEach(pass=>{
                     if(pass.enabled)pass.render(this.renderer,vp);
                 });
+                vp.dispatchHooks(HOOK_PHASE.AFTER_RECORD, this._clock.delta, this._frameId);
                 queue.sortAndOptimize();
                 // 后处理参数 arena：提交前一次性上传（多视口安全，重复写同一区间幂等）
                 this.renderer.flushUniforms();
                 queue.submit(this.renderer);
+                vp.dispatchHooks(HOOK_PHASE.AFTER_SUBMIT, this._clock.delta, this._frameId);
                 if (presentAfterId !== null && vp.id === presentAfterId) {
                     this._groupPresenter.present(this.renderer, plan!, this._viewports);
                 }
@@ -692,6 +757,7 @@ export class Engine {
             ShadowTaskCollector.endFrame();
 
             GPUTexturePool.instance.flush();
+            this._frameHooks.dispatch(HOOK_PHASE.FRAME_END, () => this._createFrameContext());
             this._requestId = requestAnimationFrame(loop);
         };
 
@@ -706,6 +772,7 @@ export class Engine {
 
     public destroy(): void {
         this.stop();
+        this._frameHooks.destroy();
         Engine._emitLifecycle('onDestroy');
 
         this._releaseSharedCanvasSceneTarget();

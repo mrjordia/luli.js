@@ -117,7 +117,7 @@ export class LightSystem extends AbstractSystem {
     private _shadowData!: Float32Array;
     private _shadowBufferResource!: GPUBufferResource;
 
-    // ---------- 灯预算选择（ADR-0004 §5.2） ----------
+    // ---------- 灯预算选择 ----------
     /** 本帧写入 UBO 的灯：环境/平行光（保持顺序）+ 点/聚光（按重要性降序） */
     private readonly _selectedLights: AbstractLightComponent[] = [];
     /** 上一帧入选的灯 id（迟滞用；用 id 而非引用，避免组件重建后失效） */
@@ -231,7 +231,7 @@ export class LightSystem extends AbstractSystem {
                     texture: { viewDimension: VIEW_DIMENSION.TWO_D, sampleType: SAMPLE_TYPE.FLOAT }
                 },
                 { binding: LIGHT_BINDING_INDEX.ENV_SAMPLER, visibility: GPUShaderStage.FRAGMENT, sampler: { type: 'filtering' } },
-                // 本帧灯数（ADR-0004 §5.3）：片元循环据此提前 break，灯少时不付满额代价
+                // 本帧灯数：片元循环据此提前 break，灯少时不付满额代价
                 { binding: LIGHT_BINDING_INDEX.LIGHT_PARAMS, visibility: GPUShaderStage.FRAGMENT, buffer: { type: BUFFER_TYPE.UNIFORM } },
             ]
         });
@@ -512,7 +512,7 @@ export class LightSystem extends AbstractSystem {
     }
 
     /**
-     * 计算本帧灯选择（ADR-0004 §5.2）。
+     * 计算本帧灯选择。
      *
      * 必须在 `ShadowPass.prepare()` **之前**调用：阴影灯从 `selectedLights` 里挑，
      * 这样才不会出现"没有光照却有阴影"。`Engine` 在 `Viewport.update()` 之后调用它。
@@ -567,7 +567,7 @@ export class LightSystem extends AbstractSystem {
         // 这里**不上传 UBO**：`Engine` 在 `Viewport.update()` 之后统一调用一次
         // `updateData(effectiveColorManagement)`（`engine.ts`）。
         // 此前两处都调用，导致每帧每视口重复 `fill(0)` + 640B 上传
-        // （见 `VISIBILITY-CONTRACT.md` §2.3 B-6）。脱离 Engine 手动驱动时，
+        // 脱离 Engine 手动驱动时，
         // 收集完自行调用 `updateData()` 即可。
     }
 

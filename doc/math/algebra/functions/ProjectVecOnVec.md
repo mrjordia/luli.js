@@ -8,7 +8,7 @@
 
 > **ProjectVecOnVec**(`v`, `target`, `out`): [`Vector3`](../../vector3/classes/Vector3.md)
 
-Defined in: [src/math/algebra.ts:939](https://github.com/mrjordia/luli.js/blob/f27663a041b2c986c9f937be0acf2f9cf4f95a22/src/math/algebra.ts#L939)
+Defined in: [src/math/algebra.ts:939](https://github.com/mrjordia/luli.js/blob/2775e3e14980111032421fbead3f623bc8785713/src/math/algebra.ts#L939)
 
 向量 `v` 在 `target` 方向上的投影分量（`target` 应归一化）。
 
